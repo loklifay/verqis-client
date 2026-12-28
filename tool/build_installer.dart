@@ -56,10 +56,10 @@ const List<String> serviceFiles = <String>[
   'mullvad-split-tunnel.inf',
 ];
 
-const List<String> requiredFiles = <String>[
+List<String> requiredFiles(WindowsArch interface) => <String>[
   'verqis_client.exe',
   'bin/verqis.exe',
-  ...runtimeLibraries,
+  ...runtimeLibraries(interface),
 ];
 
 const List<String> versionedFiles = <String>[
@@ -67,11 +67,12 @@ const List<String> versionedFiles = <String>[
   'bin/verqis.exe',
 ];
 
-/// A Visual Studio with no redist folder copies none.
-const List<String> runtimeLibraries = <String>[
+/// A Visual Studio with no redist folder copies none. Native arm64 code imports
+/// nothing from `vcruntime140_1.dll`.
+List<String> runtimeLibraries(WindowsArch interface) => <String>[
   'msvcp140.dll',
   'vcruntime140.dll',
-  'vcruntime140_1.dll',
+  if (interface == WindowsArch.x64) 'vcruntime140_1.dll',
 ];
 
 /// `dartjni.dll` is the Android-only half of `jni`.
@@ -87,7 +88,11 @@ Set<String> linkedPlugins(String generatedPluginsCmake) {
 }
 
 /// The folder only accumulates, and the package harvests it whole.
-List<String> staleLibraries(Iterable<String> names, Set<String> plugins) {
+List<String> staleLibraries(
+  Iterable<String> names,
+  Set<String> plugins,
+  WindowsArch interface,
+) {
   final runtime = RegExp(r'^(msvcp|vcruntime|concrt|vccorlib|vcomp)\d');
   return <String>[
     for (final name in names)
@@ -98,7 +103,7 @@ List<String> staleLibraries(Iterable<String> names, Set<String> plugins) {
                         lower.substring(0, lower.length - '_plugin.dll'.length),
                       )) ||
                   (runtime.hasMatch(lower) &&
-                      !runtimeLibraries.contains(lower))))
+                      !runtimeLibraries(interface).contains(lower))))
         name,
   ]..sort();
 }
@@ -129,7 +134,7 @@ Future<void> main(List<String> given) async {
   final wix = _wix();
   await _checkExtensions(wix);
   final (interface, release) = _interface(arch);
-  _checkInputs(release, arch.serviceBin);
+  _checkInputs(interface, release, arch.serviceBin);
   _checkMachines(arch, interface, release);
 
   final licences = await refreshLicenses();
@@ -339,9 +344,9 @@ Future<void> _checkExtensions(String wix) async {
   );
 }
 
-void _checkInputs(String release, String service) {
+void _checkInputs(WindowsArch interface, String release, String service) {
   final missing = <String>[
-    for (final name in requiredFiles)
+    for (final name in requiredFiles(interface))
       if (!File('$release/$name').existsSync()) name,
   ];
   if (missing.isNotEmpty) {
@@ -380,6 +385,7 @@ void _checkInputs(String release, String service) {
         .whereType<File>()
         .map((file) => file.uri.pathSegments.last),
     linkedPlugins(File(generatedPlugins).readAsStringSync()),
+    interface,
   );
   if (stale.isNotEmpty) {
     fail(

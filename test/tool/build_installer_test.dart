@@ -173,27 +173,49 @@ list(APPEND FLUTTER_FFI_PLUGIN_LIST
     // The folder only accumulates, so the library of an unlinked plugin is stale.
     test('a plugin no longer linked is left from an older build', () {
       expect(
-        staleLibraries(<String>[
-          'share_plus_plugin.dll',
-          'tray_manager_plugin.dll',
-          'flutter_windows.dll',
-        ], linkedPlugins(generated)),
+        staleLibraries(
+          <String>[
+            'share_plus_plugin.dll',
+            'tray_manager_plugin.dll',
+            'flutter_windows.dll',
+          ],
+          linkedPlugins(generated),
+          WindowsArch.x64,
+        ),
         <String>['tray_manager_plugin.dll'],
       );
     });
 
     test('of the Visual C++ runtime only the three imported ones ship', () {
       expect(
-        staleLibraries(<String>[
-          'msvcp140.dll',
-          'VCRUNTIME140.dll',
-          'vcruntime140_1.dll',
-          'msvcp140_atomic_wait.dll',
-          'concrt140.dll',
-        ], const <String>{}),
+        staleLibraries(
+          <String>[
+            'msvcp140.dll',
+            'VCRUNTIME140.dll',
+            'vcruntime140_1.dll',
+            'msvcp140_atomic_wait.dll',
+            'concrt140.dll',
+          ],
+          const <String>{},
+          WindowsArch.x64,
+        ),
         <String>['concrt140.dll', 'msvcp140_atomic_wait.dll'],
       );
     });
+
+    test(
+      'a native arm64 interface ships without the x64 exception library',
+      () {
+        expect(
+          staleLibraries(
+            <String>['msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll'],
+            const <String>{},
+            WindowsArch.arm64,
+          ),
+          <String>['vcruntime140_1.dll'],
+        );
+      },
+    );
 
     // A lower version loses to the installed copy, which the upgrade then removes.
     test('an executable from an older build is refused by name', () {
@@ -250,7 +272,7 @@ list(APPEND FLUTTER_FFI_PLUGIN_LIST
     );
 
     void emulated() {
-      for (final name in requiredFiles) {
+      for (final name in requiredFiles(WindowsArch.x64)) {
         image('release/$name', WindowsArch.x64);
       }
       for (final name in serviceFiles) {

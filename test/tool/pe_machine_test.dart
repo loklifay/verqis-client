@@ -29,7 +29,7 @@ void main() {
       required WindowsArch interface,
       required WindowsArch service,
     }) => <String, int?>{
-      for (final name in requiredFiles) name: interface.machine,
+      for (final name in requiredFiles(interface)) name: interface.machine,
       for (final name in serviceFiles)
         name: name.endsWith('.cat') || name.endsWith('.inf')
             ? null
@@ -99,7 +99,9 @@ void main() {
     test('that is empty or carries no binary under a name is refused', () {
       expect(
         machineComplaints(const {}, WindowsArch.arm64),
-        hasLength(requiredFiles.length + serviceFiles.length),
+        hasLength(
+          requiredFiles(WindowsArch.arm64).length + serviceFiles.length,
+        ),
       );
       expect(
         machineComplaints({...native, 'wintun.dll': null}, WindowsArch.arm64),

@@ -31,7 +31,10 @@ List<String> machineComplaints(
   WindowsArch arch, {
   WindowsArch? interface,
 }) => <String>[
-  for (final name in <String>[...requiredFiles, ...serviceFiles])
+  for (final name in <String>[
+    ...requiredFiles(interface ?? arch),
+    ...serviceFiles,
+  ])
     if (!machines.containsKey(name))
       '$name is missing'
     else if (machines[name] == null &&
