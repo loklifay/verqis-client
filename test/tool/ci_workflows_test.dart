@@ -46,8 +46,20 @@ void main() {
     expect(gates('check.yml'), hasLength(3));
     expect(unguarded('check.yml'), {'aot windows'});
 
-    expect(gates('full.yml'), hasLength(1));
+    expect(gates('full.yml'), hasLength(2));
     expect(unguarded('full.yml'), isEmpty);
+  });
+
+  test('the full check leaves only the tests to its shards', () {
+    final chosen = <String>{
+      for (final arguments in gates('full.yml'))
+        ...?parseArguments(steps, arguments)?.chosen.map((step) => step.name),
+    };
+
+    expect(steps.map((step) => step.name).toSet().difference(chosen), {
+      'tests',
+      'coverage',
+    });
   });
 
   test(

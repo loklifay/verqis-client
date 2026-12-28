@@ -18,7 +18,7 @@ permissions:
 jobs:
   checks:
     runs-on: windows-latest
-    timeout-minutes: 150
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -26,33 +26,58 @@ jobs:
     steps:
       # The core patch matches Go sources byte for byte.
       - name: Line endings as committed
-        shell: bash
         working-directory: .
         run: git config --global core.autocrlf false
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: verqis-client
           ref: ${{ inputs.ref || github.sha }}
-
       - uses: ./verqis-client/.github/actions/service
         with:
           token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
           repository: ${{ vars.SERVICE_REPOSITORY }}
-
       - uses: ./verqis-client/.github/actions/toolchain
+        with:
+          android: 'false'
+      - name: Gate without the tests and Android
+        run: >-
+          dart run tool/check.dart
+          --skip 'tests,coverage,android,native library'
+          --require 'aot app,aot windows,xray server contract,xray client contract,awg engine patch,xray core patch'
 
+  android:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      - name: Line endings as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: ./verqis-client/.github/actions/service
+        with:
+          token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
+          repository: ${{ vars.SERVICE_REPOSITORY }}
+      - uses: ./verqis-client/.github/actions/toolchain
       - name: Engines
         run: dart run tool/build_engines.dart
 
+      - name: Licences of every Go graph
+        run: |
+          dart run tool/build_service.dart --modfile-only
+          dart run tool/build_licenses.dart --check --complete
+
       - uses: ./verqis-client/.github/actions/gradle
-
-      - name: Gate without the tests
+      - name: Lint, JVM tests and the engine library
         run: >-
-          dart run tool/check.dart
-          --skip 'tests,coverage'
-          --require 'aot app,aot windows,xray server contract,xray client contract,awg engine patch,xray core patch,android,native library'
-
+          dart run tool/check.dart --only 'android,native library'
+          --require 'android,native library'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -60,28 +85,6 @@ jobs:
           path: verqis-client/build/app/reports/tests
           if-no-files-found: ignore
           retention-days: 7
-
-      - name: Wintun for the adapter test
-        run: |
-          dart run tool/fetch_wintun.dart --arch x64
-          cp ../verqis-service/bin/amd64/wintun.dll /c/Windows/System32/
-
-      - name: Service
-        run: |
-          dart run tool/build_service.dart --build-only
-          dart tool/check_service.dart
-
-      - name: Licences of every Go graph
-        run: |
-          if ! git diff --exit-code -- assets/licenses/third_party.txt; then
-            echo '::error::The committed licences are not those of this build'
-            exit 1
-          fi
-          dart run tool/build_licenses.dart --check --complete
-
-      - name: Go modules
-        run: dart tool/go_modules.dart
-
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.keep-engines
         with:
@@ -91,6 +94,39 @@ jobs:
             verqis-client/build/engines/fingerprint.json
           if-no-files-found: error
           retention-days: 1
+
+  service:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      - name: Line endings as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: ./verqis-client/.github/actions/service
+        with:
+          token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
+          repository: ${{ vars.SERVICE_REPOSITORY }}
+      - uses: ./verqis-client/.github/actions/toolchain
+        with:
+          android: 'false'
+      - name: Wintun for the adapter test
+        run: |
+          dart run tool/fetch_wintun.dart --arch x64
+          cp ../verqis-service/bin/amd64/wintun.dll /c/Windows/System32/
+      - name: Service
+        run: |
+          dart run tool/build_service.dart --build-only
+          dart tool/check_service.dart
+      - name: Go modules
+        run: dart tool/go_modules.dart
 
   tests:
     runs-on: windows-latest
@@ -161,7 +197,7 @@ jobs:
   # A job whose needs failed is skipped, which alone would not turn the run red.
   gate:
     if: always()
-    needs: [checks, tests, coverage]
+    needs: [checks, android, service, tests, coverage]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -170,4 +206,4 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "$RESULTS"
-          [ "$RESULTS" = 'success success success' ]
+          [ "$RESULTS" = 'success success success success success' ]
