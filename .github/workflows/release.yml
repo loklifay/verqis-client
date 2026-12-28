@@ -115,7 +115,7 @@ jobs:
   build:
     needs: [tag, check]
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         include:
           - half: android
