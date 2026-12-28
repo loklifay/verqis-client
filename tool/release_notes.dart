@@ -55,6 +55,10 @@ const List<({String mark, String title, List<_Package> packages})> _systems = [
   ),
 ];
 
+extension on _Package {
+  String get mark => name.toLowerCase();
+}
+
 const List<String> _desktop = ['arm64', 'x64'];
 const List<String> _columns = ['arm64', 'x64', 'armv7'];
 
@@ -92,7 +96,7 @@ const List<({String picture, String title, String file})> _linuxCard = [
 
 /// A file missing from [published] leaves its cell empty and its card out.
 /// GitHub cuts a description in its list of releases at 10,000 characters, so
-/// the addresses of the table are written once each, above it.
+/// an address is written once, above everything, and optional tags are left out.
 String releaseDescription({
   required Set<String> published,
   required String repository,
@@ -101,22 +105,24 @@ String releaseDescription({
   required String changes,
   required bool attested,
 }) {
+  Uri drawing(String name) => Uri.https(
+    'raw.githubusercontent.com',
+    '/$repository/$tag/.github/release/$name.svg',
+  );
+
   String picture(String name, int height, String title) {
-    String source(String theme) => Uri.https(
-      'raw.githubusercontent.com',
-      '/$repository/$tag/.github/release/$name-$theme.svg',
-    ).toString();
+    String source(String theme) => '${drawing('$name-$theme')}';
     return '<picture>'
         '<source media="(prefers-color-scheme: dark)" srcset="${source('dark')}">'
         '<img src="${source('light')}" height="$height" align="absmiddle" alt="$title">'
         '</picture>';
   }
 
-  Uri download(String file) =>
-      Uri.https('github.com', '/$repository/releases/download/$tag/$file');
-
-  String link(String file, String content) =>
-      '<a href="${download(file)}">$content</a>';
+  final files = <String, String>{};
+  String link(String file, String content) {
+    final name = files.putIfAbsent(file, () => 'f${files.length + 1}');
+    return '[$content][$name]';
+  }
 
   List<String> cards(List<({String picture, String title, String file})> all) =>
       [
@@ -125,67 +131,63 @@ String releaseDescription({
             link(card.file, picture(card.picture, 84, card.title)),
       ];
 
-  final linux = cards(_linuxCard);
   final top = [
     ...cards(_cards),
-    if (linux.length == _linuxCard.length)
-      [picture('card-linux', 84, 'Linux'), ...linux].join(),
+    if (_linuxCard.every((slice) => published.contains(slice.file)))
+      [picture('card-linux', 84, 'Linux'), ...cards(_linuxCard)].join(),
   ];
-
-  final addresses = <String, Uri>{
-    for (final architecture in _columns)
-      'pill-$architecture': Uri.https(
-        'raw.githubusercontent.com',
-        '/$repository/$tag/.github/release/pill-$architecture.svg',
-      ),
-  };
 
   String cell(_Package package, String architecture) {
     final file = package.file.replaceFirst('*', architecture);
     if (!package.architectures.contains(architecture) ||
         !published.contains(file)) {
-      return '<td></td>';
+      return '<td>';
     }
-    final target = 'file-${addresses.length}';
-    addresses[target] = download(file);
-    final title = '${package.name} $architecture';
+    final pill = '![${package.name} $architecture][$architecture]';
     // A markdown picture sits on the baseline, and `<sub>` lowers it to the middle.
-    return '<td align="center">\n\n'
-        '<sub>[![$title][pill-$architecture]][$target]</sub>\n</td>';
+    return '<td align="center">\n\n<sub>${link(file, pill)}</sub>\n';
   }
 
   final table = StringBuffer()
     ..writeln('<table align="center">')
-    ..writeln(
-      '<tr><th>System</th><th>Package</th>'
-      '<th>ARM64</th><th>x64</th><th>ARMv7</th></tr>',
-    );
+    ..writeln('<tr><th>System<th>Package<th>ARM64<th>x64<th>ARMv7');
   for (final system in _systems) {
     for (final (index, package) in system.packages.indexed) {
       table.write('<tr>');
       if (index == 0) {
         table.write(
           '<td rowspan="${system.packages.length}">'
-          '${picture('mark-${system.mark}', 16, '')}&nbsp; ${system.title}</td>',
+          '${picture('mark-${system.mark}', 16, '')}&nbsp; ${system.title}',
         );
       }
       table
-        ..write('<td>${package.name}</td>')
+        ..write(
+          '<td>\n\n<sub>![][${package.mark}]</sub>&nbsp; ${package.name}\n',
+        )
         ..writeAll(_columns.map((column) => cell(package, column)))
-        ..writeln('</tr>');
+        ..writeln();
     }
   }
   table.writeln('</table>');
 
   final notes = StringBuffer()
     ..writeAll([
-      for (final MapEntry(key: name, value: address) in addresses.entries)
-        '[$name]: $address\n',
+      for (final mark in {
+        for (final system in _systems)
+          for (final package in system.packages) package.mark,
+      })
+        '[$mark]: ${drawing('pkg-$mark')}\n',
+      for (final architecture in _columns)
+        '[$architecture]: ${drawing('pill-$architecture')}\n',
+      for (final MapEntry(key: file, value: name) in files.entries)
+        '[$name]: https://github.com/$repository/releases/download/$tag/$file\n',
     ])
     ..writeln()
-    ..writeln('<p align="center">')
-    ..writeln(top.join('\n'))
-    ..writeln('</p>')
+    ..writeln('<div align="center">')
+    ..writeln()
+    // GitHub breaks the line of a release wherever its markdown does.
+    ..writeln(top.join(' '))
+    ..writeln('</div>')
     ..writeln()
     ..writeln(table)
     ..writeln(changes.trim());

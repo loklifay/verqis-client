@@ -39,7 +39,7 @@ void main() {
 
   Set<String> links(String notes) => <String>{
     for (final match in RegExp(
-      r'(?:href="|^\[file-\d+\]: )([^"\s]+)',
+      r'^\[f\d+\]: (\S+)',
       multiLine: true,
     ).allMatches(notes))
       match[1] ?? '',
@@ -72,16 +72,23 @@ void main() {
   });
 
   test('the table ends where the list of releases still shows it', () {
-    expect(describe(release).indexOf('</table>'), inInclusiveRange(1, 7500));
+    expect(describe(release).indexOf('</table>'), inInclusiveRange(1, 7300));
   });
 
-  test('every address the table names is given', () {
-    final notes = describe(release);
-    final named = RegExp(r'\]\[([\w-]+)\]').allMatches(notes);
+  test('the names the pictures and links go by are the ones given', () {
+    Set<String> all(RegExp pattern, String notes) => {
+      for (final match in pattern.allMatches(notes)) match[1] ?? '',
+    };
 
-    expect(named, hasLength(release.length * 2));
-    for (final match in named) {
-      expect(notes, contains('[${match[1]}]: https://'));
+    for (final published in [
+      release,
+      {...release.where((file) => !file.endsWith('.deb'))},
+    ]) {
+      final notes = describe(published);
+      expect(
+        all(RegExp(r'\]\[(\w+)\]'), notes),
+        all(RegExp(r'^\[(\w+)\]: https://', multiLine: true), notes),
+      );
     }
   });
 
