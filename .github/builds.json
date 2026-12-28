@@ -1,0 +1,7 @@
+[
+  { "name": "android", "half": "android", "runner": "windows-latest" },
+  { "name": "windows-x64", "half": "windows", "arch": "x64", "runner": "windows-latest" },
+  { "name": "windows-arm64", "half": "windows", "arch": "arm64", "runner": "windows-11-arm" },
+  { "name": "linux-x64", "half": "linux", "arch": "x64", "runner": "ubuntu-latest" },
+  { "name": "linux-arm64", "half": "linux", "arch": "arm64", "runner": "ubuntu-24.04-arm" }
+]

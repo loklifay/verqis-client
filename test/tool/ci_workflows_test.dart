@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -80,28 +81,42 @@ void main() {
     },
   );
 
-  test('the Linux packages are built on a machine of their architecture', () {
-    final document = loadYaml(
-      File('.github/workflows/release.yml').readAsStringSync(),
-    );
-    final runners = <String, String>{
-      if (document case {
-        'jobs': {
-          'build': {'strategy': {'matrix': {'include': final YamlList builds}}},
-        },
-      })
-        for (final build in builds)
-          if (build case {
-            'half': 'linux',
-            'arch': final String arch,
-            'runner': final String runner,
-          })
-            arch: runner,
-    };
+  group('the builds of a release', () {
+    final builds = <Map<String, Object?>>[
+      if (jsonDecode(File('.github/builds.json').readAsStringSync())
+          case final List<Object?> entries)
+        for (final entry in entries)
+          if (entry case final Map<String, Object?> build) build,
+    ];
 
-    expect(runners.keys, unorderedEquals(['x64', 'arm64']));
-    expect(runners['x64'], isNot(endsWith('-arm')));
-    expect(runners['arm64'], endsWith('-arm'));
+    test('are the ones the button offers one by one', () {
+      final document = loadYaml(
+        File('.github/workflows/release.yml').readAsStringSync(),
+      );
+      final offered = <Object?>[
+        if (document case {
+          'on': {
+            'workflow_dispatch': {
+              'inputs': {'build': {'options': final YamlList options}},
+            },
+          },
+        })
+          ...options,
+      ];
+
+      expect(offered, ['all', for (final build in builds) build['name']]);
+    });
+
+    test('for Linux run on a machine of their architecture', () {
+      final runners = <Object?, Object?>{
+        for (final build in builds)
+          if (build['half'] == 'linux') build['arch']: build['runner'],
+      };
+
+      expect(runners.keys, unorderedEquals(['x64', 'arm64']));
+      expect(runners['x64'], isNot(endsWith('-arm')));
+      expect(runners['arm64'], endsWith('-arm'));
+    });
   });
 
   test('the verdict of the full check waits for every other job', () {

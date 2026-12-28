@@ -20,6 +20,7 @@
 !.github/
 !.github/*.png
 !.github/*.webp
+!.github/builds.json
 !.github/PULL_REQUEST_TEMPLATE.md
 !.github/DISCUSSION_TEMPLATE/
 !.github/DISCUSSION_TEMPLATE/*.yml

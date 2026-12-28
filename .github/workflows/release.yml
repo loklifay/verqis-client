@@ -4,9 +4,19 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      build:
+        description: What to build. One build alone is a trial, neither checked nor published
+        type: choice
+        default: all
+        options: [all, android, windows-x64, windows-arm64, linux-x64, linux-arm64]
+      check:
+        description: The full check before the builds of a release
+        type: boolean
+        default: true
 
 concurrency:
-  group: release
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.build != 'all' && format('trial-{0}', inputs.build) || 'release' }}
   cancel-in-progress: false
 
 permissions:
@@ -21,9 +31,10 @@ jobs:
       contents: write
       actions: write
     outputs:
-      sha: ${{ steps.tag.outputs.sha || steps.main.outputs.sha }}
-      version: ${{ steps.tag.outputs.version || steps.main.outputs.version }}
+      sha: ${{ steps.tag.outputs.sha || steps.trial.outputs.sha || steps.main.outputs.sha }}
+      version: ${{ steps.tag.outputs.version || steps.trial.outputs.version || steps.main.outputs.version }}
       tag: ${{ steps.tag.outputs.sha && github.ref_name || steps.main.outputs.tag }}
+      builds: ${{ steps.builds.outputs.builds }}
     env:
       SERVICE: ${{ vars.SERVICE_REPOSITORY || format('{0}/verqis-service', github.repository_owner) }}
     steps:
@@ -35,6 +46,15 @@ jobs:
         with:
           sdk: 3.14.4
 
+      - name: The builds asked for
+        id: builds
+        working-directory: verqis-client
+        env:
+          BUILD: ${{ inputs.build || 'all' }}
+        run: |
+          builds=$(jq -c --arg build "$BUILD" 'map(select($build == "all" or .name == $build))' .github/builds.json)
+          echo "builds=$builds" >> "$GITHUB_OUTPUT"
+
       - name: The commit and the version of the tag
         id: tag
         if: github.ref_type == 'tag'
@@ -43,13 +63,22 @@ jobs:
           PUSHED: ${{ github.event_name == 'push' && github.sha || '' }}
         run: dart tool/release_tag.dart resolve "$GITHUB_REF_NAME" ${PUSHED:+--event "$PUSHED"} >> "$GITHUB_OUTPUT"
 
+      - name: The commit of a trial, as it is
+        id: trial
+        if: github.ref_type != 'tag' && inputs.build != 'all'
+        working-directory: verqis-client
+        run: |
+          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "version=$(sed -n 's/^version: *//p' pubspec.yaml)" >> "$GITHUB_OUTPUT"
+
       - name: The version and the service of main
         id: main
-        if: github.ref_type != 'tag'
+        if: github.ref_type != 'tag' && inputs.build == 'all'
         working-directory: verqis-client
         env:
           GH_TOKEN: ${{ github.token }}
           SERVICE_TOKEN: ${{ secrets.SIBLINGS_TOKEN || github.token }}
+          CHECK: ${{ inputs.check }}
         run: |
           if [ "$GITHUB_REF" != refs/heads/main ]; then
             echo "::error::Start the release from main, not from $GITHUB_REF_NAME"
@@ -74,11 +103,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -am "chore(release): date the build $version"
           git push origin HEAD:main
-          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main -f build=all -f check="$CHECK"
           echo "::notice::$version is on main, the next run of this workflow builds it"
 
       - uses: ./verqis-client/.github/actions/service
-        if: steps.tag.outputs.sha || steps.main.outputs.sha
+        if: steps.tag.outputs.sha || steps.trial.outputs.sha || steps.main.outputs.sha
         with:
           token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
           repository: ${{ vars.SERVICE_REPOSITORY }}
@@ -106,32 +135,22 @@ jobs:
 
   check:
     needs: [tag, keys]
+    if: github.event_name == 'push' || (inputs.check && inputs.build == 'all')
     uses: ./.github/workflows/full.yml
     with:
       ref: ${{ needs.tag.outputs.sha }}
       keep-engines: true
     secrets: inherit
 
+  # A skipped check would skip the builds with it.
   build:
-    needs: [tag, check]
+    name: build (${{ matrix.name }})
+    needs: [tag, keys, check]
+    if: ${{ !cancelled() && needs.keys.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.check.result) }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - half: android
-            runner: windows-latest
-          - half: windows
-            arch: x64
-            runner: windows-latest
-          - half: windows
-            arch: arm64
-            runner: windows-11-arm
-          - half: linux
-            arch: x64
-            runner: ubuntu-latest
-          - half: linux
-            arch: arm64
-            runner: ubuntu-24.04-arm
+        include: ${{ fromJSON(needs.tag.outputs.builds) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 150
     environment: release
@@ -200,7 +219,7 @@ jobs:
           dart run tool/fetch_split_tunnel.dart --arch ${{ matrix.arch }}
 
       - name: Engines of the gate
-        if: matrix.half == 'android'
+        if: matrix.half == 'android' && needs.check.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -260,6 +279,7 @@ jobs:
 
   publish:
     needs: [tag, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name == 'push' || inputs.build == 'all') }}
     runs-on: ubuntu-latest
     environment: release
     env:
