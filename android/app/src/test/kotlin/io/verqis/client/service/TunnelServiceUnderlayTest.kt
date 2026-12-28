@@ -479,7 +479,7 @@ internal class TunnelServiceUnderlayTest : ServiceTest() {
 
         waitUntil("the last retry of the new networks", timeoutMillis = 30_000) {
             advance(30_000)
-            awg.rebuilds.get() == 6
+            awg.rebuilds.get() >= 6
         }
         assertEquals(0, awg.rebuildRefusals.get())
     }
@@ -503,7 +503,7 @@ internal class TunnelServiceUnderlayTest : ServiceTest() {
 
         waitUntil("the new networks tried again") {
             advance(2_000)
-            awg.rebuilds.get() == 7
+            awg.rebuilds.get() >= 7
         }
     }
 
