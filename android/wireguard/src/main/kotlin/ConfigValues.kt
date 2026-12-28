@@ -11,8 +11,8 @@ import org.json.JSONObject
  */
 fun JSONObject.optionalInt(name: String, field: String = name): Int? {
     if (isNull(name)) return null
-    val text = opt(name).toString().trim()
-    if (text.isEmpty()) return null
+    val text = opt(name)?.toString()?.trim()
+    if (text.isNullOrEmpty()) return null
     return parsedField(field) { text.toInt() }
 }
 
