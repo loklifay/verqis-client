@@ -91,6 +91,8 @@ const List<({String picture, String title, String file})> _linuxCard = [
 ];
 
 /// A file missing from [published] leaves its cell empty and its card out.
+/// GitHub cuts a description in its list of releases at 10,000 characters, so
+/// the addresses of the table are written once each, above it.
 String releaseDescription({
   required Set<String> published,
   required String repository,
@@ -102,7 +104,7 @@ String releaseDescription({
   String picture(String name, int height, String title) {
     String source(String theme) => Uri.https(
       'raw.githubusercontent.com',
-      '/$repository/$commit/.github/release/$name-$theme.svg',
+      '/$repository/$tag/.github/release/$name-$theme.svg',
     ).toString();
     return '<picture>'
         '<source media="(prefers-color-scheme: dark)" srcset="${source('dark')}">'
@@ -110,13 +112,11 @@ String releaseDescription({
         '</picture>';
   }
 
-  String link(String file, String content) {
-    final target = Uri.https(
-      'github.com',
-      '/$repository/releases/download/$tag/$file',
-    );
-    return '<a href="$target">$content</a>';
-  }
+  Uri download(String file) =>
+      Uri.https('github.com', '/$repository/releases/download/$tag/$file');
+
+  String link(String file, String content) =>
+      '<a href="${download(file)}">$content</a>';
 
   List<String> cards(List<({String picture, String title, String file})> all) =>
       [
@@ -132,22 +132,29 @@ String releaseDescription({
       [picture('card-linux', 84, 'Linux'), ...linux].join(),
   ];
 
+  final addresses = <String, Uri>{
+    for (final architecture in _columns)
+      'pill-$architecture': Uri.https(
+        'raw.githubusercontent.com',
+        '/$repository/$tag/.github/release/pill-$architecture.svg',
+      ),
+  };
+
   String cell(_Package package, String architecture) {
     final file = package.file.replaceFirst('*', architecture);
     if (!package.architectures.contains(architecture) ||
         !published.contains(file)) {
       return '<td></td>';
     }
+    final target = 'file-${addresses.length}';
+    addresses[target] = download(file);
     final title = '${package.name} $architecture';
-    final pill = picture('pill-$architecture', 28, title);
-    return '<td align="center">${link(file, pill)}</td>';
+    // A markdown picture sits on the baseline, and `<sub>` lowers it to the middle.
+    return '<td align="center">\n\n'
+        '<sub>[![$title][pill-$architecture]][$target]</sub>\n\n</td>';
   }
 
-  final notes = StringBuffer()
-    ..writeln('<p align="center">')
-    ..writeln(top.join('\n'))
-    ..writeln('</p>')
-    ..writeln()
+  final table = StringBuffer()
     ..writeln('<table align="center">')
     ..writeln(
       '<tr><th>System</th><th>Package</th>'
@@ -155,22 +162,32 @@ String releaseDescription({
     );
   for (final system in _systems) {
     for (final (index, package) in system.packages.indexed) {
-      notes.write('<tr>');
+      table.write('<tr>');
       if (index == 0) {
-        notes.write(
+        table.write(
           '<td rowspan="${system.packages.length}">'
           '${picture('mark-${system.mark}', 16, '')}&nbsp; ${system.title}</td>',
         );
       }
-      notes
+      table
         ..write('<td>${package.name}</td>')
         ..writeAll(_columns.map((column) => cell(package, column)))
         ..writeln('</tr>');
     }
   }
-  notes
-    ..writeln('</table>')
+  table.writeln('</table>');
+
+  final notes = StringBuffer()
+    ..writeAll([
+      for (final MapEntry(key: name, value: address) in addresses.entries)
+        '[$name]: $address\n',
+    ])
     ..writeln()
+    ..writeln('<p align="center">')
+    ..writeln(top.join('\n'))
+    ..writeln('</p>')
+    ..writeln()
+    ..writeln(table)
     ..writeln(changes.trim());
   if (attested) {
     notes

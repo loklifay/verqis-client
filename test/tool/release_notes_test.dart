@@ -38,7 +38,10 @@ void main() {
       );
 
   Set<String> links(String notes) => <String>{
-    for (final match in RegExp('href="([^"]+)"').allMatches(notes))
+    for (final match in RegExp(
+      r'(?:href="|^\[file-\d+\]: )([^"\s]+)',
+      multiLine: true,
+    ).allMatches(notes))
       match[1] ?? '',
   };
 
@@ -58,14 +61,28 @@ void main() {
     expect(notes, isNot(contains('null')));
   });
 
-  test('every picture is in the repository, in both themes', () {
+  test('every picture is in the repository, and none there is left over', () {
     final pictures = RegExp(
-      'https://raw.githubusercontent.com/owner/client/$commit/([^"]+)',
+      'https://raw.githubusercontent.com/owner/client/$tag/([^"\\s]+)',
     ).allMatches(describe(release)).map((match) => match[1] ?? '').toSet();
 
     expect(pictures, isNotEmpty);
     expect(pictures.where((path) => !File(path).existsSync()), isEmpty);
     expect(pictures, hasLength(Directory('.github/release').listSync().length));
+  });
+
+  test('the table ends where the list of releases still shows it', () {
+    expect(describe(release).indexOf('</table>'), inInclusiveRange(1, 7500));
+  });
+
+  test('every address the table names is given', () {
+    final notes = describe(release);
+    final named = RegExp(r'\]\[([\w-]+)\]').allMatches(notes);
+
+    expect(named, hasLength(release.length * 2));
+    for (final match in named) {
+      expect(notes, contains('[${match[1]}]: https://'));
+    }
   });
 
   test('only an attested release says how to verify it', () {
