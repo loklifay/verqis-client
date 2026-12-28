@@ -141,7 +141,8 @@ step "the packages into /out"
 # Under another name until whole: a copy cut short is no package.
 for package in "$packages"/*; do
   name="$(basename "$package")"
-  cp "$package" "/out/.$name.partial"
+  # zstd writes piped input as 0600, which the host user cannot read.
+  install -m 0644 "$package" "/out/.$name.partial"
   mv "/out/.$name.partial" "/out/$name"
 done
 ls -la /out
