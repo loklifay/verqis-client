@@ -68,15 +68,15 @@ runs:
           gradle-tasks-${{ runner.os }}-${{ runner.arch }}-
 
     - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-      if: runner.os != 'Windows'
+      if: runner.os != 'Windows' && !(runner.os == 'Linux' && runner.arch == 'ARM64')
       with:
         flutter-version: ${{ steps.keys.outputs.flutter }}
         channel: stable
         cache: true
 
-    # `flutter-action` has no arm64 SDK for Windows, which the release builds on.
-    - name: Flutter on Windows
-      if: runner.os == 'Windows'
+    # Flutter publishes no arm64 SDK for Windows and Linux, which the release builds on.
+    - name: Flutter from its tag
+      if: runner.os == 'Windows' || (runner.os == 'Linux' && runner.arch == 'ARM64')
       shell: bash
       env:
         FLUTTER_VERSION: ${{ steps.keys.outputs.flutter }}

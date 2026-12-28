@@ -127,7 +127,11 @@ jobs:
             arch: arm64
             runner: windows-11-arm
           - half: linux
+            arch: x64
             runner: ubuntu-latest
+          - half: linux
+            arch: arm64
+            runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 150
     environment: release

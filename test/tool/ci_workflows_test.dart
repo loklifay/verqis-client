@@ -68,6 +68,30 @@ void main() {
     },
   );
 
+  test('the Linux packages are built on a machine of their architecture', () {
+    final document = loadYaml(
+      File('.github/workflows/release.yml').readAsStringSync(),
+    );
+    final runners = <String, String>{
+      if (document case {
+        'jobs': {
+          'build': {'strategy': {'matrix': {'include': final YamlList builds}}},
+        },
+      })
+        for (final build in builds)
+          if (build case {
+            'half': 'linux',
+            'arch': final String arch,
+            'runner': final String runner,
+          })
+            arch: runner,
+    };
+
+    expect(runners.keys, unorderedEquals(['x64', 'arm64']));
+    expect(runners['x64'], isNot(endsWith('-arm')));
+    expect(runners['arm64'], endsWith('-arm'));
+  });
+
   test('the verdict of the full check waits for every other job', () {
     final document = loadYaml(
       File('.github/workflows/full.yml').readAsStringSync(),
