@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"net"
 	"net/netip"
 	"slices"
@@ -453,18 +454,19 @@ func truncatingDNS(t *testing.T, answerOnStream bool) netip.AddrPort {
 	return netip.AddrPortFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), uint16(port))
 }
 
-// twinListeners binds UDP and TCP to one loopback port. The free UDP port's TCP
-// twin can be held by a socket of a test running beside, so it tries others.
+// twinListeners binds UDP and TCP to one loopback port. Windows hands out
+// neighbouring ports and reserves them in blocks, so it tries random ones.
 func twinListeners(t *testing.T) (*net.UDPConn, *net.TCPListener, int) {
 	t.Helper()
 	ip := net.IPv4(127, 0, 0, 1)
 	var lastErr error
 	for range 20 {
-		udp, err := net.ListenUDP("udp4", &net.UDPAddr{IP: ip})
+		port := 10000 + rand.IntN(50000)
+		udp, err := net.ListenUDP("udp4", &net.UDPAddr{IP: ip, Port: port})
 		if err != nil {
-			t.Fatal(err)
+			lastErr = err
+			continue
 		}
-		port := udp.LocalAddr().(*net.UDPAddr).Port
 		tcp, err := net.ListenTCP("tcp4", &net.TCPAddr{IP: ip, Port: port})
 		if err == nil {
 			return udp, tcp, port
