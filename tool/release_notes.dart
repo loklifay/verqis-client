@@ -151,7 +151,7 @@ String releaseDescription({
     final title = '${package.name} $architecture';
     // A markdown picture sits on the baseline, and `<sub>` lowers it to the middle.
     return '<td align="center">\n\n'
-        '<sub>[![$title][pill-$architecture]][$target]</sub>\n\n</td>';
+        '<sub>[![$title][pill-$architecture]][$target]</sub>\n</td>';
   }
 
   final table = StringBuffer()
