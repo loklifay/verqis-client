@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ar-sa" Language="1025"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="تثبيت [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="تصغير" />
+  <String Id="WindowClose" Value="إغلاق" />
+  <String Id="WindowLanguage" Value="اللغة" />
+  <String Id="LanguageHeader" Value="لغة المثبّت" />
+  <String Id="LanguageBack" Value="رجوع" />
+
+  <String Id="StepOptions" Value="الخيارات" />
+  <String Id="StepInstall" Value="التثبيت" />
+  <String Id="StepUpgrade" Value="التحديث" />
+  <String Id="StepConfirm" Value="التأكيد" />
+  <String Id="StepRemove" Value="الإزالة" />
+  <String Id="StepDone" Value="تم" />
+
+  <String Id="FooterCancel" Value="إلغاء" />
+  <String Id="FooterClose" Value="إغلاق" />
+  <String Id="FooterLicense" Value="التراخيص" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="سجل التثبيت" />
+
+  <String Id="HelpHeader" Value="سطر الأوامر" />
+  <String Id="HelpText" Value="/install | /uninstall — التثبيت أو الإزالة. التثبيت هو الافتراضي.&#xA;/quiet — بلا نافذة وبلا أسئلة.&#xA;/passive — التقدّم فقط.&#xA;&#xA;DESKTOPSHORTCUT=0 — بلا اختصار على سطح المكتب.&#xA;AUTOSTART=1 — البدء عند تسجيل الدخول.&#xA;REMOVEUSERDATA=1 — عند الإزالة تُحذف أيضًا الخوادم والقواعد والإعدادات والسجل.&#xA;&#xA;/norestart — بلا إعادة تشغيل الحاسوب أبدًا.&#xA;/log setup.txt — كتابة السجل هناك بدلًا من %TEMP%." />
+  <String Id="HelpCloseButton" Value="إغلاق" />
+
+  <String Id="InstallHeader" Value="تثبيت Verqis" />
+  <String Id="InstallUpgradeHeader" Value="تحديث Verqis" />
+  <String Id="InstallMessage" Value="سيُثبَّت التطبيق والخدمة التي ترفع النفق لكل من يعمل على هذا الحاسوب." />
+  <String Id="InstallUpgradeMessage" Value="سيُثبَّت الإصدار [DisplayVersion]. تبقى الخوادم والقواعد والإعدادات في مكانها." />
+  <String Id="InstallDesktopShortcut" Value="اختصار على سطح المكتب" />
+  <String Id="InstallAutostart" Value="البدء عند تسجيل الدخول" />
+  <String Id="InstallInstallButton" Value="تثبيت" />
+  <String Id="InstallUpgradeButton" Value="تحديث" />
+
+  <String Id="ProgressHeader" Value="جارٍ التثبيت" />
+  <String Id="ProgressUpgradeHeader" Value="جارٍ التحديث" />
+  <String Id="ProgressUninstallHeader" Value="جارٍ الإزالة" />
+  <String Id="StatusPreparing" Value="جارٍ التحضير..." />
+  <String Id="StatusPrevious" Value="جارٍ إزالة الإصدار السابق..." />
+  <String Id="StatusStopService" Value="جارٍ إيقاف الخدمة..." />
+  <String Id="StatusRemoveService" Value="جارٍ إزالة الخدمة..." />
+  <String Id="StatusFiles" Value="جارٍ نسخ الملفات..." />
+  <String Id="StatusRemoveFiles" Value="جارٍ إزالة الملفات..." />
+  <String Id="StatusService" Value="جارٍ تسجيل خدمة النفق..." />
+  <String Id="StatusStartService" Value="جارٍ تشغيل خدمة النفق..." />
+  <String Id="StatusShortcuts" Value="جارٍ إنشاء الاختصارات..." />
+  <String Id="StatusRemoveData" Value="جارٍ إزالة التكوينات..." />
+  <String Id="StatusFinishing" Value="جارٍ الإنهاء..." />
+  <String Id="StatusRollingBack" Value="جارٍ التراجع عن التغييرات..." />
+  <String Id="StatusCanceling" Value="جارٍ الإلغاء..." />
+
+  <String Id="ModifyHeader" Value="إزالة Verqis" />
+  <String Id="ModifyMessage" Value="سيُزال التطبيق والخدمة والمشغّلات من هذا الحاسوب." />
+  <String Id="ModifyInstalledHeader" Value="Verqis مثبَّت بالفعل" />
+  <String Id="ModifyInstalledMessage" Value="الإصدار [DisplayVersion] مثبَّت بالفعل على هذا الحاسوب. لا يستطيع هذا المثبِّت إلا إزالته. للتحديث يلزم مثبِّت الإصدار الأحدث." />
+  <String Id="ModifyRemoveUserData" Value="إزالة التكوينات والإعدادات أيضًا" />
+  <String Id="ModifyRemoveUserDataHint" Value="الخوادم مع مفاتيحها، وقواعد حركة المرور، وإعدادات التطبيق وسجله. وإلا فإنها تبقى في مكانها ويجدها التثبيت التالي مجددًا. أما سجل الخدمة فيُحذف في كل الأحوال." />
+  <String Id="ModifyUninstallButton" Value="إزالة" />
+
+  <String Id="SuccessInstallHeader" Value="تم تثبيت Verqis" />
+  <String Id="SuccessUpgradeHeader" Value="تم تحديث Verqis" />
+  <String Id="SuccessUninstallHeader" Value="تمت إزالة Verqis" />
+  <String Id="SuccessLaunchButton" Value="فتح" />
+  <String Id="SuccessRestartText" Value="لإتمام العملية تلزم إعادة تشغيل الحاسوب." />
+  <String Id="SuccessRestartButton" Value="إعادة التشغيل" />
+  <String Id="SuccessCloseButton" Value="إغلاق" />
+
+  <String Id="FailureInstallHeader" Value="فشل التثبيت" />
+  <String Id="FailureUpgradeHeader" Value="فشل التحديث" />
+  <String Id="FailureUninstallHeader" Value="فشلت الإزالة" />
+  <String Id="FailureCanceledHeader" Value="تم الإلغاء" />
+  <String Id="FailureCanceledMessage" Value="عاد كل ما تغيّر إلى ما كان عليه." />
+  <String Id="FailureRestartText" Value="لإتمام التراجع تلزم إعادة تشغيل الحاسوب." />
+  <String Id="FailureRestartButton" Value="إعادة التشغيل" />
+  <String Id="FailureCloseButton" Value="إغلاق" />
+
+  <String Id="ConfirmCancelMessage" Value="إيقاف التثبيت؟ سيُتراجع عن كل ما تغيّر حتى الآن." />
+  <String Id="ConfirmCancelStay" Value="متابعة" />
+  <String Id="ConfirmCancelLeave" Value="إيقاف" />
+
+  <String Id="ButtonOk" Value="حسنًا" />
+  <String Id="ButtonCancel" Value="إلغاء" />
+  <String Id="ButtonAbort" Value="إيقاف" />
+  <String Id="ButtonRetry" Value="إعادة المحاولة" />
+  <String Id="ButtonIgnore" Value="تخطٍّ" />
+  <String Id="ButtonYes" Value="نعم" />
+  <String Id="ButtonNo" Value="لا" />
+  <String Id="ButtonTryAgain" Value="مرة أخرى" />
+  <String Id="ButtonContinue" Value="متابعة" />
+</WixLocalization>

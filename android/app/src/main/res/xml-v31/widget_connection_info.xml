@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- updatePeriodMillis is zero on purpose: the launcher's own period is half an
+     hour, and what the widget shows changes with the tunnel rather than with
+     the clock. Every repaint comes from the state file being written.
+     From Android 12 the configure screen is optional and opens again from the
+     launcher's menu, earlier it opens once at placement. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="40dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="1"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_connection"
+    android:previewLayout="@layout/widget_preview"
+    android:description="@string/widgetDescription"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:configure="io.verqis.client.WidgetConfigureActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
+    tools:targetApi="s" />

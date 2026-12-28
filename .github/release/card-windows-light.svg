@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 84" width="250" height="84" role="img" aria-label="Windows, Setup · x64">
+<rect x="4" y="4" width="242" height="76" rx="14" fill="none" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 7.034"/>
+<svg x="24" y="26" width="32" height="32" viewBox="0 0 24 24"><path fill="#0b0b0c" d="M0 3.4 9.8 2v9.5H0zm10.9-1.6L24 0v11.4H10.9zM0 12.5h9.8V22L0 20.6zm10.9 0H24V24l-13.1-1.8z"/></svg>
+<text x="72" y="40" fill="#0b0b0c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="600">Windows</text>
+<text x="111.5" y="59" text-anchor="middle" textLength="79" fill="#0b0b0c" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill-opacity=".6">Setup · x64</text>
+<svg x="206" y="30" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+</svg>

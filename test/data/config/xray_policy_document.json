@@ -1,0 +1,410 @@
+{
+  "inbounds": [
+    {
+      "port": 10808,
+      "protocol": "socks",
+      "tag": "amnezia-in",
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic",
+          "fakedns"
+        ],
+        "routeOnly": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "address": "203.0.113.10",
+        "port": 443,
+        "id": "b831381d-6324-4d53-ad4f-8cda48b30811",
+        "encryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "entry.example"
+        }
+      },
+      "tag": "proxy",
+      "targetStrategy": "UseIPv4v6"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "address": "198.51.100.9",
+        "port": 443,
+        "id": "5783a3e7-e373-51cd-8642-c83782b807c5",
+        "encryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "other.example"
+        }
+      },
+      "tag": "sel-video-0",
+      "amnezia-selector": true
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct",
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "UseIP"
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "block",
+      "settings": {
+        "firewall": [
+          {
+            "action": "block",
+            "delay": 0,
+            "logLevel": "none"
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct-dpi",
+      "streamSettings": {
+        "finalmask": {
+          "udp": [
+            {
+              "type": "noise",
+              "settings": {
+                "noise": [
+                  {
+                    "type": "base64",
+                    "packet": "wwAAAAEIeOeYRrvzeYQAAESesuIbTYvML8k+74FJlUpbpjZLkRkbfQ7pPzj/kZL9Fu+3ogPlQ8dyMeP89o8Auy/DSwZaokXfGeuOwoSnfRtQe3OzcZK8imo9mFgmDBxr+y10Kbw8odbQHHk3KTKRDD0/8g5SJAkQBIKWNLqrjZ3+1tCq9p6GcDAc3qo+UCwnJkD6S+3zJDKp/T605OBNXZ0CWT78aGf6p7S4qYfZIhlTwaLpC3DRfnoU6fjOealCm82TouI15OZz2SddeAM94DLpdzpR6RsiF50yvp6XhGGrtG4aqVV+SzXrwxUkgyMrL8hjMlEGvRjXS7KHVda1WHEENZabAalpnEbSY4+7q+Tr21kWGdnpaXbSUHc9b+m8+EjZ9uSeFiAaTZuqjCrg8Awq/bM9kmxDHbj0SrXxGSUovKcBmjQg7N8N641Stbd0FYC2MKELnYtR3ZaDLCwz0eZsJKze/qh+ta8RSm0E97GPcKXE17ZdbfVt/eF+77Aq+J85nWxlCheLfrBJqNN2DDbV56uKq/9VIWHR29TXY/vWQ0UHzPn5KpG9VO2M4wjMzZoNfgTY9YcA+ClVuFOM0BHuCg6x2LAtsR8+Ofr6F0hh/BJzTmL1+dWoznqhCeW+PC4x9NQde8tShTbnhFpwuCRL1S0c+Py2rvQJtGzbj9NQCz+jHaSTpZ35hbdQabjb6jWtKB2Ws/tc3WSZgzVVSXLD2dOgwXCwbhp7vbEsQzBPAG8zcg01mp3zV3bA9u0N66Ne0on5Y30UI79cXsBhwuqivmYW2xpHNT+o8LL7ZhmimySIExeyLDWSOSSfPu33tffnIl4Pjl48p0G3BRdr3SnqhmW1DQFKl1XODREQTAwL5dYu00NgZ9gE9NHj6UGv0Wim7q9FVzLTK3C0nUrs2EVPBZhOcKaOgOHz8L4T06vK02haE+J/n1NsKxQffG9eOsZvmY/G8iAPd4rnRQV8w1vEPgcwyIgpAfREMDEjDZo0RLpAdW4HQ0gBmuFjeKSQ3yRQhRawu4mkrZOf6vfZRS6Wt74wx0s4CUSUwVyyU+WgHMPnWTrljlkoz61LHXDtedEZbg/lD1vjA3pt2/rYmYxmz7+P8+0ozYu4WAlRxG+BwMWZP0qvnwNQNtYUEHb9i/ffKVcW/IHO7/nSSb4JII/z5+oH7otIVVHSEqhxdAWZsDzKjCFInpRjxGL3awJBHnq+ULxEB3+nQbL6sQCjexBGocISAJ9oSXItUcPc6tBxeA/L97oMOpOyFMjR/OTYNWRJjKcDEw7UugROORI+ODAsOpgLte4By2IsGyMp7Ehsi45ZNYgT+OleAgSdkK0EIbkWgQE30NAVIERobsj6FGuIKLzlpVEIb296FBO7PbnJX3wtMjn3zF1wTxlKWyJJc/QshKIFdu9iOKzmx09T+RJuNApwts1ITGtRDc/RiHX6Zuihxw2lZHiKUXKyuNz1EzOj8shdnD8CkEawlP+301xKA9Gha+qp7SeDdC+KqFHKDFxkknOqOB3ZDJUijL+9n7RbDu32TGnEaaJCkE+VQEr94woNA8SxigFvW7dKtpEGSqPticyVBQsiI0atDHBW"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "domainStrategy": "UseIP",
+          "tcpMaxSeg": 40
+        }
+      }
+    },
+    {
+      "protocol": "dns",
+      "tag": "dns-out",
+      "settings": {
+        "rules": [
+          {
+            "action": "hijack",
+            "qType": "1,28"
+          },
+          {
+            "action": "direct",
+            "qType": "65",
+            "domain": [
+              "full:video.example"
+            ]
+          },
+          {
+            "action": "return",
+            "qType": "65",
+            "domain": [
+              "full:shaped.example"
+            ]
+          },
+          {
+            "action": "return",
+            "qType": "65",
+            "domain": [
+              "domain:cdn.example.org"
+            ]
+          },
+          {
+            "action": "return",
+            "qType": "65",
+            "domain": [
+              "domain:example.org"
+            ]
+          },
+          {
+            "action": "direct",
+            "qType": "65",
+            "domain": [
+              "regexp:(?i)^ads\\."
+            ]
+          },
+          {
+            "action": "direct",
+            "qType": "65",
+            "domain": [
+              "regexp:(?i)^cdn\\."
+            ]
+          },
+          {
+            "action": "direct",
+            "qType": "65",
+            "domain": [
+              "regexp:(?i)^track\\."
+            ]
+          },
+          {
+            "action": "direct"
+          }
+        ]
+      },
+      "streamSettings": {
+        "sockopt": {
+          "dialerProxy": "proxy"
+        }
+      },
+      "amnezia-policy": true
+    }
+  ],
+  "dns": {
+    "tag": "amnezia-dns",
+    "servers": [
+      {
+        "address": "10.0.0.53",
+        "domains": [
+          "domain:corp.example"
+        ],
+        "tag": "amnezia-resolver-0",
+        "skipFallback": true
+      },
+      {
+        "address": "fakedns",
+        "domains": [
+          "full:video.example",
+          "domain:example.org",
+          "domain:cdn.example.org",
+          "full:shaped.example",
+          "regexp:(?i)^ads\\.",
+          "regexp:(?i)^cdn\\.",
+          "regexp:(?i)^track\\."
+        ],
+        "tag": "amnezia-fakedns",
+        "skipFallback": true
+      },
+      {
+        "address": "https://1.1.1.1/dns-query",
+        "tag": "amnezia-upstream-0"
+      },
+      {
+        "address": "https://1.0.0.1/dns-query",
+        "tag": "amnezia-upstream-1",
+        "finalQuery": true
+      }
+    ]
+  },
+  "fakeDns": [
+    {
+      "ipPool": "198.18.0.0/15",
+      "poolSize": 65535
+    }
+  ],
+  "burstObservatory": {
+    "subjectSelector": [
+      "sel-video-"
+    ],
+    "pingConfig": {
+      "destination": "https://probe.example/204",
+      "interval": "1m",
+      "sampling": 2,
+      "timeout": "5s"
+    },
+    "amnezia-selector": true
+  },
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "inboundTag": [
+          "amnezia-dns"
+        ],
+        "outboundTag": "proxy",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "amnezia-resolver-0"
+        ],
+        "outboundTag": "proxy",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "amnezia-upstream-0",
+          "amnezia-upstream-1"
+        ],
+        "outboundTag": "proxy",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "amnezia-in"
+        ],
+        "port": 53,
+        "network": "tcp,udp",
+        "outboundTag": "dns-out",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "ip": [
+          "1.1.1.1/32",
+          "1.0.0.1/32"
+        ],
+        "outboundTag": "proxy",
+        "ruleTag": "amnezia:resolver",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "ip": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "169.254.0.0/16",
+          "224.0.0.0/24",
+          "239.0.0.0/8",
+          "255.255.255.255/32",
+          "fe80::/10",
+          "fc00::/7",
+          "ff02::/16"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "amnezia:local",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "process": [
+          "C:/Apps/tv.exe"
+        ],
+        "ruleTag": "amnezia:application:tunnel::video",
+        "amnezia-policy": true,
+        "balancerTag": "sel-video"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "full:video.example"
+        ],
+        "ruleTag": "amnezia:domain:tunnel::video",
+        "amnezia-policy": true,
+        "balancerTag": "sel-video"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "full:shaped.example"
+        ],
+        "outboundTag": "block",
+        "ruleTag": "amnezia:domain:bypassDpi",
+        "amnezia-policy": true,
+        "protocol": [
+          "quic"
+        ]
+      },
+      {
+        "type": "field",
+        "domain": [
+          "full:shaped.example"
+        ],
+        "outboundTag": "direct-dpi",
+        "ruleTag": "amnezia:domain:bypassDpi#1",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "domain": [
+          "domain:cdn.example.org"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "amnezia:zone:bypass",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "domain": [
+          "domain:example.org"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "amnezia:zone:bypass#1",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "domain": [
+          "regexp:(?i)^ads\\."
+        ],
+        "outboundTag": "block",
+        "ruleTag": "amnezia:regex:block",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "domain": [
+          "regexp:(?i)^cdn\\."
+        ],
+        "outboundTag": "proxy",
+        "ruleTag": "amnezia:regex:tunnel",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "domain": [
+          "regexp:(?i)^track\\."
+        ],
+        "outboundTag": "block",
+        "ruleTag": "amnezia:regex:block#1",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "ip": [
+          "198.51.100.0/25"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "amnezia:ip:bypass",
+        "amnezia-policy": true
+      },
+      {
+        "type": "field",
+        "ip": [
+          "192.0.2.0/24"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "amnezia:ip:bypass#1",
+        "amnezia-policy": true
+      }
+    ],
+    "balancers": [
+      {
+        "tag": "sel-video",
+        "selector": [
+          "sel-video-"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "amnezia-selector": true
+      }
+    ]
+  }
+}

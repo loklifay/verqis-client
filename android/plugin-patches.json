@@ -1,0 +1,69 @@
+{
+  "android_file_picker": {
+    "namespace": "com.mr.flutter.plugin.filepicker",
+    "files": {
+      "kotlin/com/mr/flutter/plugin/filepicker/FilePickerDelegate.kt": [
+        {
+          "before": "FileUtils.writeBytesData(context = activity, uri, bytes) ?: uri",
+          "after": "FileUtils.writeBytesData(context = activity, uri, bytes)"
+        }
+      ],
+      "kotlin/com/mr/flutter/plugin/filepicker/FilePickerPlugin.kt": [
+        {
+          "before": "val initialDirectory = arguments?.get(\"initialDirectory\") as String?\n                val bytes =",
+          "after": "val initialDirectory = arguments[\"initialDirectory\"] as String?\n                val bytes ="
+        },
+        {
+          "before": "val initialDirectory = arguments?.get(\"initialDirectory\") as String?\n                val fileName = (arguments?.get(\"fileName\") as? String).orEmpty()",
+          "after": "val initialDirectory = arguments[\"initialDirectory\"] as String?\n                val fileName = (arguments[\"fileName\"] as? String).orEmpty()"
+        },
+        {
+          "before": "val bytes = arguments?.get(\"bytes\") as ByteArray?",
+          "after": "val bytes = arguments[\"bytes\"] as ByteArray?"
+        },
+        {
+          "before": "val fileNameWithoutExtension = \"${arguments?.get(\"fileName\")}\"",
+          "after": "val fileNameWithoutExtension = \"${arguments[\"fileName\"]}\""
+        },
+        {
+          "before": "getMimeTypes(arguments?.get(\"allowedExtensions\") as ArrayList<String>?)",
+          "after": "getMimeTypes((arguments?.get(\"allowedExtensions\") as List<*>?)?.map { requireNotNull(it as? String) }?.let { ArrayList(it) })"
+        }
+      ],
+      "kotlin/com/mr/flutter/plugin/filepicker/FileUtils.kt": [
+        {
+          "before": "private fun getCompressFormat(context: Context, uri: Uri): Bitmap.CompressFormat {",
+          "after": "private fun getCompressFormat(context: Context, uri: Uri, quality: Int): Bitmap.CompressFormat {"
+        },
+        {
+          "before": "\"WEBP\" -> Bitmap.CompressFormat.WEBP",
+          "after": "\"WEBP\" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {\n                if (quality == 100) Bitmap.CompressFormat.WEBP_LOSSLESS\n                else Bitmap.CompressFormat.WEBP_LOSSY\n            } else {\n                // Android 8-10 have no explicit lossy/lossless WebP formats.\n                @Suppress(\"DEPRECATION\")\n                val legacyWebp = Bitmap.CompressFormat.WEBP\n                legacyWebp\n            }"
+        },
+        {
+          "before": "Bitmap.CompressFormat.WEBP -> \"webp\"\n            else -> \"jpeg\"",
+          "after": "Bitmap.CompressFormat.JPEG -> \"jpeg\"\n            else -> \"webp\""
+        },
+        {
+          "before": "val format = getCompressFormat(context, originalImageUri)",
+          "after": "val format = getCompressFormat(context, originalImageUri, compressionQuality)"
+        }
+      ]
+    }
+  },
+  "camera_android_camerax": {
+    "namespace": "io.flutter.plugins.camerax",
+    "files": {}
+  },
+  "flutter_plugin_android_lifecycle": {
+    "namespace": "io.flutter.plugins.flutter_plugin_android_lifecycle",
+    "files": {}
+  },
+  "integration_test": {
+    "namespace": "dev.flutter.integration_test",
+    "files": {}
+  },
+  "shared_preferences_android": {
+    "namespace": "io.flutter.plugins.sharedpreferences",
+    "files": {}
+  }
+}

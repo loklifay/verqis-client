@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ja-jp" Language="1041"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] セットアップ" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="最小化" />
+  <String Id="WindowClose" Value="閉じる" />
+  <String Id="WindowLanguage" Value="言語" />
+  <String Id="LanguageHeader" Value="インストーラーの言語" />
+  <String Id="LanguageBack" Value="戻る" />
+
+  <String Id="StepOptions" Value="オプション" />
+  <String Id="StepInstall" Value="インストール" />
+  <String Id="StepUpgrade" Value="アップデート" />
+  <String Id="StepConfirm" Value="確認" />
+  <String Id="StepRemove" Value="削除" />
+  <String Id="StepDone" Value="完了" />
+
+  <String Id="FooterCancel" Value="キャンセル" />
+  <String Id="FooterClose" Value="閉じる" />
+  <String Id="FooterLicense" Value="ライセンス" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="セットアップのログ" />
+
+  <String Id="HelpHeader" Value="コマンドライン" />
+  <String Id="HelpText" Value="/install | /uninstall — インストールまたは削除。既定はインストール。&#xA;/quiet — ウィンドウも確認も表示しない。&#xA;/passive — 進行状況のみ表示。&#xA;&#xA;DESKTOPSHORTCUT=0 — デスクトップにショートカットを作成しない。&#xA;AUTOSTART=1 — サインイン時に開始。&#xA;REMOVEUSERDATA=1 — 削除時にサーバー、ルール、設定、ログもまとめて削除。&#xA;&#xA;/norestart — コンピューターを再起動しない。&#xA;/log setup.txt — ログを %TEMP% ではなくこのファイルに書き込む。" />
+  <String Id="HelpCloseButton" Value="閉じる" />
+
+  <String Id="InstallHeader" Value="Verqis のインストール" />
+  <String Id="InstallUpgradeHeader" Value="Verqis のアップデート" />
+  <String Id="InstallMessage" Value="アプリとトンネルを確立するサービスが、このコンピューターのすべてのユーザー向けにインストールされます。" />
+  <String Id="InstallUpgradeMessage" Value="バージョン [DisplayVersion] がインストールされます。サーバー、ルール、設定はそのまま残ります。" />
+  <String Id="InstallDesktopShortcut" Value="デスクトップのショートカット" />
+  <String Id="InstallAutostart" Value="サインイン時に開始" />
+  <String Id="InstallInstallButton" Value="インストール" />
+  <String Id="InstallUpgradeButton" Value="アップデート" />
+
+  <String Id="ProgressHeader" Value="インストール中" />
+  <String Id="ProgressUpgradeHeader" Value="アップデート中" />
+  <String Id="ProgressUninstallHeader" Value="削除中" />
+  <String Id="StatusPreparing" Value="準備中..." />
+  <String Id="StatusPrevious" Value="以前のバージョンを削除中..." />
+  <String Id="StatusStopService" Value="サービスを停止中..." />
+  <String Id="StatusRemoveService" Value="サービスを削除中..." />
+  <String Id="StatusFiles" Value="ファイルをコピー中..." />
+  <String Id="StatusRemoveFiles" Value="ファイルを削除中..." />
+  <String Id="StatusService" Value="トンネルサービスを登録中..." />
+  <String Id="StatusStartService" Value="トンネルサービスを開始中..." />
+  <String Id="StatusShortcuts" Value="ショートカットを作成中..." />
+  <String Id="StatusRemoveData" Value="構成を削除中..." />
+  <String Id="StatusFinishing" Value="仕上げ中..." />
+  <String Id="StatusRollingBack" Value="変更を元に戻しています..." />
+  <String Id="StatusCanceling" Value="キャンセル中..." />
+
+  <String Id="ModifyHeader" Value="Verqis の削除" />
+  <String Id="ModifyMessage" Value="アプリ、サービス、ドライバーがこのコンピューターから削除されます。" />
+  <String Id="ModifyInstalledHeader" Value="Verqis はインストール済みです" />
+  <String Id="ModifyInstalledMessage" Value="このコンピューターにはバージョン [DisplayVersion] がインストール済みです。このインストーラーでは削除のみ行えます。アップデートには新しいバージョンのインストーラーを実行します。" />
+  <String Id="ModifyRemoveUserData" Value="構成と設定も削除する" />
+  <String Id="ModifyRemoveUserDataHint" Value="キーを含むサーバー、トラフィックのルール、アプリの設定とログ。削除しない場合は残り、次回のインストールで再び使われます。サービスのログはどちらの場合も削除されます。" />
+  <String Id="ModifyUninstallButton" Value="削除" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis をインストールしました" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis をアップデートしました" />
+  <String Id="SuccessUninstallHeader" Value="Verqis を削除しました" />
+  <String Id="SuccessLaunchButton" Value="開く" />
+  <String Id="SuccessRestartText" Value="完了するにはコンピューターの再起動が必要です。" />
+  <String Id="SuccessRestartButton" Value="再起動" />
+  <String Id="SuccessCloseButton" Value="閉じる" />
+
+  <String Id="FailureInstallHeader" Value="インストールに失敗しました" />
+  <String Id="FailureUpgradeHeader" Value="アップデートに失敗しました" />
+  <String Id="FailureUninstallHeader" Value="削除に失敗しました" />
+  <String Id="FailureCanceledHeader" Value="キャンセルしました" />
+  <String Id="FailureCanceledMessage" Value="変更された内容はすべて元に戻りました。" />
+  <String Id="FailureRestartText" Value="ロールバックを完了するにはコンピューターの再起動が必要です。" />
+  <String Id="FailureRestartButton" Value="再起動" />
+  <String Id="FailureCloseButton" Value="閉じる" />
+
+  <String Id="ConfirmCancelMessage" Value="インストールを中止しますか？ここまでの変更はすべて元に戻されます。" />
+  <String Id="ConfirmCancelStay" Value="続ける" />
+  <String Id="ConfirmCancelLeave" Value="中止" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="キャンセル" />
+  <String Id="ButtonAbort" Value="中止" />
+  <String Id="ButtonRetry" Value="再試行" />
+  <String Id="ButtonIgnore" Value="スキップ" />
+  <String Id="ButtonYes" Value="はい" />
+  <String Id="ButtonNo" Value="いいえ" />
+  <String Id="ButtonTryAgain" Value="もう一度" />
+  <String Id="ButtonContinue" Value="続ける" />
+</WixLocalization>

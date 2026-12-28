@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the bundle is called before it has a window: the entry in Programs and
+  Features, and the names in the progress line. The strings the window itself
+  shows live in `theme/`, where they are chosen at run time by the language of
+  the system rather than at build time by the culture of this file — except
+  the refusals before the first page, which are read before those strings are
+  and so carry both languages.
+-->
+<WixLocalization Culture="en-us" Language="1033"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="BundleName" Value="Verqis" />
+  <String Id="BundleManufacturer" Value="Verqis" />
+  <String Id="UnsupportedWindows" Value="Verqis needs Windows 10 or later.&#xA;Verqis работает на Windows 10 и новее." />
+  <String Id="NeedsX64" Value="This installer is for x64 computers; this one needs VerqisSetup-arm64.exe.&#xA;Этот установщик для компьютеров x64, здесь нужен VerqisSetup-arm64.exe." />
+  <String Id="NeedsArm64" Value="This installer is for Arm computers; this one needs VerqisSetup-x64.exe.&#xA;Этот установщик для компьютеров на Arm, здесь нужен VerqisSetup-x64.exe." />
+</WixLocalization>

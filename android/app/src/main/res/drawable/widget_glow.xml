@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tinted by the provider: the state's colour fading out from the middle. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="48dp"
+        android:startColor="#88FFFFFF"
+        android:endColor="#00FFFFFF" />
+    <size android:width="96dp" android:height="96dp" />
+</shape>

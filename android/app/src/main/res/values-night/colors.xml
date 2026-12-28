@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widgetSurface">#FF17171B</color>
+    <color name="widgetTextPrimary">#FFF2F2F4</color>
+    <color name="widgetTextSecondary">#FFA0A0A8</color>
+    <color name="widgetConnected">#FF3FD68A</color>
+    <color name="widgetPending">#FFF5A524</color>
+    <color name="widgetIdle">#FF868691</color>
+    <color name="widgetRaised">#FF202026</color>
+    <color name="widgetOnState">#FF0B0B0D</color>
+    <color name="widgetHair">#17F2F2F4</color>
+    <color name="widgetGlassSurface">#8C17171B</color>
+    <color name="widgetGlassChip">#99202026</color>
+    <color name="widgetEmphasis">#FFA88BFA</color>
+    <color name="widgetInfo">#FF5AA9F5</color>
+    <color name="widgetOnWallpaper">#FFFFFFFF</color>
+</resources>

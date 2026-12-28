@@ -1,0 +1,564 @@
+{
+  "about": [
+    "How a session kept before the cores read only flat outbounds is read back, by",
+    "both halves that raise a tunnel without the app:",
+    "android/xray/src/test/kotlin/XrayProxiesTest.kt and",
+    "verqis-service/internal/tunnel/xray/proxies_cases_test.go.",
+    "",
+    "`documents` are XRay documents and `sessions` whole session configs. A case",
+    "has the `expected` result, compared as JSON values, or is `unchanged`, when",
+    "the text must come back as it went in. {\"$json\": value} stands for the",
+    "text of value, as the documents and some configs travel inside a session."
+  ],
+  "documents": [
+    {
+      "name": "a VLESS server and its user move into the settings",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "tag": "proxy",
+            "settings": {
+              "vnext": [
+                {
+                  "address": "vpn.example.org",
+                  "port": 443,
+                  "users": [{"id": "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31", "encryption": "none", "flow": "xtls-rprx-vision"}]
+                }
+              ]
+            },
+            "streamSettings": {"network": "raw", "security": "reality"}
+          },
+          {"protocol": "freedom", "tag": "direct"},
+          "not an outbound"
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "tag": "proxy",
+            "settings": {
+              "address": "vpn.example.org",
+              "port": 443,
+              "id": "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            },
+            "streamSettings": {"network": "raw", "security": "reality"}
+          },
+          {"protocol": "freedom", "tag": "direct"},
+          "not an outbound"
+        ]
+      }
+    },
+    {
+      "name": "a VMess Mux moves into the settings with the old default",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "VMess",
+            "settings": {
+              "vnext": [{"address": "vpn.example.org", "port": 443, "users": [{"id": "a", "alterId": 0}]}]
+            },
+            "mux": {"enabled": true, "xudpConcurrency": 16}
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "VMess",
+            "settings": {
+              "address": "vpn.example.org",
+              "port": 443,
+              "id": "a",
+              "alterId": 0,
+              "multiplex": {"maxInnerConns": 8, "xudpMaxInnerConns": 16}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a negative concurrency keeps TCP past Mux",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443, "id": "a"},
+            "mux": {"enabled": true, "concurrency": -1, "xudpConcurrency": -5, "xudpProxyUDP443": "skip"}
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {
+              "address": "vpn.example.org",
+              "port": 443,
+              "id": "a",
+              "multiplex": {"maxInnerConns": 0, "xudpMaxInnerConns": 0, "xudpProxyUDP443": "skip"}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a Mux written as text is read as the app reads it",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443, "id": "a"},
+            "mux": {"enabled": "1", "concurrency": " 4 "}
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {
+              "address": "vpn.example.org",
+              "port": 443,
+              "id": "a",
+              "multiplex": {"maxInnerConns": 4, "xudpMaxInnerConns": 0}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a Mux switched off, on a protocol that takes none, or beside a multiplex is dropped",
+      "document": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "a.example.org", "id": "a"}, "mux": {"enabled": false, "concurrency": 8}},
+          {"protocol": "trojan", "settings": {"address": "b.example.org", "password": "p"}, "mux": {"enabled": true}},
+          {"protocol": "freedom", "mux": {"enabled": true}},
+          {
+            "protocol": "vmess",
+            "settings": {"address": "c.example.org", "id": "c", "multiplex": {"maxInnerConns": 2}},
+            "mux": {"enabled": true, "concurrency": 16}
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "a.example.org", "id": "a"}},
+          {"protocol": "trojan", "settings": {"address": "b.example.org", "password": "p"}},
+          {"protocol": "freedom"},
+          {"protocol": "vmess", "settings": {"address": "c.example.org", "id": "c", "multiplex": {"maxInnerConns": 2}}}
+        ]
+      }
+    },
+    {
+      "name": "a multiplex kept under the names before December 2026 takes the new ones",
+      "document": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "a.example.org", "id": "a", "multiplex": {"concurrency": 4, "xudpConcurrency": 16, "xudpMaxInnerConns": 2}}}
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "a.example.org", "id": "a", "multiplex": {"maxInnerConns": 4, "xudpMaxInnerConns": 2}}}
+        ]
+      }
+    },
+    {
+      "name": "a Shadowsocks server carries its credentials itself",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "shadowsocks",
+            "settings": {"servers": [{"address": "203.0.113.7", "port": 8388, "method": "aes-256-gcm", "password": "s3cret"}]}
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "shadowsocks",
+            "settings": {"address": "203.0.113.7", "port": 8388, "method": "aes-256-gcm", "password": "s3cret"}
+          }
+        ]
+      }
+    },
+    {
+      "name": "an HTTP proxy keeps its headers beside the user, a SOCKS one needs no user",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "http",
+            "settings": {
+              "servers": [{"address": "198.51.100.9", "port": 3128, "users": [{"user": "me", "pass": "secret"}]}],
+              "headers": {"X-Token": "t"}
+            }
+          },
+          {"protocol": "socks", "settings": {"servers": [{"address": "127.0.0.1", "port": 1080, "users": []}]}}
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "http",
+            "settings": {"address": "198.51.100.9", "port": 3128, "user": "me", "pass": "secret", "headers": {"X-Token": "t"}}
+          },
+          {"protocol": "socks", "settings": {"address": "127.0.0.1", "port": 1080}}
+        ]
+      }
+    },
+    {
+      "name": "a flat address wins over the list, as in the core",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "trojan",
+            "settings": {
+              "address": "new.example.org",
+              "port": 443,
+              "password": "p",
+              "servers": [{"address": "old.example.org", "port": 443}]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {"protocol": "trojan", "settings": {"address": "new.example.org", "port": 443, "password": "p"}}
+        ]
+      }
+    },
+    {
+      "name": "two servers are left for the core to refuse",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "trojan",
+            "settings": {"servers": [{"address": "a.example.org", "port": 443}, {"address": "b.example.org", "port": 443}]}
+          }
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "two users of one server, or none where one is needed, are left as they are",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vmess",
+            "settings": {"vnext": [{"address": "vpn.example.org", "port": 443, "users": [{"id": "a"}, {"id": "b"}]}]}
+          },
+          {"protocol": "vless", "settings": {"vnext": [{"address": "vpn.example.org", "port": 443}]}}
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "a document already flat is handed back as it is",
+      "document": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "vpn.example.org", "port": 443, "id": "a", "multiplex": {"maxInnerConns": 8}}},
+          {"protocol": "freedom", "tag": "direct"}
+        ]
+      },
+      "unchanged": true
+    }
+  ],
+  "sessions": [
+    {
+      "name": "an XRay session gets its document flat and keeps the rest",
+      "session": {
+        "protocol": "xray",
+        "hostName": "vpn.example.org",
+        "sessionServerId": "s1",
+        "mtu": 1400,
+        "xray_config_data": {
+          "config": {"$json": {
+            "outbounds": [
+              {
+                "protocol": "vless",
+                "settings": {"vnext": [{"address": "vpn.example.org", "port": 443, "users": [{"id": "a", "encryption": "none"}]}]},
+                "mux": {"enabled": true}
+              }
+            ]
+          }}
+        }
+      },
+      "expected": {
+        "protocol": "xray",
+        "hostName": "vpn.example.org",
+        "sessionServerId": "s1",
+        "mtu": 1400,
+        "xray_config_data": {
+          "config": {"$json": {
+            "outbounds": [
+              {
+                "protocol": "vless",
+                "settings": {
+                  "address": "vpn.example.org",
+                  "port": 443,
+                  "id": "a",
+                  "encryption": "none",
+                  "multiplex": {"maxInnerConns": 8, "xudpMaxInnerConns": 0}
+                }
+              }
+            ]
+          }}
+        }
+      }
+    },
+    {
+      "name": "a Shadowsocks session over XRay keeps its document under its own key",
+      "session": {
+        "protocol": "ssxray",
+        "hostName": "203.0.113.7",
+        "ssxray_config_data": {
+          "config": {"$json": {
+            "outbounds": [
+              {"protocol": "shadowsocks", "settings": {"servers": [{"address": "203.0.113.7", "port": 8388, "method": "chacha20-ietf-poly1305", "password": "p"}]}}
+            ]
+          }}
+        }
+      },
+      "expected": {
+        "protocol": "ssxray",
+        "hostName": "203.0.113.7",
+        "ssxray_config_data": {
+          "config": {"$json": {
+            "outbounds": [
+              {"protocol": "shadowsocks", "settings": {"address": "203.0.113.7", "port": 8388, "method": "chacha20-ietf-poly1305", "password": "p"}}
+            ]
+          }}
+        }
+      }
+    },
+    {
+      "name": "an XRay first hop of a WireGuard-family session gets flat",
+      "session": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k", "Jc": "4"},
+        "clientEntry": {
+          "protocol": "xray",
+          "hostName": "entry.example.org",
+          "door": {"port": 10808, "user": "u", "password": "p"},
+          "xray_config_data": {
+            "config": {"$json": {
+              "outbounds": [
+                {"protocol": "trojan", "settings": {"servers": [{"address": "entry.example.org", "port": 443, "password": "t"}]}}
+              ]
+            }}
+          }
+        }
+      },
+      "expected": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k", "Jc": "4"},
+        "clientEntry": {
+          "protocol": "xray",
+          "hostName": "entry.example.org",
+          "door": {"port": 10808, "user": "u", "password": "p"},
+          "xray_config_data": {
+            "config": {"$json": {
+              "outbounds": [
+                {"protocol": "trojan", "settings": {"address": "entry.example.org", "port": 443, "password": "t"}}
+              ]
+            }}
+          }
+        }
+      }
+    },
+    {
+      "name": "the servers of networks and the base, kept as objects, get flat",
+      "session": {
+        "protocol": "awg",
+        "sessionServerId": "home",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [
+          {
+            "transport": "wifi",
+            "network": {"transport": "wifi", "ssid": "Cafe"},
+            "config": {
+              "protocol": "xray",
+              "sessionServerId": "far",
+              "xray_config_data": {
+                "config": {"$json": {
+                  "outbounds": [
+                    {"protocol": "vless", "settings": {"vnext": [{"address": "far.example.org", "port": 443, "users": [{"id": "f"}]}]}}
+                  ]
+                }}
+              }
+            }
+          }
+        ],
+        "networkBase": {
+          "sessionServerId": "near",
+          "config": {
+            "protocol": "xray",
+            "sessionServerId": "near",
+            "xray_config_data": {
+              "config": {"$json": {
+                "outbounds": [
+                  {"protocol": "vmess", "settings": {"vnext": [{"address": "near.example.org", "port": 443, "users": [{"id": "n"}]}]}}
+                ]
+              }}
+            }
+          }
+        }
+      },
+      "expected": {
+        "protocol": "awg",
+        "sessionServerId": "home",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [
+          {
+            "transport": "wifi",
+            "network": {"transport": "wifi", "ssid": "Cafe"},
+            "config": {
+              "protocol": "xray",
+              "sessionServerId": "far",
+              "xray_config_data": {
+                "config": {"$json": {
+                  "outbounds": [
+                    {"protocol": "vless", "settings": {"address": "far.example.org", "port": 443, "id": "f"}}
+                  ]
+                }}
+              }
+            }
+          }
+        ],
+        "networkBase": {
+          "sessionServerId": "near",
+          "config": {
+            "protocol": "xray",
+            "sessionServerId": "near",
+            "xray_config_data": {
+              "config": {"$json": {
+                "outbounds": [
+                  {"protocol": "vmess", "settings": {"address": "near.example.org", "port": 443, "id": "n"}}
+                ]
+              }}
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "the servers of networks alone get flat without a base",
+      "session": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [
+          {
+            "transport": "wifi",
+            "config": {"protocol": "awg", "awg_config_data": {"client_priv_key": "j"}}
+          },
+          {
+            "transport": "cellular",
+            "config": {
+              "protocol": "xray",
+              "sessionServerId": "far",
+              "xray_config_data": {
+                "config": {"$json": {
+                  "outbounds": [
+                    {"protocol": "vless", "settings": {"vnext": [{"address": "far.example.org", "port": 443, "users": [{"id": "f"}]}]}}
+                  ]
+                }}
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [
+          {
+            "transport": "wifi",
+            "config": {"protocol": "awg", "awg_config_data": {"client_priv_key": "j"}}
+          },
+          {
+            "transport": "cellular",
+            "config": {
+              "protocol": "xray",
+              "sessionServerId": "far",
+              "xray_config_data": {
+                "config": {"$json": {
+                  "outbounds": [
+                    {"protocol": "vless", "settings": {"address": "far.example.org", "port": 443, "id": "f"}}
+                  ]
+                }}
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a base kept as text stays text",
+      "session": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [],
+        "networkBase": {
+          "sessionServerId": "near",
+          "config": {"$json": {
+            "protocol": "xray",
+            "xray_config_data": {
+              "config": {"$json": {
+                "outbounds": [
+                  {"protocol": "vless", "settings": {"vnext": [{"address": "near.example.org", "port": 443, "users": [{"id": "n"}]}]}}
+                ]
+              }}
+            }
+          }}
+        }
+      },
+      "expected": {
+        "protocol": "awg",
+        "awg_config_data": {"client_priv_key": "k"},
+        "networkServers": [],
+        "networkBase": {
+          "sessionServerId": "near",
+          "config": {"$json": {
+            "protocol": "xray",
+            "xray_config_data": {
+              "config": {"$json": {
+                "outbounds": [
+                  {"protocol": "vless", "settings": {"address": "near.example.org", "port": 443, "id": "n"}}
+                ]
+              }}
+            }
+          }}
+        }
+      }
+    },
+    {
+      "name": "a session already flat comes back as it was written",
+      "session": {
+        "protocol": "xray",
+        "hostName": "vpn.example.org",
+        "xray_config_data": {
+          "config": {"$json": {
+            "outbounds": [
+              {"protocol": "vless", "settings": {"address": "vpn.example.org", "port": 443, "id": "a"}}
+            ]
+          }}
+        },
+        "networkBase": {"sessionServerId": "s", "config": {"protocol": "awg", "awg_config_data": {"client_priv_key": "k"}}}
+      },
+      "unchanged": true
+    },
+    {
+      "name": "a document that does not read is left for the engine to refuse",
+      "session": {"protocol": "xray", "xray_config_data": {"config": "{\"outbounds\": ["}},
+      "unchanged": true
+    },
+    {
+      "name": "a session of another protocol is left alone",
+      "session": {"protocol": "awg", "awg_config_data": {"client_priv_key": "k", "H1": "1-2"}, "dns1": "1.1.1.1"},
+      "unchanged": true
+    }
+  ]
+}

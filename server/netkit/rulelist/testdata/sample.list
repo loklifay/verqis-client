@@ -1,0 +1,6 @@
+#verqis-rule-list 1
+.example.com
+.xn--e1afmkfd.xn--p1ai
+=_dmarc.example.org
+=ads.example.net
+=example.com

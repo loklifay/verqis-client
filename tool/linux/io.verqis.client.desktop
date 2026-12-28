@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Verqis
+GenericName=VPN client
+Comment=VPN on servers of your own
+Exec=/opt/verqis/verqis_client %u
+Icon=io.verqis.client
+Terminal=false
+Categories=Network;
+Keywords=VPN;AmneziaWG;WireGuard;XRay;
+MimeType=x-scheme-handler/vpn;x-scheme-handler/verqis;
+StartupWMClass=io.verqis.client

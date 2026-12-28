@@ -1,0 +1,10 @@
+{
+  "commands": [
+    {"word": "connect", "entrances": ["link", "plugin", "console", "mcp"]},
+    {"word": "disconnect", "entrances": ["link", "plugin", "console", "mcp"]},
+    {"word": "toggle", "entrances": ["link", "plugin", "console"]},
+    {"word": "server", "entrances": ["link"]},
+    {"word": "servers", "entrances": ["link"]},
+    {"word": "reset", "entrances": ["link"]}
+  ]
+}

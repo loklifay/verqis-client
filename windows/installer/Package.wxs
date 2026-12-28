@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The application, the privileged service and the drivers, in one directory.
+     The kernel service of the split tunnel driver is created by the application, with
+     consent. -->
+<?include UpgradeCode.wxi ?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <Package Name="!(loc.ProductName)"
+           Manufacturer="!(loc.Manufacturer)"
+           Version="$(Version)"
+           UpgradeCode="$(PackageUpgradeCode)"
+           Scope="perMachine"
+           Compressed="yes"
+           InstallerVersion="500">
+
+    <!-- A second build of one version is an upgrade as well. Side by side, the bundle
+         would then take the first one out, and the service with its data. -->
+    <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)"
+                  AllowSameVersionUpgrades="yes"
+                  Schedule="afterInstallInitialize" />
+    <!-- LZX with the largest window takes 1.4 MiB off the package. -->
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Not ARPSYSTEMCOMPONENT: the bundle hides this package by passing that
+         property, and a package deployed on its own needs an entry to be removed
+         from. -->
+    <Icon Id="VerqisIcon" SourceFile="$(IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="VerqisIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Set by the bundle from the checkbox on its uninstall page. -->
+    <Property Id="REMOVEUSERDATA" Value="0" Secure="yes" />
+    <!-- The roaming profile of whoever started the bundle, which the elevated session
+         cannot know. This session's own when the package runs alone. -->
+    <Property Id="USERAPPDATAFOLDER" Secure="yes" />
+    <SetProperty Id="USERAPPDATAFOLDER"
+                 Value="[AppDataFolder]"
+                 Before="CostFinalize"
+                 Sequence="execute"
+                 Condition="NOT USERAPPDATAFOLDER" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <!-- Not the localised product name: the bundle names the same folder to offer
+           «Open». -->
+      <Directory Id="INSTALLFOLDER" Name="$(ProductFolder)">
+        <!-- Only the console binary is on PATH, not the folder with the VC runtime
+             and wintun.dll. -->
+        <Directory Id="CONSOLEFOLDER" Name="bin" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="CommonAppDataFolder" />
+
+    <!-- Set by the bundle from the two boxes on its install page. `Secure` carries a
+         property into the elevated session. -->
+    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+    <Property Id="AUTOSTART" Value="0" Secure="yes" />
+    <!-- The account of whoever ticked the box, empty for a quiet run. -->
+    <Property Id="AUTOSTARTREQUESTER" Secure="yes" />
+
+    <Feature Id="Main" Title="!(loc.ProductName)" Level="1">
+      <ComponentGroupRef Id="BundleFiles" />
+      <ComponentGroupRef Id="ServiceDrivers" />
+      <ComponentRef Id="ServiceExecutable" />
+      <ComponentRef Id="ConsoleExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="NoDesktopShortcut" />
+      <ComponentRef Id="RememberedSetup" />
+      <ComponentRef Id="UrlSchemes" />
+    </Feature>
+
+    <!-- Walked, so the DLL of a new plugin is included. `tool/build_installer.dart`
+         refuses a library the current build did not lay down. -->
+    <ComponentGroup Id="BundleFiles" Directory="INSTALLFOLDER" Source="$(ReleaseDir)">
+      <Files Include="**">
+        <Exclude Files="verqis-service.exe" />
+        <Exclude Files="wintun.dll" />
+        <Exclude Files="mullvad-split-tunnel.*" />
+        <Exclude Files="bin\**" />
+        <!-- `dartjni.dll` comes with `path_provider` for Android alone. The portable
+             archive leaves out the same, from `unshippedFiles` in
+             `tool/build_installer.dart`. -->
+        <Exclude Files="dartjni.dll" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Out of the walked group, as a component with an environment variable needs a
+         key path of its own. `Part="last"` appends to PATH, `Permanent="no"` takes
+         the entry off with the product. -->
+    <Component Id="ConsoleExecutable" Directory="CONSOLEFOLDER">
+      <File Id="VerqisConsoleExecutable"
+            Source="$(ReleaseDir)\bin\verqis.exe"
+            KeyPath="yes" />
+      <Environment Id="ConsoleOnPath"
+                   Name="PATH"
+                   Value="[CONSOLEFOLDER]"
+                   Part="last"
+                   Action="set"
+                   System="yes"
+                   Permanent="no" />
+    </Component>
+
+    <!-- An arm64 package carries the x64 interface, which runs emulated, and the
+         arm64 service. One directory, because the loader looks for a driver beside
+         the process that opens it. -->
+    <ComponentGroup Id="ServiceDrivers" Directory="INSTALLFOLDER" Source="$(ServiceDir)">
+      <Files Include="wintun.dll" />
+      <Files Include="mullvad-split-tunnel.*" />
+    </ComponentGroup>
+
+    <Component Id="ServiceExecutable" Directory="INSTALLFOLDER">
+      <File Id="VerqisServiceExecutable"
+            Source="$(ServiceDir)\verqis-service.exe"
+            KeyPath="yes" />
+      <ServiceInstall Id="VerqisServiceInstall"
+                      Name="VerqisService"
+                      DisplayName="!(loc.ServiceDisplayName)"
+                      Description="!(loc.ServiceDescription)"
+                      Type="ownProcess"
+                      Start="auto"
+                      ErrorControl="normal"
+                      Account="LocalSystem"
+                      Vital="yes" />
+      <ServiceControl Id="VerqisServiceControl"
+                      Name="VerqisService"
+                      Start="install"
+                      Stop="both"
+                      Remove="uninstall"
+                      Wait="yes" />
+    </Component>
+
+    <!-- Created only where there is none yet: Windows Installer deletes and creates a
+         shortcut it rewrites, and Explorer moves the icon to the first free cell. One
+         this package did not create is removed by `verqis-service.exe uninstall`. -->
+    <Property Id="DESKTOPSHORTCUTFOUND">
+      <DirectorySearch Id="SharedDesktop" Path="[DesktopFolder]" Depth="0">
+        <FileSearch Name="!(loc.ProductName).lnk" />
+      </DirectorySearch>
+    </Property>
+    <Component Id="DesktopShortcut" Directory="DesktopFolder"
+               Condition="DESKTOPSHORTCUT = 1 AND NOT DESKTOPSHORTCUTFOUND">
+      <Shortcut Id="VerqisDesktopShortcut"
+                Name="!(loc.ProductName)"
+                Description="!(loc.ShortcutDescription)"
+                Target="[INSTALLFOLDER]verqis_client.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client"
+                     Name="DesktopShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <!-- Neither an upgrade nor the component above removes a shortcut that is already
+         there. -->
+    <Component Id="NoDesktopShortcut" Directory="DesktopFolder"
+               Condition="DESKTOPSHORTCUT &lt;&gt; 1">
+      <RemoveFile Id="RemoveDesktopShortcut"
+                  Name="!(loc.ProductName).lnk"
+                  On="install" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client"
+                     Name="NoDesktopShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <!-- Outlives the installation, so a reinstall opens with the boxes as they were
+         left.
+         `AutostartRequestedBy` is a request to the account in
+         `AutostartRequestedFor`, whose application reads it once and writes its own
+         `Run` entry. The moment of installation makes the same version ask anew, an
+         empty value asks for nothing. -->
+    <Component Id="RememberedSetup" Directory="INSTALLFOLDER" Permanent="yes">
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client\Setup"
+                     Name="DesktopShortcut"
+                     Type="integer"
+                     Value="[DESKTOPSHORTCUT]"
+                     KeyPath="yes" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client\Setup"
+                     Name="Autostart"
+                     Type="integer"
+                     Value="[AUTOSTART]" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client\Setup"
+                     Name="AutostartRequestedBy"
+                     Type="string"
+                     Value="[AutostartRequest]" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client\Setup"
+                     Name="AutostartRequestedFor"
+                     Type="string"
+                     Value="[AutostartRequestFor]" />
+    </Component>
+
+    <SetProperty Id="AutostartRequest"
+                 Value="[ProductVersion] [Date] [Time]"
+                 Before="CostFinalize"
+                 Sequence="both"
+                 Condition="AUTOSTART = 1 AND AUTOSTARTREQUESTER" />
+    <SetProperty Id="AutostartRequestFor"
+                 Value="[AUTOSTARTREQUESTER]"
+                 Before="CostFinalize"
+                 Sequence="both"
+                 Condition="AUTOSTART = 1 AND AUTOSTARTREQUESTER" />
+
+    <!-- Windows passes a scheme only to an application registered for it. A copy
+         already running takes the link over from the one the click started. -->
+    <Component Id="UrlSchemes" Directory="INSTALLFOLDER">
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client"
+                     Name="UrlSchemes"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+      <RegistryKey Root="HKLM" Key="Software\Classes\vpn">
+        <RegistryValue Type="string" Value="!(loc.UrlSchemeDescription)" />
+        <RegistryValue Name="URL Protocol" Type="string" Value="" />
+        <RegistryValue Key="DefaultIcon"
+                       Type="string"
+                       Value="&quot;[INSTALLFOLDER]verqis_client.exe&quot;,0" />
+        <RegistryValue Key="shell\open\command"
+                       Type="string"
+                       Value="&quot;[INSTALLFOLDER]verqis_client.exe&quot; &quot;%1&quot;" />
+      </RegistryKey>
+      <RegistryKey Root="HKLM" Key="Software\Classes\verqis">
+        <RegistryValue Type="string" Value="!(loc.UrlSchemeDescription)" />
+        <RegistryValue Name="URL Protocol" Type="string" Value="" />
+        <RegistryValue Key="DefaultIcon"
+                       Type="string"
+                       Value="&quot;[INSTALLFOLDER]verqis_client.exe&quot;,0" />
+        <RegistryValue Key="shell\open\command"
+                       Type="string"
+                       Value="&quot;[INSTALLFOLDER]verqis_client.exe&quot; &quot;%1&quot;" />
+      </RegistryKey>
+    </Component>
+
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+      <Shortcut Id="VerqisShortcut"
+                Name="!(loc.ProductName)"
+                Description="!(loc.ShortcutDescription)"
+                Target="[INSTALLFOLDER]verqis_client.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\Verqis\Client"
+                     Name="Shortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <!-- The button inside the application registers the same service from another
+         directory, and Windows Installer cannot create one that exists. Runs after
+         the files, as it needs the executable. -->
+    <CustomAction Id="RemovePreviousService"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; remove-previous"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- `remove-previous` records the registration, the state and the directory it
+         takes away, and sets the old files aside. This rollback puts them back once
+         Windows Installer has removed its own service. -->
+    <CustomAction Id="RestorePreviousService"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; restore-previous"
+                  Execute="rollback"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- Deferred and checked: an uncommitted record has the next install take this
+         one's service down, and a commit action does not run with rollback disabled.
+         On a later rollback `restore-previous` takes the mark back first. -->
+    <CustomAction Id="CommitPreviousService"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; commit-previous"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="check" />
+
+    <!-- Removes only what the mark above made safe to lose. What is left goes with
+         the next install. -->
+    <CustomAction Id="LetGoPreviousService"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; commit-previous let-go"
+                  Execute="commit"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- The path is resolved here: a deferred action runs in session 0, under another
+         account. -->
+    <CustomAction Id="RemoveUserData"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; remove-user-data &quot;[USERAPPDATAFOLDER]io.verqis\verqis_client&quot;"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- Removes the data directory under ProgramData, the `VerqisSplitTunnel` kernel
+         service and the autostart entries pointing into this folder. Runs after
+         `DeleteServices`, with its own service already gone. -->
+    <CustomAction Id="RemoveServiceLeftovers"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; uninstall"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- The two actions above set directories aside, and these put them back on
+         rollback. Each comes before the action it undoes, so it runs while the
+         executable is in place. -->
+    <CustomAction Id="PutBackServiceData"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; put-back-data"
+                  Execute="rollback"
+                  Impersonate="no"
+                  Return="ignore" />
+    <CustomAction Id="PutBackUserData"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="&quot;[INSTALLFOLDER]verqis-service.exe&quot; put-back-user-data &quot;[USERAPPDATAFOLDER]io.verqis\verqis_client&quot;"
+                  Execute="rollback"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- The installed executable is gone by the commit, so `uninstall` leaves a copy
+         of itself among the data set aside, and this runs it. With rollback disabled
+         the next install or start of the service does the same. -->
+    <CustomAction Id="FinishRemovals"
+                  Directory="CommonAppDataFolder"
+                  ExeCommand="&quot;[CommonAppDataFolder]Verqis Service.removing\verqis-service.exe&quot; finish-removals"
+                  Execute="commit"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <!-- Fails the install at its end when WIXFAILWHENDEFERRED=1 is passed, to
+         exercise the rollback. Does nothing without it. -->
+    <util:FailWhenDeferred />
+
+    <InstallExecuteSequence>
+      <!-- A shortcut deleted and created again by an upgrade lands in the first free
+           cell of the desktop. Only an old package that carries this condition keeps
+           its shortcuts. -->
+      <RemoveShortcuts Condition="NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RestorePreviousService"
+              Before="RemovePreviousService"
+              Condition="NOT REMOVE" />
+      <Custom Action="RemovePreviousService"
+              After="InstallFiles"
+              Condition="NOT REMOVE" />
+      <Custom Action="CommitPreviousService"
+              Before="InstallFinalize"
+              Condition="NOT REMOVE" />
+      <Custom Action="LetGoPreviousService"
+              After="CommitPreviousService"
+              Condition="NOT REMOVE" />
+      <!-- `UPGRADINGPRODUCTCODE` marks a removal that is the first half of an
+           upgrade, which keeps the kernel service and the log of the service. -->
+      <Custom Action="PutBackServiceData"
+              Before="RemoveServiceLeftovers"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveServiceLeftovers"
+              After="DeleteServices"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="PutBackUserData"
+              Before="RemoveUserData"
+              Condition="REMOVE~=&quot;ALL&quot; AND REMOVEUSERDATA = 1 AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveUserData"
+              After="RemoveServiceLeftovers"
+              Condition="REMOVE~=&quot;ALL&quot; AND REMOVEUSERDATA = 1 AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="FinishRemovals"
+              After="RemoveUserData"
+              Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

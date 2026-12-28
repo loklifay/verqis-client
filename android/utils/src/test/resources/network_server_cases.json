@@ -1,0 +1,145 @@
+{
+  "networks": {
+    "home": {"transport": "wifi", "subnet": "192.168.1.0/24", "gateway": "192.168.1.1"},
+    "homeSubnetElsewhere": {"transport": "wifi", "subnet": "192.168.1.0/24", "gateway": "192.168.1.254"},
+    "cafe": {"transport": "wifi", "subnet": "10.20.30.0/24", "gateway": "10.20.30.1"},
+    "wired": {"transport": "ethernet", "subnet": "10.0.0.0/24", "gateway": "10.0.0.1"},
+    "mobile": {"transport": "cellular"}
+  },
+  "cases": [
+    {
+      "name": "one network named outranks its kind listed before it",
+      "choices": [
+        {"transport": "wifi", "server": "wifi"},
+        {"transport": "wifi", "network": "home", "server": "home"}
+      ],
+      "at": "home",
+      "chosen": "home"
+    },
+    {
+      "name": "a network of the kind takes the kind",
+      "choices": [
+        {"transport": "wifi", "server": "wifi"},
+        {"transport": "wifi", "network": "home", "server": "home"}
+      ],
+      "at": "cafe",
+      "chosen": "wifi"
+    },
+    {
+      "name": "the same subnet behind another gateway is another network",
+      "choices": [
+        {"transport": "wifi", "server": "wifi"},
+        {"transport": "wifi", "network": "home", "server": "home"}
+      ],
+      "at": "homeSubnetElsewhere",
+      "chosen": "wifi"
+    },
+    {
+      "name": "of two choices for one network the first stands",
+      "choices": [
+        {"transport": "wifi", "network": "home", "server": "first"},
+        {"transport": "wifi", "network": "home", "server": "second"}
+      ],
+      "at": "home",
+      "chosen": "first"
+    },
+    {
+      "name": "of two choices for one kind the first stands",
+      "choices": [
+        {"transport": "cellular", "server": "first"},
+        {"transport": "cellular", "server": "second"}
+      ],
+      "at": "mobile",
+      "chosen": "first"
+    },
+    {
+      "name": "a network nothing names has no choice",
+      "choices": [
+        {"transport": "wifi", "server": "wifi"},
+        {"transport": "wifi", "network": "home", "server": "home"}
+      ],
+      "at": "wired",
+      "chosen": null
+    }
+  ],
+  "moves": [
+    {
+      "name": "a network naming another container of the same server takes it",
+      "choices": [{"transport": "cellular", "server": "a", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "awg"},
+      "at": "mobile",
+      "raised": "a/xray"
+    },
+    {
+      "name": "told of the same network again it stays",
+      "choices": [{"transport": "cellular", "server": "a", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "xray", "moved": true},
+      "at": "mobile",
+      "raised": null
+    },
+    {
+      "name": "a network with no choice returns to the container of the base",
+      "choices": [{"transport": "cellular", "server": "a", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "xray", "moved": true},
+      "at": "home",
+      "raised": "a/awg"
+    },
+    {
+      "name": "a choice of the base server alone means the way it was left by",
+      "choices": [
+        {"transport": "cellular", "server": "a", "container": "xray", "named": true},
+        {"transport": "wifi", "network": "home", "server": "a", "container": "xray"}
+      ],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "xray", "moved": true},
+      "at": "home",
+      "raised": "a/awg"
+    },
+    {
+      "name": "the named container that did not answer here is not forced again",
+      "choices": [{"transport": "cellular", "server": "a", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "awg", "passed": ["xray"]},
+      "at": "mobile",
+      "raised": null
+    },
+    {
+      "name": "a choice of the server alone leaves the way in a fallback took",
+      "choices": [{"transport": "cellular", "server": "a", "container": "awg"}],
+      "base": {"server": "b", "container": "awg"},
+      "standing": {"server": "a", "container": "xray"},
+      "at": "mobile",
+      "raised": null
+    },
+    {
+      "name": "a choice of the server alone takes its container back from another network",
+      "choices": [
+        {"transport": "cellular", "server": "a", "container": "xray", "named": true},
+        {"transport": "wifi", "server": "a", "container": "awg"}
+      ],
+      "base": {"server": "b", "container": "awg"},
+      "standing": {"server": "a", "container": "xray", "moved": true},
+      "at": "home",
+      "raised": "a/awg"
+    },
+    {
+      "name": "another server is taken whatever did not answer on this one",
+      "choices": [{"transport": "cellular", "server": "b", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": "awg"},
+      "standing": {"server": "a", "container": "awg", "passed": ["xray"]},
+      "at": "mobile",
+      "raised": "b/xray"
+    },
+    {
+      "name": "a session that names no container stays on its server",
+      "choices": [{"transport": "cellular", "server": "a", "container": "xray", "named": true}],
+      "base": {"server": "a", "container": ""},
+      "standing": {"server": "a", "container": ""},
+      "at": "mobile",
+      "raised": null
+    }
+  ]
+}

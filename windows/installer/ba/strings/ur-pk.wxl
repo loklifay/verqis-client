@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ur-pk" Language="1056"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] سیٹ اپ" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="چھوٹا کریں" />
+  <String Id="WindowClose" Value="بند کریں" />
+  <String Id="WindowLanguage" Value="زبان" />
+  <String Id="LanguageHeader" Value="انسٹالر کی زبان" />
+  <String Id="LanguageBack" Value="واپس" />
+
+  <String Id="StepOptions" Value="آپشنز" />
+  <String Id="StepInstall" Value="تنصیب" />
+  <String Id="StepUpgrade" Value="اپ ڈیٹ" />
+  <String Id="StepConfirm" Value="تصدیق" />
+  <String Id="StepRemove" Value="ہٹانا" />
+  <String Id="StepDone" Value="مکمل" />
+
+  <String Id="FooterCancel" Value="منسوخ کریں" />
+  <String Id="FooterClose" Value="بند کریں" />
+  <String Id="FooterLicense" Value="لائسنس" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="تنصیب کا لاگ" />
+
+  <String Id="HelpHeader" Value="کمانڈ لائن" />
+  <String Id="HelpText" Value="/install | /uninstall — انسٹال کرنا یا ہٹانا۔ طے شدہ طور پر انسٹال۔&#xA;/quiet — نہ ونڈو، نہ سوال۔&#xA;/passive — صرف پیش رفت۔&#xA;&#xA;DESKTOPSHORTCUT=0 — ڈیسک ٹاپ پر شارٹ کٹ نہیں۔&#xA;AUTOSTART=1 — سسٹم میں داخل ہوتے ہی شروع ہو۔&#xA;REMOVEUSERDATA=1 — ہٹاتے وقت سرور، قواعد، ترتیبات اور لاگ بھی ہٹ جائیں۔&#xA;&#xA;/norestart — کمپیوٹر کبھی دوبارہ شروع نہ ہو۔&#xA;/log setup.txt — لاگ %TEMP% کے بجائے وہاں لکھا جائے۔" />
+  <String Id="HelpCloseButton" Value="بند کریں" />
+
+  <String Id="InstallHeader" Value="Verqis انسٹال کریں" />
+  <String Id="InstallUpgradeHeader" Value="Verqis اپ ڈیٹ کریں" />
+  <String Id="InstallMessage" Value="ایپلیکیشن اور ٹنل چلانے والی سروس اس کمپیوٹر کے سبھی صارفین کے لیے انسٹال ہوں گی۔" />
+  <String Id="InstallUpgradeMessage" Value="ورژن [DisplayVersion] انسٹال ہوگا۔ سرور، قواعد اور ترتیبات اپنی جگہ رہیں گے۔" />
+  <String Id="InstallDesktopShortcut" Value="ڈیسک ٹاپ پر شارٹ کٹ" />
+  <String Id="InstallAutostart" Value="سسٹم میں داخل ہوتے ہی شروع کریں" />
+  <String Id="InstallInstallButton" Value="انسٹال کریں" />
+  <String Id="InstallUpgradeButton" Value="اپ ڈیٹ کریں" />
+
+  <String Id="ProgressHeader" Value="انسٹال ہو رہا ہے" />
+  <String Id="ProgressUpgradeHeader" Value="اپ ڈیٹ ہو رہا ہے" />
+  <String Id="ProgressUninstallHeader" Value="ہٹایا جا رہا ہے" />
+  <String Id="StatusPreparing" Value="تیاری ہو رہی ہے..." />
+  <String Id="StatusPrevious" Value="پچھلا ورژن ہٹایا جا رہا ہے..." />
+  <String Id="StatusStopService" Value="سروس روکی جا رہی ہے..." />
+  <String Id="StatusRemoveService" Value="سروس ہٹائی جا رہی ہے..." />
+  <String Id="StatusFiles" Value="فائلیں کاپی ہو رہی ہیں..." />
+  <String Id="StatusRemoveFiles" Value="فائلیں ہٹائی جا رہی ہیں..." />
+  <String Id="StatusService" Value="ٹنل سروس رجسٹر ہو رہی ہے..." />
+  <String Id="StatusStartService" Value="ٹنل سروس شروع ہو رہی ہے..." />
+  <String Id="StatusShortcuts" Value="شارٹ کٹ بنائے جا رہے ہیں..." />
+  <String Id="StatusRemoveData" Value="تشکیلات ہٹائی جا رہی ہیں..." />
+  <String Id="StatusFinishing" Value="مکمل کیا جا رہا ہے..." />
+  <String Id="StatusRollingBack" Value="تبدیلیاں واپس لی جا رہی ہیں..." />
+  <String Id="StatusCanceling" Value="منسوخ کیا جا رہا ہے..." />
+
+  <String Id="ModifyHeader" Value="Verqis ہٹائیں" />
+  <String Id="ModifyMessage" Value="ایپلیکیشن، سروس اور ڈرائیور اس کمپیوٹر سے ہٹا دیے جائیں گے۔" />
+  <String Id="ModifyInstalledHeader" Value="Verqis پہلے سے انسٹال ہے" />
+  <String Id="ModifyInstalledMessage" Value="اس کمپیوٹر پر ورژن [DisplayVersion] پہلے سے انسٹال ہے۔ یہ انسٹالر اسے صرف ہٹا سکتا ہے۔ اپ ڈیٹ کے لیے نئے ورژن کا انسٹالر درکار ہے۔" />
+  <String Id="ModifyRemoveUserData" Value="تشکیلات اور ترتیبات بھی ہٹائیں" />
+  <String Id="ModifyRemoveUserDataHint" Value="سرور اپنی کلیدوں سمیت، ٹریفک کے قواعد، ایپلیکیشن کی ترتیبات اور اس کا لاگ۔ ورنہ یہ اپنی جگہ رہتے ہیں اور اگلی تنصیب انہیں دوبارہ پا لیتی ہے۔ سروس کا لاگ ہر صورت میں ہٹ جاتا ہے۔" />
+  <String Id="ModifyUninstallButton" Value="ہٹائیں" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis انسٹال ہو گیا" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis اپ ڈیٹ ہو گیا" />
+  <String Id="SuccessUninstallHeader" Value="Verqis ہٹا دیا گیا" />
+  <String Id="SuccessLaunchButton" Value="کھولیں" />
+  <String Id="SuccessRestartText" Value="کام مکمل کرنے کے لیے کمپیوٹر دوبارہ شروع کرنا ہوگا۔" />
+  <String Id="SuccessRestartButton" Value="دوبارہ شروع کریں" />
+  <String Id="SuccessCloseButton" Value="بند کریں" />
+
+  <String Id="FailureInstallHeader" Value="تنصیب ناکام ہو گئی" />
+  <String Id="FailureUpgradeHeader" Value="اپ ڈیٹ ناکام ہو گئی" />
+  <String Id="FailureUninstallHeader" Value="ہٹانا ناکام ہو گیا" />
+  <String Id="FailureCanceledHeader" Value="منسوخ ہو گیا" />
+  <String Id="FailureCanceledMessage" Value="جو کچھ بدلا تھا وہ پہلے جیسا ہو گیا۔" />
+  <String Id="FailureRestartText" Value="واپسی مکمل کرنے کے لیے کمپیوٹر دوبارہ شروع کرنا ہوگا۔" />
+  <String Id="FailureRestartButton" Value="دوبارہ شروع کریں" />
+  <String Id="FailureCloseButton" Value="بند کریں" />
+
+  <String Id="ConfirmCancelMessage" Value="تنصیب روکیں؟ اب تک جو کچھ بدلا ہے وہ واپس ہو جائے گا۔" />
+  <String Id="ConfirmCancelStay" Value="جاری رکھیں" />
+  <String Id="ConfirmCancelLeave" Value="روکیں" />
+
+  <String Id="ButtonOk" Value="ٹھیک ہے" />
+  <String Id="ButtonCancel" Value="منسوخ کریں" />
+  <String Id="ButtonAbort" Value="روکیں" />
+  <String Id="ButtonRetry" Value="دوبارہ کوشش کریں" />
+  <String Id="ButtonIgnore" Value="چھوڑیں" />
+  <String Id="ButtonYes" Value="ہاں" />
+  <String Id="ButtonNo" Value="نہیں" />
+  <String Id="ButtonTryAgain" Value="پھر سے" />
+  <String Id="ButtonContinue" Value="جاری رکھیں" />
+</WixLocalization>

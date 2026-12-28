@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="hi-in" Language="1081"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] सेटअप" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="छोटा करें" />
+  <String Id="WindowClose" Value="बंद करें" />
+  <String Id="WindowLanguage" Value="भाषा" />
+  <String Id="LanguageHeader" Value="इंस्टॉलर की भाषा" />
+  <String Id="LanguageBack" Value="वापस" />
+
+  <String Id="StepOptions" Value="विकल्प" />
+  <String Id="StepInstall" Value="स्थापना" />
+  <String Id="StepUpgrade" Value="अपडेट" />
+  <String Id="StepConfirm" Value="पुष्टि" />
+  <String Id="StepRemove" Value="हटाना" />
+  <String Id="StepDone" Value="पूर्ण" />
+
+  <String Id="FooterCancel" Value="रद्द करें" />
+  <String Id="FooterClose" Value="बंद करें" />
+  <String Id="FooterLicense" Value="लाइसेंस" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="सेटअप लॉग" />
+
+  <String Id="HelpHeader" Value="कमांड लाइन" />
+  <String Id="HelpText" Value="/install | /uninstall — स्थापित करें या हटाएँ। डिफ़ॉल्ट रूप से स्थापना।&#xA;/quiet — बिना विंडो और बिना सवालों के।&#xA;/passive — केवल प्रगति।&#xA;&#xA;DESKTOPSHORTCUT=0 — डेस्कटॉप पर शॉर्टकट नहीं।&#xA;AUTOSTART=1 — सिस्टम में आते ही शुरू करें।&#xA;REMOVEUSERDATA=1 — हटाते समय सर्वर, नियम, सेटिंग और लॉग भी हटाएँ।&#xA;&#xA;/norestart — कंप्यूटर को कभी फिर से शुरू न करें।&#xA;/log setup.txt — लॉग %TEMP% के बजाय इस फ़ाइल में लिखें।" />
+  <String Id="HelpCloseButton" Value="बंद करें" />
+
+  <String Id="InstallHeader" Value="Verqis स्थापित करें" />
+  <String Id="InstallUpgradeHeader" Value="Verqis अपडेट करें" />
+  <String Id="InstallMessage" Value="ऐप और टनल चलाने वाली सेवा इस कंप्यूटर के सभी उपयोगकर्ताओं के लिए स्थापित की जाएगी।" />
+  <String Id="InstallUpgradeMessage" Value="संस्करण [DisplayVersion] स्थापित किया जाएगा। सर्वर, नियम और सेटिंग जैसे हैं वैसे ही रहेंगे।" />
+  <String Id="InstallDesktopShortcut" Value="डेस्कटॉप पर शॉर्टकट" />
+  <String Id="InstallAutostart" Value="सिस्टम में आते ही शुरू करें" />
+  <String Id="InstallInstallButton" Value="स्थापित करें" />
+  <String Id="InstallUpgradeButton" Value="अपडेट करें" />
+
+  <String Id="ProgressHeader" Value="स्थापित हो रहा है" />
+  <String Id="ProgressUpgradeHeader" Value="अपडेट हो रहा है" />
+  <String Id="ProgressUninstallHeader" Value="हटाया जा रहा है" />
+  <String Id="StatusPreparing" Value="तैयारी हो रही है..." />
+  <String Id="StatusPrevious" Value="पिछला संस्करण हटाया जा रहा है..." />
+  <String Id="StatusStopService" Value="सेवा रोकी जा रही है..." />
+  <String Id="StatusRemoveService" Value="सेवा हटाई जा रही है..." />
+  <String Id="StatusFiles" Value="फ़ाइलें कॉपी हो रही हैं..." />
+  <String Id="StatusRemoveFiles" Value="फ़ाइलें हटाई जा रही हैं..." />
+  <String Id="StatusService" Value="टनल सेवा पंजीकृत की जा रही है..." />
+  <String Id="StatusStartService" Value="टनल सेवा शुरू की जा रही है..." />
+  <String Id="StatusShortcuts" Value="शॉर्टकट बनाए जा रहे हैं..." />
+  <String Id="StatusRemoveData" Value="कॉन्फ़िगरेशन हटाए जा रहे हैं..." />
+  <String Id="StatusFinishing" Value="पूरा किया जा रहा है..." />
+  <String Id="StatusRollingBack" Value="बदलाव वापस लिए जा रहे हैं..." />
+  <String Id="StatusCanceling" Value="रद्द किया जा रहा है..." />
+
+  <String Id="ModifyHeader" Value="Verqis हटाएँ" />
+  <String Id="ModifyMessage" Value="ऐप, सेवा और ड्राइवर इस कंप्यूटर से हटा दिए जाएँगे।" />
+  <String Id="ModifyInstalledHeader" Value="Verqis पहले से स्थापित है" />
+  <String Id="ModifyInstalledMessage" Value="इस कंप्यूटर पर संस्करण [DisplayVersion] पहले से स्थापित है। यह इंस्टॉलर इसे केवल हटा सकता है। अपडेट के लिए नए संस्करण का इंस्टॉलर चलाएँ।" />
+  <String Id="ModifyRemoveUserData" Value="कॉन्फ़िगरेशन और सेटिंग भी हटाएँ" />
+  <String Id="ModifyRemoveUserDataHint" Value="सर्वर उनकी कुंजियों के साथ, ट्रैफ़िक नियम, ऐप की सेटिंग और उसका लॉग। वरना ये बने रहेंगे और अगली स्थापना इन्हें फिर से पा लेगी। सेवा का लॉग हर हाल में हटता है।" />
+  <String Id="ModifyUninstallButton" Value="हटाएँ" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis स्थापित हो गया" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis अपडेट हो गया" />
+  <String Id="SuccessUninstallHeader" Value="Verqis हटा दिया गया" />
+  <String Id="SuccessLaunchButton" Value="खोलें" />
+  <String Id="SuccessRestartText" Value="काम पूरा करने के लिए कंप्यूटर को फिर से शुरू करना होगा।" />
+  <String Id="SuccessRestartButton" Value="फिर से शुरू करें" />
+  <String Id="SuccessCloseButton" Value="बंद करें" />
+
+  <String Id="FailureInstallHeader" Value="स्थापना विफल रही" />
+  <String Id="FailureUpgradeHeader" Value="अपडेट विफल रहा" />
+  <String Id="FailureUninstallHeader" Value="हटाना विफल रहा" />
+  <String Id="FailureCanceledHeader" Value="रद्द किया गया" />
+  <String Id="FailureCanceledMessage" Value="जो कुछ बदला था, वह पहले जैसा कर दिया गया है।" />
+  <String Id="FailureRestartText" Value="वापसी पूरी करने के लिए कंप्यूटर को फिर से शुरू करना होगा।" />
+  <String Id="FailureRestartButton" Value="फिर से शुरू करें" />
+  <String Id="FailureCloseButton" Value="बंद करें" />
+
+  <String Id="ConfirmCancelMessage" Value="स्थापना रोकें? अब तक के सभी बदलाव वापस ले लिए जाएँगे।" />
+  <String Id="ConfirmCancelStay" Value="जारी रखें" />
+  <String Id="ConfirmCancelLeave" Value="रोकें" />
+
+  <String Id="ButtonOk" Value="ठीक है" />
+  <String Id="ButtonCancel" Value="रद्द करें" />
+  <String Id="ButtonAbort" Value="रोकें" />
+  <String Id="ButtonRetry" Value="फिर कोशिश करें" />
+  <String Id="ButtonIgnore" Value="छोड़ें" />
+  <String Id="ButtonYes" Value="हाँ" />
+  <String Id="ButtonNo" Value="नहीं" />
+  <String Id="ButtonTryAgain" Value="फिर से कोशिश करें" />
+  <String Id="ButtonContinue" Value="जारी रखें" />
+</WixLocalization>

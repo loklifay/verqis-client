@@ -1,0 +1,258 @@
+{
+  "about": [
+    "What the redaction seam has to hide, read by all four halves of it:",
+    "test/core/logging/redaction_test.dart, verqis-service/internal/logging,",
+    "android/utils/src/test/kotlin/RedactionTest.kt and the router's own list in",
+    "android/awgrouter/logging; the two Go halves take their patterns from",
+    "server/netkit/redact. A pattern that exists on one side and not on",
+    "another is exactly the bug this file is here to fail on — it has happened",
+    "twice already.",
+    "",
+    "`output` is the whole redacted line and is asserted when present. It is",
+    "left out for lines where the dialects legitimately differ: the client",
+    "bounds a base64 key with a lookbehind and RE2 has none, so the service",
+    "hides a little more. `hidden` and `kept` are substrings, and they hold",
+    "everywhere always."
+  ],
+  "cases": [
+    {
+      "line": "subscription did not arrive: HttpException: Connection closed before full header was received, uri = https://sub.example.com/api/sub/Xk3PqTz9?token=a1b2c3",
+      "output": "subscription did not arrive: HttpException: Connection closed before full header was received, uri = <redacted>",
+      "hidden": [
+        "Xk3PqTz9",
+        "token=a1b2c3",
+        "sub.example.com"
+      ]
+    },
+    {
+      "line": "fetch failed: Get \"http://203.0.113.9:2096/sub/abc\": dial tcp: i/o timeout",
+      "output": "fetch failed: Get \"<redacted> dial tcp: i/o timeout",
+      "hidden": [
+        "/sub/abc",
+        "203.0.113.9"
+      ]
+    },
+    {
+      "line": "peer key yAnz5TF+lXXJte14tji3zlMNq+hd2rYUIgJBgB3fBmk= accepted",
+      "output": "peer key <redacted> accepted",
+      "hidden": [
+        "yAnz5TF+lXXJte14tji3zlMNq+hd2rYUIgJBgB3fBmk="
+      ]
+    },
+    {
+      "line": "peer(gYh65aoeHjOPUQbLAZQnnJgHnd2ljBDuJNjekrDUn5Y=) - Sending handshake initiation",
+      "output": "peer(<redacted>) - Sending handshake initiation",
+      "hidden": [
+        "gYh65aoeHjOPUQbLAZQnnJgHnd2ljBDuJNjekrDUn5Y="
+      ]
+    },
+    {
+      "line": "Routine: receive incoming IPv4 from 198.51.100.7:51820",
+      "output": "Routine: receive incoming IPv4 from <redacted>:51820",
+      "hidden": [
+        "198.51.100.7"
+      ]
+    },
+    {
+      "line": "Interface up, allowed 10.8.0.0/24",
+      "output": "Interface up, allowed <redacted>",
+      "hidden": [
+        "10.8.0.0"
+      ]
+    },
+    {
+      "line": "imported vpn://eyJjb250YWluZXJzIjpbXX0",
+      "output": "imported <redacted>",
+      "hidden": [
+        "eyJjb250YWluZXJzIjpbXX0"
+      ]
+    },
+    {
+      "line": "imported VLESS://ZXhhbXBsZQ from the clipboard",
+      "output": "imported <redacted> from the clipboard",
+      "hidden": [
+        "ZXhhbXBsZQ"
+      ]
+    },
+    {
+      "line": "imported hy2://letmein@example.net:443,20000-20100?obfs=salamander&obfs-password=hush",
+      "output": "imported <redacted>",
+      "hidden": [
+        "letmein",
+        "hush"
+      ]
+    },
+    {
+      "line": "imported Hysteria2://letmein@example.net:443 from the clipboard",
+      "output": "imported <redacted> from the clipboard",
+      "hidden": [
+        "letmein"
+      ]
+    },
+    {
+      "line": "endpoint 2001:0db8:85a3:0000:8a2e:0370:7334 answered",
+      "output": "endpoint <redacted> answered",
+      "hidden": [
+        "0db8",
+        "8a2e"
+      ]
+    },
+    {
+      "line": "peer endpoint is 2001:db8::1",
+      "output": "peer endpoint is <redacted>",
+      "hidden": [
+        "2001",
+        "db8"
+      ]
+    },
+    {
+      "line": "UDP bind has been updated to [2001:db8:1:2::3]:51820",
+      "output": "UDP bind has been updated to [<redacted>]:51820",
+      "hidden": [
+        "db8"
+      ]
+    },
+    {
+      "line": "resolver 2606:4700:4700::1111 is allowed",
+      "output": "resolver <redacted> is allowed",
+      "hidden": [
+        "2606",
+        "4700",
+        "1111"
+      ]
+    },
+    {
+      "line": "link-local neighbour fe80::1 answered",
+      "output": "link-local neighbour <redacted> answered",
+      "hidden": [
+        "fe80"
+      ]
+    },
+    {
+      "line": "loopback ::1 answered",
+      "output": "loopback <redacted> answered",
+      "hidden": [
+        "::1"
+      ]
+    },
+    {
+      "line": "Abort message: art::Runtime::Abort(char const*) in std::__ndk1::basic_string",
+      "output": "Abort message: art::Runtime::Abort(char const*) in std::__ndk1::basic_string",
+      "kept": [
+        "art::Runtime::Abort",
+        "std::__ndk1"
+      ]
+    },
+    {
+      "line": "installDocker finished in 12:30 with code 0, version 3.1.7",
+      "output": "installDocker finished in 12:30 with code 0, version 3.1.7",
+      "kept": [
+        "12:30",
+        "3.1.7"
+      ]
+    },
+    {
+      "line": "the tunnel service stopped with code 2",
+      "output": "the tunnel service stopped with code 2"
+    },
+    {
+      "line": "xray: no inbound found for user 550e8400-e29b-41d4-a716-446655440000",
+      "output": "xray: no inbound found for user <redacted>",
+      "hidden": [
+        "550e8400-e29b-41d4-a716-446655440000"
+      ]
+    },
+    {
+      "line": "uapi: set private_key=e8b32f4c9d0a7165b2f3c4d5e6a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f listen_port=51820",
+      "output": "uapi: set private_key=<redacted> listen_port=51820",
+      "hidden": [
+        "e8b32f4c9d0a7165b2f3c4d5e6a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f"
+      ]
+    },
+    {
+      "line": "transport/internet/xdrive: token refresh failed for 1//0gX9kQ2rL7mN4pT8vW1yZ3bC5dF6hJ-K_Lq: invalid_grant",
+      "output": "transport/internet/xdrive: token refresh failed for <redacted>: invalid_grant",
+      "hidden": [
+        "1//0gX9kQ2rL7mN4pT8vW1yZ3bC5dF6hJ-K_Lq"
+      ]
+    },
+    {
+      "line": "client_secret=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 access_token=ya29.a0AfB_byC9dE8fG7hI6jK5lM4nO3pQ2rS1tU0vW9xY8zA7bC6dE5fG4hI3jK2lM1nO0pQ9rS8",
+      "output": "client_secret=<redacted> access_token=<redacted>",
+      "hidden": [
+        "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",
+        "ya29.a0AfB_byC9dE8fG7hI6jK5lM4nO3pQ2rS1tU0vW9xY8zA7bC6dE5fG4hI3jK2lM1nO0pQ9rS8"
+      ]
+    },
+    {
+      "line": "s3 key AKIAIOSFODNN7EXAMPLE id YCAJEa1b2C3d4E5f6G7h8I9j0K secret YCPq1W2e3R4t5Y6u7I8o9P0a1S2d3F4g5H6j7K8l refused",
+      "output": "s3 key <redacted> id <redacted> secret <redacted> refused",
+      "hidden": [
+        "AKIAIOSFODNN7EXAMPLE",
+        "YCAJEa1b2C3d4E5f6G7h8I9j0K",
+        "YCPq1W2e3R4t5Y6u7I8o9P0a1S2d3F4g5H6j7K8l"
+      ]
+    }
+  ],
+  "aliased": {
+    "about": [
+      "The same seam once it holds an alias key: `cases` above are what it writes",
+      "without one. An alias is `<kind:tag>`, the tag the first three bytes of",
+      "HMAC-SHA256(key, kind || 0x00 || value) in hex. The value is a key's 32",
+      "bytes whichever spelling the line used, and the lower-cased text of an",
+      "address without its prefix or port, or of an access id. Links stay",
+      "<redacted>. The tags were computed apart from every half, so a half that",
+      "agrees with the others but not with them is wrong too.",
+      "",
+      "The phone's router hides ports and does not assert `output`; it is held to",
+      "every alias of `output` appearing in what it wrote."
+    ],
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "cases": [
+      {
+        "line": "peer key yAnz5TF+lXXJte14tji3zlMNq+hd2rYUIgJBgB3fBmk= accepted",
+        "output": "peer key <key:813643> accepted"
+      },
+      {
+        "line": "uapi: public_key=c809f3e5317e9575c9b5ed78b638b7ce530dabe85ddab614220241801ddf0669 is the same peer",
+        "output": "uapi: public_key=<key:813643> is the same peer"
+      },
+      {
+        "line": "peer(gYh65aoeHjOPUQbLAZQnnJgHnd2ljBDuJNjekrDUn5Y=) - Sending handshake initiation",
+        "output": "peer(<key:3d7acd>) - Sending handshake initiation"
+      },
+      {
+        "line": "Routine: receive incoming IPv4 from 198.51.100.7:51820",
+        "output": "Routine: receive incoming IPv4 from <ip:e70ef7>:51820"
+      },
+      {
+        "line": "resolver 198.51.100.7 answered for 198.51.100.8",
+        "output": "resolver <ip:e70ef7> answered for <ip:24e0d6>"
+      },
+      {
+        "line": "Interface up, allowed 10.8.0.0/24",
+        "output": "Interface up, allowed <ip:81046e>"
+      },
+      {
+        "line": "UDP bind has been updated to [2001:DB8:1:2::3]:51820",
+        "output": "UDP bind has been updated to [<ip:2f31bc>]:51820"
+      },
+      {
+        "line": "peer endpoint is 2001:db8::1",
+        "output": "peer endpoint is <ip:f02255>"
+      },
+      {
+        "line": "xray: no inbound found for user 550E8400-E29B-41D4-A716-446655440000",
+        "output": "xray: no inbound found for user <id:e58274>"
+      },
+      {
+        "line": "imported vpn://eyJjb250YWluZXJzIjpbXX0",
+        "output": "imported <redacted>"
+      },
+      {
+        "line": "Abort message: art::Runtime::Abort(char const*) in std::__ndk1::basic_string",
+        "output": "Abort message: art::Runtime::Abort(char const*) in std::__ndk1::basic_string"
+      }
+    ]
+  }
+}

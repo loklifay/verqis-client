@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="fa-ir" Language="1065"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="نصب [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="کوچک‌کردن" />
+  <String Id="WindowClose" Value="بستن" />
+  <String Id="WindowLanguage" Value="زبان" />
+  <String Id="LanguageHeader" Value="زبان نصب‌کننده" />
+  <String Id="LanguageBack" Value="بازگشت" />
+
+  <String Id="StepOptions" Value="گزینه‌ها" />
+  <String Id="StepInstall" Value="نصب" />
+  <String Id="StepUpgrade" Value="به‌روزرسانی" />
+  <String Id="StepConfirm" Value="تأیید" />
+  <String Id="StepRemove" Value="حذف" />
+  <String Id="StepDone" Value="پایان" />
+
+  <String Id="FooterCancel" Value="انصراف" />
+  <String Id="FooterClose" Value="بستن" />
+  <String Id="FooterLicense" Value="مجوزها" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="گزارش نصب" />
+
+  <String Id="HelpHeader" Value="خط فرمان" />
+  <String Id="HelpText" Value="/install | /uninstall — نصب یا حذف. پیش‌فرض نصب است.&#xA;/quiet — بدون پنجره و بدون پرسش.&#xA;/passive — فقط پیشرفت.&#xA;&#xA;DESKTOPSHORTCUT=0 — بدون میان‌بر روی دسکتاپ.&#xA;AUTOSTART=1 — راه‌اندازی همراه با ورود به سامانه.&#xA;REMOVEUSERDATA=1 — هنگام حذف، سرورها، قواعد، تنظیمات و گزارش هم پاک شوند.&#xA;&#xA;/norestart — بدون راه‌اندازی دوبارهٔ رایانه.&#xA;/log setup.txt — گزارش آنجا نوشته شود، نه در %TEMP%." />
+  <String Id="HelpCloseButton" Value="بستن" />
+
+  <String Id="InstallHeader" Value="نصب Verqis" />
+  <String Id="InstallUpgradeHeader" Value="به‌روزرسانی Verqis" />
+  <String Id="InstallMessage" Value="برنامه و سرویسی که تونل را برپا می‌کند برای همهٔ کاربران این رایانه نصب می‌شوند." />
+  <String Id="InstallUpgradeMessage" Value="نسخهٔ [DisplayVersion] نصب می‌شود. سرورها، قواعد و تنظیمات سر جای خود می‌مانند." />
+  <String Id="InstallDesktopShortcut" Value="میان‌بر روی دسکتاپ" />
+  <String Id="InstallAutostart" Value="راه‌اندازی همراه با ورود به سامانه" />
+  <String Id="InstallInstallButton" Value="نصب" />
+  <String Id="InstallUpgradeButton" Value="به‌روزرسانی" />
+
+  <String Id="ProgressHeader" Value="در حال نصب" />
+  <String Id="ProgressUpgradeHeader" Value="در حال به‌روزرسانی" />
+  <String Id="ProgressUninstallHeader" Value="در حال حذف" />
+  <String Id="StatusPreparing" Value="در حال آماده‌سازی..." />
+  <String Id="StatusPrevious" Value="در حال حذف نسخهٔ قبلی..." />
+  <String Id="StatusStopService" Value="در حال توقف سرویس..." />
+  <String Id="StatusRemoveService" Value="در حال حذف سرویس..." />
+  <String Id="StatusFiles" Value="در حال کپی فایل‌ها..." />
+  <String Id="StatusRemoveFiles" Value="در حال حذف فایل‌ها..." />
+  <String Id="StatusService" Value="در حال ثبت سرویس تونل..." />
+  <String Id="StatusStartService" Value="در حال راه‌اندازی سرویس تونل..." />
+  <String Id="StatusShortcuts" Value="در حال ساخت میان‌برها..." />
+  <String Id="StatusRemoveData" Value="در حال حذف پیکربندی‌ها..." />
+  <String Id="StatusFinishing" Value="در حال پایان کار..." />
+  <String Id="StatusRollingBack" Value="در حال برگرداندن تغییرات..." />
+  <String Id="StatusCanceling" Value="در حال لغو..." />
+
+  <String Id="ModifyHeader" Value="حذف Verqis" />
+  <String Id="ModifyMessage" Value="برنامه، سرویس و درایورها از این رایانه حذف می‌شوند." />
+  <String Id="ModifyInstalledHeader" Value="Verqis از قبل نصب است" />
+  <String Id="ModifyInstalledMessage" Value="نسخهٔ [DisplayVersion] از قبل روی این رایانه نصب است. این نصب‌کننده فقط می‌تواند آن را حذف کند. برای به‌روزرسانی، نصب‌کنندهٔ نسخهٔ جدیدتر لازم است." />
+  <String Id="ModifyRemoveUserData" Value="پیکربندی‌ها و تنظیمات هم حذف شوند" />
+  <String Id="ModifyRemoveUserDataHint" Value="سرورها همراه با کلیدهایشان، قواعد ترافیک، تنظیمات برنامه و گزارش آن. در غیر این صورت سر جای خود می‌مانند و نصب بعدی دوباره پیدایشان می‌کند. گزارش سرویس در هر حال حذف می‌شود." />
+  <String Id="ModifyUninstallButton" Value="حذف" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis نصب شد" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis به‌روز شد" />
+  <String Id="SuccessUninstallHeader" Value="Verqis حذف شد" />
+  <String Id="SuccessLaunchButton" Value="باز کردن" />
+  <String Id="SuccessRestartText" Value="برای پایان کار، راه‌اندازی دوبارهٔ رایانه لازم است." />
+  <String Id="SuccessRestartButton" Value="راه‌اندازی دوباره" />
+  <String Id="SuccessCloseButton" Value="بستن" />
+
+  <String Id="FailureInstallHeader" Value="نصب انجام نشد" />
+  <String Id="FailureUpgradeHeader" Value="به‌روزرسانی انجام نشد" />
+  <String Id="FailureUninstallHeader" Value="حذف انجام نشد" />
+  <String Id="FailureCanceledHeader" Value="لغو شد" />
+  <String Id="FailureCanceledMessage" Value="هر چه تغییر کرده بود به حالت قبل برگشت." />
+  <String Id="FailureRestartText" Value="برای پایان بازگردانی، راه‌اندازی دوبارهٔ رایانه لازم است." />
+  <String Id="FailureRestartButton" Value="راه‌اندازی دوباره" />
+  <String Id="FailureCloseButton" Value="بستن" />
+
+  <String Id="ConfirmCancelMessage" Value="نصب متوقف شود؟ هر چه تا اینجا تغییر کرده برگردانده می‌شود." />
+  <String Id="ConfirmCancelStay" Value="ادامه" />
+  <String Id="ConfirmCancelLeave" Value="توقف" />
+
+  <String Id="ButtonOk" Value="باشه" />
+  <String Id="ButtonCancel" Value="انصراف" />
+  <String Id="ButtonAbort" Value="توقف" />
+  <String Id="ButtonRetry" Value="تلاش دوباره" />
+  <String Id="ButtonIgnore" Value="رد شدن" />
+  <String Id="ButtonYes" Value="بله" />
+  <String Id="ButtonNo" Value="خیر" />
+  <String Id="ButtonTryAgain" Value="یک بار دیگر" />
+  <String Id="ButtonContinue" Value="ادامه" />
+</WixLocalization>

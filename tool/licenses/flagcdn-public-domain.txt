@@ -1,0 +1,11 @@
+The country flags are served by flagcdn.com, which is run by Flagpedia.net.
+There is no licence text to reproduce: the site states that the images are not
+covered by copyright at all.
+
+    "Flag images are in the public domain (exempt from copyright). They are
+     completely free for non-commercial and even commercial use."
+
+    -- https://flagpedia.net/about, read on 2026-08-28
+
+The pictures the application ships are 80x48 PNG renderings fetched by
+tool/fetch_flags.dart.

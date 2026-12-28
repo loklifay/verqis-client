@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text on the wallpaper itself, as a launcher's clock is: white with a shadow whatever the theme. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <ImageView
+        android:id="@+id/widgetDot"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:src="@drawable/widget_dot"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        android:layout_marginEnd="12dp" />
+
+    <Chronometer
+        android:id="@+id/widgetTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textSize="24sp"
+        android:textColor="@color/widgetOnWallpaper"
+        android:fontFamily="sans-serif-light"
+        android:shadowColor="#73000000"
+        android:shadowRadius="6"
+        android:shadowDy="1" />
+
+    <TextView
+        android:id="@+id/widgetState"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="24sp"
+        android:textColor="@color/widgetOnWallpaper"
+        android:layout_weight="1"
+        android:fontFamily="sans-serif-light"
+        android:shadowColor="#73000000"
+        android:shadowRadius="6"
+        android:shadowDy="1" />
+</LinearLayout>

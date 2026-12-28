@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The installer window's strings. Burn lays this file beside the window and
+  `1049\strings.wxl` under the Russian language id. Windows picks one at run
+  time by the user's language. `[Variable]` is formatted by the engine.
+-->
+<WixLocalization Culture="en-us" Language="1033"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] Setup" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Minimize" />
+  <String Id="WindowClose" Value="Close" />
+  <String Id="WindowLanguage" Value="Language" />
+  <String Id="LanguageHeader" Value="Installer language" />
+  <String Id="LanguageBack" Value="Back" />
+
+  <String Id="StepOptions" Value="Options" />
+  <String Id="StepInstall" Value="Installation" />
+  <String Id="StepUpgrade" Value="Update" />
+  <String Id="StepConfirm" Value="Confirmation" />
+  <String Id="StepRemove" Value="Removal" />
+  <String Id="StepDone" Value="Done" />
+
+  <String Id="FooterCancel" Value="Cancel" />
+  <String Id="FooterClose" Value="Close" />
+  <String Id="FooterLicense" Value="Licences" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Setup log" />
+
+  <String Id="HelpHeader" Value="Command line" />
+  <String Id="HelpText" Value="/install | /uninstall — install or remove. Install is the default.&#xA;/quiet — no window and no questions.&#xA;/passive — progress alone.&#xA;&#xA;DESKTOPSHORTCUT=0 — no shortcut on the desktop.&#xA;AUTOSTART=1 — start with Windows.&#xA;REMOVEUSERDATA=1 — when removing, take the servers, the rules, the settings and the log as well.&#xA;&#xA;/norestart — never restart the computer.&#xA;/log setup.txt — write the log there instead of %TEMP%." />
+  <String Id="HelpCloseButton" Value="Close" />
+
+  <String Id="InstallHeader" Value="Install Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Update Verqis" />
+  <String Id="InstallMessage" Value="The application and the service that raises the tunnel will be installed for everyone on this computer." />
+  <String Id="InstallUpgradeMessage" Value="Version [DisplayVersion] will be installed. The servers, the rules and the settings stay where they are." />
+  <String Id="InstallDesktopShortcut" Value="Shortcut on the desktop" />
+  <String Id="InstallAutostart" Value="Start with Windows" />
+  <String Id="InstallInstallButton" Value="Install" />
+  <String Id="InstallUpgradeButton" Value="Update" />
+
+  <String Id="ProgressHeader" Value="Installing" />
+  <String Id="ProgressUpgradeHeader" Value="Updating" />
+  <String Id="ProgressUninstallHeader" Value="Removing" />
+  <String Id="StatusPreparing" Value="Preparing..." />
+  <String Id="StatusPrevious" Value="Removing the previous version..." />
+  <String Id="StatusStopService" Value="Stopping the service..." />
+  <String Id="StatusRemoveService" Value="Removing the service..." />
+  <String Id="StatusFiles" Value="Copying files..." />
+  <String Id="StatusRemoveFiles" Value="Removing files..." />
+  <String Id="StatusService" Value="Registering the tunnel service..." />
+  <String Id="StatusStartService" Value="Starting the tunnel service..." />
+  <String Id="StatusShortcuts" Value="Creating shortcuts..." />
+  <String Id="StatusRemoveData" Value="Removing configurations..." />
+  <String Id="StatusFinishing" Value="Finishing..." />
+  <String Id="StatusRollingBack" Value="Rolling the changes back..." />
+  <String Id="StatusCanceling" Value="Cancelling..." />
+
+  <String Id="ModifyHeader" Value="Remove Verqis" />
+  <String Id="ModifyMessage" Value="The application, the service and the drivers will be removed from this computer." />
+  <String Id="ModifyInstalledHeader" Value="Verqis is already installed" />
+  <String Id="ModifyInstalledMessage" Value="Version [DisplayVersion] is already installed on this computer. This installer can only remove it. To update, run the installer of the newer version." />
+  <String Id="ModifyRemoveUserData" Value="Remove configurations and settings too" />
+  <String Id="ModifyRemoveUserDataHint" Value="The servers with their keys, the traffic rules, the application settings and its log. Otherwise they stay and a later installation finds them again. The service log goes either way." />
+  <String Id="ModifyUninstallButton" Value="Remove" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis is installed" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis is updated" />
+  <String Id="SuccessUninstallHeader" Value="Verqis is removed" />
+  <String Id="SuccessLaunchButton" Value="Open" />
+  <String Id="SuccessRestartText" Value="A restart of the computer finishes the job." />
+  <String Id="SuccessRestartButton" Value="Restart" />
+  <String Id="SuccessCloseButton" Value="Close" />
+
+  <String Id="FailureInstallHeader" Value="Installation failed" />
+  <String Id="FailureUpgradeHeader" Value="Update failed" />
+  <String Id="FailureUninstallHeader" Value="Removal failed" />
+  <String Id="FailureCanceledHeader" Value="Cancelled" />
+  <String Id="FailureCanceledMessage" Value="Whatever had changed is back as it was." />
+  <String Id="FailureRestartText" Value="A restart of the computer finishes the rollback." />
+  <String Id="FailureRestartButton" Value="Restart" />
+  <String Id="FailureCloseButton" Value="Close" />
+
+  <String Id="ConfirmCancelMessage" Value="Stop the installation? Whatever has changed so far will be undone." />
+  <String Id="ConfirmCancelStay" Value="Continue" />
+  <String Id="ConfirmCancelLeave" Value="Stop" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Cancel" />
+  <String Id="ButtonAbort" Value="Abort" />
+  <String Id="ButtonRetry" Value="Retry" />
+  <String Id="ButtonIgnore" Value="Skip" />
+  <String Id="ButtonYes" Value="Yes" />
+  <String Id="ButtonNo" Value="No" />
+  <String Id="ButtonTryAgain" Value="Try again" />
+  <String Id="ButtonContinue" Value="Continue" />
+</WixLocalization>

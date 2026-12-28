@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="186 0 56 84" width="56" height="84" role="img" aria-label="Linux, RPM">
+<rect x="4" y="4" width="298" height="76" rx="14" fill="none" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 7.029"/>
+<svg x="204" y="22" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+<text x="214" y="60" text-anchor="middle" textLength="22" fill="#0b0b0c" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">RPM</text>
+</svg>

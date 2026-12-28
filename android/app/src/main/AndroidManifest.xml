@@ -1,0 +1,917 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Hardware named by a permission or a plugin becomes required unless declared optional here, and a store
+         hides the app from devices without it. -->
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"
+        tools:replace="android:required"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <uses-feature android:name="android.hardware.location" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- The second channel holds a link the device is not routing by through `requestNetwork`. -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"/>
+    <!-- The proxy mode establishes no interface, so the exemption of a running VPN does not cover it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <!-- Installing a container is minutes of SSH, which dies with the screen off outside a foreground service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Brings back after a reboot the tunnel that was up, when autoconnect is on. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Android 16 shows the tunnel notification as a Live Update only with this. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Trusted networks and a pause keep the service waiting with no tunnel, which battery optimisation stops
+         first. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!-- Only names for the trusted networks, the list itself is keyed by a fingerprint. Location is capped
+         below Android 13, where the nearby-devices permission replaced it. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="tiramisu"/>
+    <!-- A television with no document picker saves into Downloads, which needs this up to Android 9. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <!-- From Android 17 the process reaches the LAN only with this. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"
+        tools:targetApi="37"/>
+    <!-- Split tunneling lists every installed app, which package visibility hides from API 30 on. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission"/>
+    <!-- Lists the application among the mock location apps of the developer settings. -->
+    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION"
+        tools:ignore="MockLocation,ProtectedPermissions"/>
+    <!-- The traffic monitor reads other apps' bytes from NetworkStatsManager, granted as usage access. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions"/>
+
+    <!-- Declared by an application to hear about the tunnel state. `normal` so that Tasker can hold it.
+         Named after the application id: a permission name is device-wide and two packages cannot declare one. -->
+    <permission
+        android:name="${applicationId}.permission.CONTROL"
+        android:protectionLevel="normal"
+        android:label="@string/externalControlPermissionLabel"
+        android:description="@string/externalControlPermissionDescription"/>
+    <uses-permission android:name="${applicationId}.permission.CONTROL"/>
+
+    <!-- No backup: the last config holds private keys and the secure store is bound to this device's keystore.
+         allowBackup covers releases before Android 12, the rules cover the rest. -->
+    <application
+        android:label="${appLabel}"
+        android:name="io.verqis.client.VerqisApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher_sunset_on_dark"
+        android:banner="@drawable/tv_banner"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        tools:targetApi="tiramisu"
+        tools:ignore="DataExtractionRules">
+        <!-- No empty taskAffinity here: on the main activity it leaves the task without a package, and
+             launchers that label tasks by affinity lose the entry. -->
+        <activity
+            android:name="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- The television entry sits on the activity, the icon aliases below carry LAUNCHER only. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+            <!-- A long press on the quick settings tile opens the app and not its info page. -->
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
+            </intent-filter>
+        </activity>
+
+        <!-- One alias per mark and backdrop, exactly one enabled. The block between the markers is written by
+             tool/generate_app_icons.dart. -->
+        <!-- BEGIN launcher aliases -->
+        <activity-alias
+            android:name="io.verqis.client.LauncherSilhouetteOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_silhouette_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherSilhouetteOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_silhouette_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherLegacyOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_legacy_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B69DBA"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherLegacyOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_legacy_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B69DBA"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherOceanOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_ocean_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#008DF3"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherOceanOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_ocean_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#008DF3"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherSunsetOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@mipmap/ic_launcher_sunset_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#CE5CA9"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherSunsetOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_sunset_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#CE5CA9"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherMintOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_mint_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#6EB1F8"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherMintOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_mint_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#6EB1F8"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherCandyOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_candy_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#DCA7BD"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherCandyOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_candy_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#DCA7BD"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherLimeOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_lime_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#76BA36"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherLimeOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_lime_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#76BA36"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherPeachOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_peach_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#F1755F"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherPeachOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_peach_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#F1755F"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherGrapeOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_grape_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#681FE1"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherGrapeOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_grape_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#681FE1"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherFireOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_fire_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FE8C00"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherFireOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_fire_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FE8C00"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherIceOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_ice_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B3D8FC"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherIceOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_ice_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B3D8FC"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherNeonOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_neon_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#47AEDD"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherNeonOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_neon_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#47AEDD"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherBerryOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_berry_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FD6F5B"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherBerryOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_berry_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FD6F5B"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherCosmicOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_cosmic_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#3A2964"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherCosmicOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_cosmic_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#3A2964"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherSpringOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_spring_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#8FFFB0"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherSpringOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_spring_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#8FFFB0"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherGoldOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_gold_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FFA024"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherGoldOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_gold_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#FFA024"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherAuroraOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_aurora_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B069FA"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherAuroraOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_aurora_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#B069FA"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherBordeauxOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_bordeaux_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#731334"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherBordeauxOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_bordeaux_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#731334"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherMonoOnDark"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_mono_on_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#6B7A82"/>
+        </activity-alias>
+
+        <activity-alias
+            android:name="io.verqis.client.LauncherMonoOnLight"
+            android:targetActivity="io.verqis.client.MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_mono_on_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="io.verqis.client.markColor"
+                android:value="#6B7A82"/>
+        </activity-alias>
+
+        <!-- END launcher aliases -->
+        <!-- Only the app's own pinned shortcuts start it, as the app: no other application can. -->
+        <activity
+            android:name="io.verqis.client.CommandShortcutActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:exported="false"
+            android:theme="@style/Translucent"/>
+        <activity
+            android:name="io.verqis.client.ImportActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:exported="true"
+            android:theme="@style/Translucent">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="vpn"/>
+                <data android:scheme="verqis"/>
+                <data android:scheme="vless"/>
+                <data android:scheme="vmess"/>
+                <data android:scheme="trojan"/>
+                <data android:scheme="ss"/>
+                <data android:scheme="hy2"/>
+                <data android:scheme="hysteria2"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/octet-stream"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="*/*"/>
+                <data android:host="*"/>
+                <data android:pathPattern=".*\\.vpn"/>
+                <data android:pathPattern=".*\\..*\\.vpn"/>
+                <data android:pathPattern=".*\\..*\\..*\\.vpn"/>
+                <data android:pathPattern=".*\\.cfg"/>
+                <data android:pathPattern=".*\\..*\\.cfg"/>
+                <data android:pathPattern=".*\\..*\\..*\\.cfg"/>
+                <data android:pathPattern=".*\\.conf"/>
+                <data android:pathPattern=".*\\..*\\.conf"/>
+                <data android:pathPattern=".*\\..*\\..*\\.conf"/>
+                <data android:pathPattern=".*\\.json"/>
+                <data android:pathPattern=".*\\..*\\.json"/>
+                <data android:pathPattern=".*\\..*\\..*\\.json"/>
+                <data android:pathPattern=".*\\.backup"/>
+                <data android:pathPattern=".*\\..*\\.backup"/>
+                <data android:pathPattern=".*\\..*\\..*\\.backup"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="io.verqis.client.VpnConsentActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:exported="false"
+            android:theme="@style/Translucent"/>
+
+        <service
+            android:name="io.verqis.client.AwgService"
+            android:process=":verqisAwgService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="systemExempted|specialUse"
+            android:exported="false"
+            tools:ignore="ForegroundServicePermission">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="A local SOCKS5 port the person opened, through which the
+                               applications they pointed at it reach their own server."/>
+        </service>
+
+        <service
+            android:name="io.verqis.client.XrayService"
+            android:process=":verqisXrayService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="systemExempted|specialUse"
+            android:exported="false"
+            tools:ignore="ForegroundServicePermission">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="A local SOCKS5 port the person opened, through which the
+                               applications they pointed at it reach their own server."/>
+        </service>
+
+        <!-- The probe loads the XRay engine, a second Go runtime in the screen process would crash. -->
+        <service
+            android:name="io.verqis.client.XrayProbeService"
+            android:process=":verqisXrayProbe"
+            android:exported="false"/>
+
+        <!-- Android raises IKEv2 from a provisioned profile and reports its failures with the VpnManager
+             event. No VPN action filter, always-on must reach the profile. -->
+        <service
+            android:name="io.verqis.client.Ikev2Service"
+            android:process=":verqisIkev2Service"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="systemExempted"
+            android:exported="false"
+            tools:ignore="ForegroundServicePermission">
+            <intent-filter>
+                <action android:name="android.net.action.VPN_MANAGER_EVENT"/>
+            </intent-filter>
+        </service>
+
+        <!-- The tile paints from the state file, there is no service to bind to while the tunnel is down. -->
+        <service
+            android:name="io.verqis.client.TunnelTileService"
+            android:process=":verqisTileService"
+            android:icon="@drawable/ic_notification"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true"/>
+        </service>
+
+        <!-- Main process: the SSH session it keeps alive lives in the Dart isolate. -->
+        <service
+            android:name="io.verqis.client.InstallService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"/>
+
+        <!-- Commands from Tasker, MacroDroid, `adb`. Guarded by a switch and by a secret in every command, the
+             sender of a broadcast cannot be identified. No `android:permission`: `adb shell` has no manifest to
+             declare it and a hostile package declares a `normal` permission as easily. -->
+        <receiver
+            android:name="io.verqis.client.ExternalControlReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="io.verqis.client.action.external.connect"/>
+                <action android:name="io.verqis.client.action.external.disconnect"/>
+                <action android:name="io.verqis.client.action.external.toggle"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING"/>
+                <action android:name="com.twofortyfouram.locale.intent.action.QUERY_CONDITION"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- The edit screen of the Locale plugin, opened for a result by Tasker and MacroDroid. -->
+        <activity
+            android:name="io.verqis.client.ExternalControlPluginActivity"
+            android:exported="true"
+            android:theme="@style/Translucent">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_CONDITION"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Not exported: its own action comes from the pending intent it hands the launcher, the update
+             broadcast from the system. -->
+        <receiver
+            android:name="io.verqis.client.ConnectionWidgetProvider"
+            android:label="@string/widgetLabel"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="io.verqis.client.action.widget.toggle"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_connection_info"/>
+        </receiver>
+
+        <!-- Opened by the launcher, hence exported. It changes one widget's looks and background. -->
+        <activity
+            android:name="io.verqis.client.WidgetConfigureActivity"
+            android:exported="true"
+            android:label="@string/widgetSetup"
+            android:theme="@style/WidgetConfigure">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+
+        <!-- The installer session reports here through the pending intent it was committed with. -->
+        <receiver
+            android:name="io.verqis.client.flutter.UpdateStatusReceiver"
+            android:exported="false"/>
+
+        <!-- Not exported: the system delivers to it all the same, and an application cannot fake a quick boot. -->
+        <receiver
+            android:name="io.verqis.client.BootReturnReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="io.verqis.client.SubscriptionReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- Read by the Flutter tool to generate GeneratedPluginRegistrant. -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Activities that process text, queried by the Flutter ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- The hosts of the Locale plugin, reached by the request to query the condition again. -->
+        <package android:name="net.dinglisch.android.taskerm"/>
+        <package android:name="com.arlosoft.macrodroid"/>
+    </queries>
+</manifest>

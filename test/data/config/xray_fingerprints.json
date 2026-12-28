@@ -1,0 +1,19 @@
+{
+  "offered": [
+    "chrome",
+    "firefox",
+    "safari"
+  ],
+  "stale": [
+    "hellochrome_120",
+    "hellofirefox_120",
+    "hellochrome_102",
+    "hellochrome_106_shuffle",
+    "ios",
+    "edge",
+    "android",
+    "qq",
+    "360",
+    "random"
+  ]
+}

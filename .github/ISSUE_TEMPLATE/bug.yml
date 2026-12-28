@@ -1,0 +1,66 @@
+name: Bug
+description: Something does not work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste server addresses, keys, passwords, configs or `vpn://` links here.** This page is public.
+        A security problem goes to [private reporting](https://github.com/loklifay/verqis-client/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From About in the app.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - Android TV
+        - Windows
+        - Linux
+        - Console client
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Device and system version
+      placeholder: Pixel 8, Android 16 / Windows 11 24H2 / Ubuntu 24.04
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protocol
+      options:
+        - AmneziaWG
+        - WireGuard
+        - XRay
+        - IKEv2
+        - Not about a connection
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Logs exported from the app have addresses redacted. Look through them before posting anyway. Never post a vpn:// key, a config file or a backup, and hide server addresses on screenshots: anyone who reads the issue could use them to connect.
+      render: text

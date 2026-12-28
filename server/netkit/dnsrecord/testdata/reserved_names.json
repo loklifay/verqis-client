@@ -1,0 +1,24 @@
+{
+  "reserved": [
+    "localhost",
+    "app.localhost",
+    "local",
+    "printer.local",
+    "site.onion",
+    "1.2.0.192.in-addr.arpa",
+    "8.b.d.0.1.0.0.2.ip6.arpa",
+    "_dns.resolver.arpa",
+    "use-application-dns.net",
+    "www.use-application-dns.net"
+  ],
+  "free": [
+    "api.stand.example",
+    "router.home.arpa",
+    "home.arpa",
+    "nas.lan",
+    "local.example.com",
+    "onion.example.com",
+    "mylocal",
+    "arpa.example"
+  ]
+}

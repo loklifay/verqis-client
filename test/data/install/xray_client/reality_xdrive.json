@@ -1,0 +1,38 @@
+{
+  "log": {
+    "loglevel": "error"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "address": "vpn.example.org",
+        "port": 8444,
+        "id": "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31",
+        "encryption": "mlkem768x25519plus.native.0rtt.pLHIrLpvFKHG_9mF9ytFwOdTdfyMoaxAeSkOS5GulPd4uSuQ4JW5tipm1cJkHtdpBPvDNySejkAS0vg-dDCDCklt1wORm1Cr7nE_mcBkRsBq0ffFsydB5he9rFUbsouu-wefDLwEpOt_e2MPxoSsclFk5pYF21cOOYGda4UUeaLHkyNC1ayAFJgblApETmWwARIks5yiaRdCDTcAoKfMuHgP5pW-k5VWEDyTeChNfUdMR1Rx__KKWtl4yNKFj6kjCVmpDNN5vTSsq-cYl5Qakcm9rqIFcBu5s-KTDtuSdmo7pugjqHaEpsNyzPaJ9juZBaYogsQ3XBgxLmiOdRRVe2gaPeKMXxcvhdk2lUuACZw6YricslSatqcuuGjOpVkFUaIWxjMiZNnNxfRSVhzAV5V-Xtusbjw6gOWsoES2GBhHLhp1yAo7Bkt_GcxPuMuZdRZgdYyh65ddXPK0kRgHIzWandMY5cRGaIV3pIwZ_Es8quRJwIALqpBwtTg77LuHvDZRdfaNOAkbMhx2gvPCf2wWLkoNBqEXlLo06MSjleZKB1tHMIlpyTrPLeuBBsgJtINGxahuPWEMpACCqCdJANwvToKtmImAm8mgiBA1FfpmIkTDZdBLhLJNMbS72eR7UCYClOA571yQU1i8TDWHtDK-O5F2Bay1NzmJZZgrh-yJZaFF3uIcSHNNMxQ4UYytNaaGP9VYdEtJUml3i7EMn8pRusvGFhcUKiFc2kNWCIgSVOZasYcTFSkw_cd7kXMLXkEqFZROXDB7TETPdGAsEyYHrLc30at349aBnPGBTFQU_tl8ZFcgSwET6etK9nlqPEKCzLmhi3VujUNIebAsuAt6EfeG7LM7BXQ73uaC7nInT_HI9mFi_nE5edQ-GNg4eJC6NMJettPHuSIhQIeIv9W20LinbdcYlMcQwVE4tlW3tRUDysWtW_oVprCawOIAW7qzmlW7aql0yAIBPwyQibB59DlT7qu2tmJ_LkVvwGeAbkod7MSOF7c6CSdVcecnZPa5drK-3houmLR2UtipmcdnYBFNiPJ_jbRtBBQq11JV1FPDfDBXo_WbZ7BQoWYK4sFitjywPNkv0DE8BygE1OEUnthMkFxHu0pKLgUAX7UJtuExSvU5aVRmNOgoIchfEHSoTjhbPVy5GISSvHKozqthUdU3wGStcPpcB9ePjkwACAeokwFOD2FzUKQn3REWISmyBhK1nfY9WTCvh5JTcedPazRgEfInsWAnmwMTiock76qtVBW_9LiYXrGCvyDNSltSDNgp_WgnPvaRIOZL-XuOtTx6wqum2Koap6C9R0UpiRGtLYJQV_SwbIN6fVwBJdlEpOCFfNx4eIYNaedfvUyYxEW_q1QU-sJCRGChzCPCoYUKzqFPugaLDsop-AEtDRHFxVqNN6ZxhGGwlOoan3Nf6rFjQsQnMyNBnloArqwGZvJ-oOVRQGOcXSS8j6lD5yDNrnCiRGCgZLRMUwNbVzBuVJRcgjSsGTuxSjc_rKVUT1mLJZWkkRtCoPZQn7l61pZ9EEIx5Da5OlxvDTigU-jBSHOszsEl1I2gtHzJoDM"
+      },
+      "streamSettings": {
+        "network": "xdrive",
+        "xdriveSettings": {
+          "service": "google-drive",
+          "secrets": [
+            "1234-abc.apps.googleusercontent.com",
+            "GOCSPX-secret",
+            "1//refresh"
+          ],
+          "remoteFolder": "1AbCdEfGhIjKlMnOp"
+        }
+      }
+    }
+  ]
+}

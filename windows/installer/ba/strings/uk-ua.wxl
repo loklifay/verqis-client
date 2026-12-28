@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="uk-ua" Language="1058"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Встановлення [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Згорнути" />
+  <String Id="WindowClose" Value="Закрити" />
+  <String Id="WindowLanguage" Value="Мова" />
+  <String Id="LanguageHeader" Value="Мова встановлювача" />
+  <String Id="LanguageBack" Value="Назад" />
+
+  <String Id="StepOptions" Value="Параметри" />
+  <String Id="StepInstall" Value="Встановлення" />
+  <String Id="StepUpgrade" Value="Оновлення" />
+  <String Id="StepConfirm" Value="Підтвердження" />
+  <String Id="StepRemove" Value="Видалення" />
+  <String Id="StepDone" Value="Готово" />
+
+  <String Id="FooterCancel" Value="Скасувати" />
+  <String Id="FooterClose" Value="Закрити" />
+  <String Id="FooterLicense" Value="Ліцензії" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Журнал встановлення" />
+
+  <String Id="HelpHeader" Value="Командний рядок" />
+  <String Id="HelpText" Value="/install | /uninstall — встановити або видалити. Типово виконується встановлення.&#xA;/quiet — без вікна і без запитань.&#xA;/passive — лише прогрес.&#xA;&#xA;DESKTOPSHORTCUT=0 — без ярлика на робочому столі.&#xA;AUTOSTART=1 — запускати при вході в систему.&#xA;REMOVEUSERDATA=1 — під час видалення прибрати також сервери, правила, налаштування і журнал.&#xA;&#xA;/norestart — не перезавантажувати комп'ютер.&#xA;/log setup.txt — писати журнал туди, а не в %TEMP%." />
+  <String Id="HelpCloseButton" Value="Закрити" />
+
+  <String Id="InstallHeader" Value="Встановлення Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Оновлення Verqis" />
+  <String Id="InstallMessage" Value="Застосунок і служба, яка піднімає тунель, будуть встановлені для всіх користувачів цього комп'ютера." />
+  <String Id="InstallUpgradeMessage" Value="Буде встановлено версію [DisplayVersion]. Сервери, правила й налаштування залишаться на місці." />
+  <String Id="InstallDesktopShortcut" Value="Ярлик на робочому столі" />
+  <String Id="InstallAutostart" Value="Запускати при вході в систему" />
+  <String Id="InstallInstallButton" Value="Встановити" />
+  <String Id="InstallUpgradeButton" Value="Оновити" />
+
+  <String Id="ProgressHeader" Value="Встановлення" />
+  <String Id="ProgressUpgradeHeader" Value="Оновлення" />
+  <String Id="ProgressUninstallHeader" Value="Видалення" />
+  <String Id="StatusPreparing" Value="Підготовка..." />
+  <String Id="StatusPrevious" Value="Видалення попередньої версії..." />
+  <String Id="StatusStopService" Value="Зупинка служби..." />
+  <String Id="StatusRemoveService" Value="Видалення служби..." />
+  <String Id="StatusFiles" Value="Копіювання файлів..." />
+  <String Id="StatusRemoveFiles" Value="Видалення файлів..." />
+  <String Id="StatusService" Value="Реєстрація служби тунелю..." />
+  <String Id="StatusStartService" Value="Запуск служби тунелю..." />
+  <String Id="StatusShortcuts" Value="Створення ярликів..." />
+  <String Id="StatusRemoveData" Value="Видалення конфігурацій..." />
+  <String Id="StatusFinishing" Value="Завершення..." />
+  <String Id="StatusRollingBack" Value="Відкочування змін..." />
+  <String Id="StatusCanceling" Value="Скасування..." />
+
+  <String Id="ModifyHeader" Value="Видалення Verqis" />
+  <String Id="ModifyMessage" Value="Застосунок, службу й драйвери буде видалено з цього комп'ютера." />
+  <String Id="ModifyInstalledHeader" Value="Verqis уже встановлено" />
+  <String Id="ModifyInstalledMessage" Value="На цьому комп'ютері вже встановлено версію [DisplayVersion]. Цей інсталятор може лише видалити її. Для оновлення потрібен інсталятор новішої версії." />
+  <String Id="ModifyRemoveUserData" Value="Також видалити конфігурації й налаштування" />
+  <String Id="ModifyRemoveUserDataHint" Value="Сервери разом із ключами, правила трафіку, налаштування застосунку та його журнал. Інакше вони залишаться на місці, і наступне встановлення знайде їх знову. Журнал служби видаляється в будь-якому разі." />
+  <String Id="ModifyUninstallButton" Value="Видалити" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis встановлено" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis оновлено" />
+  <String Id="SuccessUninstallHeader" Value="Verqis видалено" />
+  <String Id="SuccessLaunchButton" Value="Відкрити" />
+  <String Id="SuccessRestartText" Value="Для завершення потрібне перезавантаження комп'ютера." />
+  <String Id="SuccessRestartButton" Value="Перезавантажити" />
+  <String Id="SuccessCloseButton" Value="Закрити" />
+
+  <String Id="FailureInstallHeader" Value="Встановлення не вдалося" />
+  <String Id="FailureUpgradeHeader" Value="Оновлення не вдалося" />
+  <String Id="FailureUninstallHeader" Value="Видалення не вдалося" />
+  <String Id="FailureCanceledHeader" Value="Скасовано" />
+  <String Id="FailureCanceledMessage" Value="Усе, що встигло змінитися, повернуто як було." />
+  <String Id="FailureRestartText" Value="Для завершення відкочування потрібне перезавантаження комп'ютера." />
+  <String Id="FailureRestartButton" Value="Перезавантажити" />
+  <String Id="FailureCloseButton" Value="Закрити" />
+
+  <String Id="ConfirmCancelMessage" Value="Перервати встановлення? Усе, що встигло змінитися, буде скасовано." />
+  <String Id="ConfirmCancelStay" Value="Продовжити" />
+  <String Id="ConfirmCancelLeave" Value="Перервати" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Скасувати" />
+  <String Id="ButtonAbort" Value="Перервати" />
+  <String Id="ButtonRetry" Value="Повторити" />
+  <String Id="ButtonIgnore" Value="Пропустити" />
+  <String Id="ButtonYes" Value="Так" />
+  <String Id="ButtonNo" Value="Ні" />
+  <String Id="ButtonTryAgain" Value="Ще раз" />
+  <String Id="ButtonContinue" Value="Продовжити" />
+</WixLocalization>

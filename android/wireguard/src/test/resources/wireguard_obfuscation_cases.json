@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Whether a session of the WireGuard family is raised with the AmneziaWG",
+    "parameters its data carries, read by both halves that raise it:",
+    "android/wireguard/src/test/kotlin/WireGuardConfigTest.kt and",
+    "verqis-service/internal/tunnel/config_test.go.",
+    "",
+    "Each case puts `data` under `<protocol>_config_data`, with the case's",
+    "`isObfuscationEnabled` beside it where the case names one. `awg` is",
+    "AmneziaWG whatever the flag says; `wireguard` is only where the flag is true,",
+    "as a native WireGuard config obfuscated by the server keeps its protocol."
+  ],
+  "data": {
+    "hostName": "203.0.113.10",
+    "port": "51820",
+    "client_ip": "10.8.1.2",
+    "client_priv_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "server_pub_key": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=",
+    "allowed_ips": ["0.0.0.0/0"],
+    "Jc": "4", "Jmin": "40", "Jmax": "70",
+    "S1": "20", "S2": "30", "S4": "12",
+    "H1": "1", "H2": "2", "H3": "3", "H4": "4"
+  },
+  "cases": [
+    {"name": "AmneziaWG with the flag on", "protocol": "awg", "isObfuscationEnabled": true, "obfuscated": true},
+    {"name": "AmneziaWG with the flag off", "protocol": "awg", "isObfuscationEnabled": false, "obfuscated": true},
+    {"name": "AmneziaWG without the flag", "protocol": "awg", "obfuscated": true},
+    {"name": "WireGuard with the flag on", "protocol": "wireguard", "isObfuscationEnabled": true, "obfuscated": true},
+    {"name": "WireGuard with the flag off", "protocol": "wireguard", "isObfuscationEnabled": false, "obfuscated": false},
+    {"name": "WireGuard without the flag", "protocol": "wireguard", "obfuscated": false}
+  ]
+}

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ru-ru" Language="1049"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Установка [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Свернуть" />
+  <String Id="WindowClose" Value="Закрыть" />
+  <String Id="WindowLanguage" Value="Язык" />
+  <String Id="LanguageHeader" Value="Язык установщика" />
+  <String Id="LanguageBack" Value="Назад" />
+
+  <String Id="StepOptions" Value="Параметры" />
+  <String Id="StepInstall" Value="Установка" />
+  <String Id="StepUpgrade" Value="Обновление" />
+  <String Id="StepConfirm" Value="Подтверждение" />
+  <String Id="StepRemove" Value="Удаление" />
+  <String Id="StepDone" Value="Готово" />
+
+  <String Id="FooterCancel" Value="Отмена" />
+  <String Id="FooterClose" Value="Закрыть" />
+  <String Id="FooterLicense" Value="Лицензии" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Журнал установки" />
+
+  <String Id="HelpHeader" Value="Командная строка" />
+  <String Id="HelpText" Value="/install | /uninstall — установить или удалить. По умолчанию установка.&#xA;/quiet — без окна и без вопросов.&#xA;/passive — только прогресс.&#xA;&#xA;DESKTOPSHORTCUT=0 — без ярлыка на рабочем столе.&#xA;AUTOSTART=1 — запускать при входе в систему.&#xA;REMOVEUSERDATA=1 — при удалении убрать и серверы, и правила, и настройки, и лог.&#xA;&#xA;/norestart — не перезагружать компьютер.&#xA;/log setup.txt — писать лог туда, а не в %TEMP%." />
+  <String Id="HelpCloseButton" Value="Закрыть" />
+
+  <String Id="InstallHeader" Value="Установка Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Обновление Verqis" />
+  <String Id="InstallMessage" Value="Приложение и служба, которая поднимает туннель, будут установлены для всех, кто работает на этом компьютере." />
+  <String Id="InstallUpgradeMessage" Value="Будет установлена версия [DisplayVersion]. Серверы, правила и настройки останутся на месте." />
+  <String Id="InstallDesktopShortcut" Value="Ярлык на рабочем столе" />
+  <String Id="InstallAutostart" Value="Запускать при входе в систему" />
+  <String Id="InstallInstallButton" Value="Установить" />
+  <String Id="InstallUpgradeButton" Value="Обновить" />
+
+  <String Id="ProgressHeader" Value="Установка" />
+  <String Id="ProgressUpgradeHeader" Value="Обновление" />
+  <String Id="ProgressUninstallHeader" Value="Удаление" />
+  <String Id="StatusPreparing" Value="Подготовка..." />
+  <String Id="StatusPrevious" Value="Удаление предыдущей версии..." />
+  <String Id="StatusStopService" Value="Остановка службы..." />
+  <String Id="StatusRemoveService" Value="Удаление службы..." />
+  <String Id="StatusFiles" Value="Копирование файлов..." />
+  <String Id="StatusRemoveFiles" Value="Удаление файлов..." />
+  <String Id="StatusService" Value="Регистрация службы туннеля..." />
+  <String Id="StatusStartService" Value="Запуск службы туннеля..." />
+  <String Id="StatusShortcuts" Value="Создание ярлыков..." />
+  <String Id="StatusRemoveData" Value="Удаление конфигураций..." />
+  <String Id="StatusFinishing" Value="Завершение..." />
+  <String Id="StatusRollingBack" Value="Откат изменений..." />
+  <String Id="StatusCanceling" Value="Отмена..." />
+
+  <String Id="ModifyHeader" Value="Удаление Verqis" />
+  <String Id="ModifyMessage" Value="Приложение, служба и драйверы будут удалены с этого компьютера." />
+  <String Id="ModifyInstalledHeader" Value="Verqis уже установлен" />
+  <String Id="ModifyInstalledMessage" Value="На этом компьютере уже установлена версия [DisplayVersion]. Этот установщик может только удалить её. Для обновления нужен установщик новой версии." />
+  <String Id="ModifyRemoveUserData" Value="Удалить также конфигурации и настройки" />
+  <String Id="ModifyRemoveUserDataHint" Value="Серверы вместе с ключами, правила трафика, настройки приложения и его лог. Иначе они остаются на месте, и следующая установка найдёт их снова. Лог службы удаляется в любом случае." />
+  <String Id="ModifyUninstallButton" Value="Удалить" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis установлен" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis обновлён" />
+  <String Id="SuccessUninstallHeader" Value="Verqis удалён" />
+  <String Id="SuccessLaunchButton" Value="Открыть" />
+  <String Id="SuccessRestartText" Value="Для завершения нужна перезагрузка компьютера." />
+  <String Id="SuccessRestartButton" Value="Перезагрузить" />
+  <String Id="SuccessCloseButton" Value="Закрыть" />
+
+  <String Id="FailureInstallHeader" Value="Установка не удалась" />
+  <String Id="FailureUpgradeHeader" Value="Обновление не удалось" />
+  <String Id="FailureUninstallHeader" Value="Удаление не удалось" />
+  <String Id="FailureCanceledHeader" Value="Отменено" />
+  <String Id="FailureCanceledMessage" Value="Всё, что успело измениться, возвращено как было." />
+  <String Id="FailureRestartText" Value="Для завершения отката нужна перезагрузка компьютера." />
+  <String Id="FailureRestartButton" Value="Перезагрузить" />
+  <String Id="FailureCloseButton" Value="Закрыть" />
+
+  <String Id="ConfirmCancelMessage" Value="Прервать установку? Всё, что успело измениться, будет отменено." />
+  <String Id="ConfirmCancelStay" Value="Продолжить" />
+  <String Id="ConfirmCancelLeave" Value="Прервать" />
+
+  <String Id="ButtonOk" Value="ОК" />
+  <String Id="ButtonCancel" Value="Отмена" />
+  <String Id="ButtonAbort" Value="Прервать" />
+  <String Id="ButtonRetry" Value="Повторить" />
+  <String Id="ButtonIgnore" Value="Пропустить" />
+  <String Id="ButtonYes" Value="Да" />
+  <String Id="ButtonNo" Value="Нет" />
+  <String Id="ButtonTryAgain" Value="Ещё раз" />
+  <String Id="ButtonContinue" Value="Продолжить" />
+</WixLocalization>

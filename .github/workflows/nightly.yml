@@ -1,0 +1,40 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  changed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.past.outputs.due }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: 3.14.4
+      - name: Whether this commit has passed
+        id: past
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          dart tool/full_check_due.dart "$GITHUB_REPOSITORY" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+  full:
+    needs: changed
+    if: needs.changed.outputs.due == 'true'
+    uses: ./.github/workflows/full.yml
+    with:
+      ref: ${{ github.sha }}
+    secrets: inherit

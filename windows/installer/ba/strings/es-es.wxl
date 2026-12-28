@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="es-es" Language="1034"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Instalación de [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Minimizar" />
+  <String Id="WindowClose" Value="Cerrar" />
+  <String Id="WindowLanguage" Value="Idioma" />
+  <String Id="LanguageHeader" Value="Idioma del instalador" />
+  <String Id="LanguageBack" Value="Atrás" />
+
+  <String Id="StepOptions" Value="Opciones" />
+  <String Id="StepInstall" Value="Instalación" />
+  <String Id="StepUpgrade" Value="Actualización" />
+  <String Id="StepConfirm" Value="Confirmación" />
+  <String Id="StepRemove" Value="Eliminación" />
+  <String Id="StepDone" Value="Listo" />
+
+  <String Id="FooterCancel" Value="Cancelar" />
+  <String Id="FooterClose" Value="Cerrar" />
+  <String Id="FooterLicense" Value="Licencias" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Registro de instalación" />
+
+  <String Id="HelpHeader" Value="Línea de comandos" />
+  <String Id="HelpText" Value="/install | /uninstall — instalar o eliminar. Por defecto, instalar.&#xA;/quiet — sin ventana ni preguntas.&#xA;/passive — solo el progreso.&#xA;&#xA;DESKTOPSHORTCUT=0 — sin acceso directo en el escritorio.&#xA;AUTOSTART=1 — arrancar al iniciar sesión.&#xA;REMOVEUSERDATA=1 — al eliminar, quitar también los servidores, las reglas, los ajustes y el registro.&#xA;&#xA;/norestart — no reiniciar nunca el equipo.&#xA;/log setup.txt — escribir el registro ahí en lugar de en %TEMP%." />
+  <String Id="HelpCloseButton" Value="Cerrar" />
+
+  <String Id="InstallHeader" Value="Instalar Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Actualizar Verqis" />
+  <String Id="InstallMessage" Value="La aplicación y el servicio que levanta el túnel se instalarán para todos los usuarios de este equipo." />
+  <String Id="InstallUpgradeMessage" Value="Se instalará la versión [DisplayVersion]. Los servidores, las reglas y los ajustes se quedan donde están." />
+  <String Id="InstallDesktopShortcut" Value="Acceso directo en el escritorio" />
+  <String Id="InstallAutostart" Value="Arrancar al iniciar sesión" />
+  <String Id="InstallInstallButton" Value="Instalar" />
+  <String Id="InstallUpgradeButton" Value="Actualizar" />
+
+  <String Id="ProgressHeader" Value="Instalando" />
+  <String Id="ProgressUpgradeHeader" Value="Actualizando" />
+  <String Id="ProgressUninstallHeader" Value="Eliminando" />
+  <String Id="StatusPreparing" Value="Preparando..." />
+  <String Id="StatusPrevious" Value="Eliminando la versión anterior..." />
+  <String Id="StatusStopService" Value="Deteniendo el servicio..." />
+  <String Id="StatusRemoveService" Value="Eliminando el servicio..." />
+  <String Id="StatusFiles" Value="Copiando archivos..." />
+  <String Id="StatusRemoveFiles" Value="Eliminando archivos..." />
+  <String Id="StatusService" Value="Registrando el servicio del túnel..." />
+  <String Id="StatusStartService" Value="Iniciando el servicio del túnel..." />
+  <String Id="StatusShortcuts" Value="Creando accesos directos..." />
+  <String Id="StatusRemoveData" Value="Eliminando configuraciones..." />
+  <String Id="StatusFinishing" Value="Finalizando..." />
+  <String Id="StatusRollingBack" Value="Deshaciendo los cambios..." />
+  <String Id="StatusCanceling" Value="Cancelando..." />
+
+  <String Id="ModifyHeader" Value="Eliminar Verqis" />
+  <String Id="ModifyMessage" Value="La aplicación, el servicio y los controladores se eliminarán de este equipo." />
+  <String Id="ModifyInstalledHeader" Value="Verqis ya está instalado" />
+  <String Id="ModifyInstalledMessage" Value="La versión [DisplayVersion] ya está instalada en este equipo. Este instalador solo puede eliminarla. Para actualizar hace falta el instalador de la versión nueva." />
+  <String Id="ModifyRemoveUserData" Value="Eliminar también configuraciones y ajustes" />
+  <String Id="ModifyRemoveUserDataHint" Value="Los servidores con sus claves, las reglas de tráfico, los ajustes de la aplicación y su registro. Si no, se quedan donde están y una instalación posterior los vuelve a encontrar. El registro del servicio se elimina en cualquier caso." />
+  <String Id="ModifyUninstallButton" Value="Eliminar" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis se ha instalado" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis se ha actualizado" />
+  <String Id="SuccessUninstallHeader" Value="Verqis se ha eliminado" />
+  <String Id="SuccessLaunchButton" Value="Abrir" />
+  <String Id="SuccessRestartText" Value="Un reinicio del equipo completa el proceso." />
+  <String Id="SuccessRestartButton" Value="Reiniciar" />
+  <String Id="SuccessCloseButton" Value="Cerrar" />
+
+  <String Id="FailureInstallHeader" Value="La instalación falló" />
+  <String Id="FailureUpgradeHeader" Value="La actualización falló" />
+  <String Id="FailureUninstallHeader" Value="La eliminación falló" />
+  <String Id="FailureCanceledHeader" Value="Cancelado" />
+  <String Id="FailureCanceledMessage" Value="Todo lo que había cambiado volvió a su estado anterior." />
+  <String Id="FailureRestartText" Value="Un reinicio del equipo completa la reversión." />
+  <String Id="FailureRestartButton" Value="Reiniciar" />
+  <String Id="FailureCloseButton" Value="Cerrar" />
+
+  <String Id="ConfirmCancelMessage" Value="¿Interrumpir la instalación? Todo lo que haya cambiado hasta ahora se deshará." />
+  <String Id="ConfirmCancelStay" Value="Continuar" />
+  <String Id="ConfirmCancelLeave" Value="Interrumpir" />
+
+  <String Id="ButtonOk" Value="Aceptar" />
+  <String Id="ButtonCancel" Value="Cancelar" />
+  <String Id="ButtonAbort" Value="Anular" />
+  <String Id="ButtonRetry" Value="Reintentar" />
+  <String Id="ButtonIgnore" Value="Omitir" />
+  <String Id="ButtonYes" Value="Sí" />
+  <String Id="ButtonNo" Value="No" />
+  <String Id="ButtonTryAgain" Value="Volver a intentar" />
+  <String Id="ButtonContinue" Value="Continuar" />
+</WixLocalization>

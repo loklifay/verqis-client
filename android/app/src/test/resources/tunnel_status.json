@@ -1,0 +1,55 @@
+{
+  "state": "connected",
+  "connectedForMillis": 90000,
+  "pauseLeftMillis": 300000,
+  "downByRule": true,
+  "downForPortal": false,
+  "stopAsked": true,
+  "unanswered": true,
+  "starved": true,
+  "localNetworksBehind": true,
+  "appsBehind": true,
+  "network": "portal",
+  "alwaysOn": true,
+  "lockdown": false,
+  "proxy": {
+    "listening": "0.0.0.0:1080",
+    "shared": true,
+    "reachable": "192.168.1.20",
+    "addresses": [
+      {
+        "address": "192.168.1.20",
+        "transport": "wifi"
+      },
+      {
+        "address": "192.168.42.129",
+        "transport": "ethernet"
+      }
+    ],
+    "clients": 2
+  },
+  "configDigest": "5f1d0c3e",
+  "session": {
+    "serverId": "flat",
+    "container": "amnezia-awg",
+    "description": "203.0.113.10",
+    "protocol": "awg",
+    "nameIsAddress": true,
+    "ipv6": "block",
+    "resolver": {
+      "address": "1.1.1.1",
+      "transport": "https",
+      "systemDns": true
+    },
+    "baseServerId": "home",
+    "baseContainer": "amnezia-xray",
+    "movedByNetwork": true,
+    "terms": {
+      "anchorServerId": "office",
+      "endpointPort": 51830,
+      "answers": {
+        "cabin": 42000
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+name: verqis
+arch: ${VERQIS_ARCH}
+platform: linux
+version: ${VERQIS_VERSION}
+release: ${VERQIS_RELEASE}
+version_schema: none
+section: net
+priority: optional
+maintainer: Verqis
+description: |
+  VPN client for your own servers: AmneziaWG and XRay, server setup over SSH,
+  a kill switch and traffic rules.
+vendor: Verqis
+license: GPL-3.0-or-later
+
+contents:
+  - src: ${VERQIS_STAGE}/opt/verqis
+    dst: /opt/verqis
+    type: tree
+  - src: /opt/verqis/bin/verqis
+    dst: /usr/bin/verqis
+    type: symlink
+  - src: ${VERQIS_STAGE}/usr/share/applications/io.verqis.client.desktop
+    dst: /usr/share/applications/io.verqis.client.desktop
+  - src: ${VERQIS_STAGE}/usr/share/icons/hicolor
+    dst: /usr/share/icons/hicolor
+    type: tree
+  - src: ${VERQIS_STAGE}/usr/lib/systemd/system/verqis-service.service
+    dst: /usr/lib/systemd/system/verqis-service.service
+
+scripts:
+  postinstall: ${VERQIS_SCRIPTS}/postinstall.sh
+  preremove: ${VERQIS_SCRIPTS}/preremove.sh
+  postremove: ${VERQIS_SCRIPTS}/postremove.sh
+
+# package.sh compresses the .deb itself.
+deb:
+  compression: none
+rpm:
+  compression: zstd:19
+
+overrides:
+  # The engine opens EGL and GLES itself, so no binary names them. Neither does one name the
+  # root certificates, without which no HTTPS of the application or the service is trusted.
+  deb:
+    depends:
+      - ${VERQIS_DEPENDS}
+      - ca-certificates
+      - libegl1
+      - libgles2
+    recommends:
+      - libayatana-appindicator3-1
+      - pkexec | policykit-1
+  rpm:
+    depends:
+      - ca-certificates
+      - gtk3
+      - libsecret
+      - libepoxy
+      - libglvnd-egl
+      - libglvnd-gles
+    recommends:
+      - libayatana-appindicator-gtk3
+      - polkit
+  # pacman has no recommends, so the tray and polkit are not declared.
+  archlinux:
+    depends:
+      - ca-certificates
+      - gtk3
+      - libsecret
+      - libepoxy
+      - libglvnd
+    scripts:
+      preremove: ${VERQIS_SCRIPTS}/arch-preremove.sh
+    archlinux:
+      packager: Verqis
+      scripts:
+        postupgrade: ${VERQIS_SCRIPTS}/postinstall.sh

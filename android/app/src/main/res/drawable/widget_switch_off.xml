@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The switch while the tunnel is down. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widgetRaised" />
+            <corners android:radius="13dp" />
+            <size android:width="44dp" android:height="26dp" />
+        </shape>
+    </item>
+    <item android:left="3dp" android:top="3dp" android:bottom="3dp" android:right="35dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/widgetIdle" />
+            <size android:width="20dp" android:height="20dp" />
+        </shape>
+    </item>
+</layer-list>

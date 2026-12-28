@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One executable that installs the package, with a window of its own.
+     The Visual C++ runtime travels inside the package, beside the executable that
+     loads it. -->
+<?include UpgradeCode.wxi ?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <Bundle Name="!(loc.BundleName)"
+          Manufacturer="!(loc.BundleManufacturer)"
+          Version="$(Version)"
+          UpgradeCode="EE8F978D-7FBA-43D9-B553-E544A06A1962"
+          IconSourceFile="$(IconFile)"
+          DisableModify="yes"
+          Compressed="yes">
+
+    <!-- Names the log, which is otherwise a timestamp in %TEMP%. -->
+    <Log Prefix="Verqis" Extension="log" />
+
+    <!-- Each folder is a language with its default sublanguage, the id Windows falls
+         back to from any region of it. The root file is the fallback for the rest. -->
+    <BootstrapperApplication SourceFile="$(UiFile)">
+      <Payload Name="strings.wxl" SourceFile="ba\strings\en-us.wxl" />
+      <Payload Name="1025\strings.wxl" SourceFile="ba\strings\ar-sa.wxl" />
+      <Payload Name="1031\strings.wxl" SourceFile="ba\strings\de-de.wxl" />
+      <Payload Name="1034\strings.wxl" SourceFile="ba\strings\es-es.wxl" />
+      <Payload Name="1036\strings.wxl" SourceFile="ba\strings\fr-fr.wxl" />
+      <Payload Name="1041\strings.wxl" SourceFile="ba\strings\ja-jp.wxl" />
+      <Payload Name="1042\strings.wxl" SourceFile="ba\strings\ko-kr.wxl" />
+      <Payload Name="1045\strings.wxl" SourceFile="ba\strings\pl-pl.wxl" />
+      <Payload Name="1046\strings.wxl" SourceFile="ba\strings\pt-br.wxl" />
+      <Payload Name="1049\strings.wxl" SourceFile="ba\strings\ru-ru.wxl" />
+      <Payload Name="1055\strings.wxl" SourceFile="ba\strings\tr-tr.wxl" />
+      <Payload Name="1056\strings.wxl" SourceFile="ba\strings\ur-pk.wxl" />
+      <Payload Name="1057\strings.wxl" SourceFile="ba\strings\id-id.wxl" />
+      <Payload Name="1058\strings.wxl" SourceFile="ba\strings\uk-ua.wxl" />
+      <Payload Name="1065\strings.wxl" SourceFile="ba\strings\fa-ir.wxl" />
+      <Payload Name="1066\strings.wxl" SourceFile="ba\strings\vi-vn.wxl" />
+      <Payload Name="1081\strings.wxl" SourceFile="ba\strings\hi-in.wxl" />
+      <Payload Name="1109\strings.wxl" SourceFile="ba\strings\my-mm.wxl" />
+      <Payload Name="2052\strings.wxl" SourceFile="ba\strings\zh-cn.wxl" />
+
+      <!-- The licence opens without a network. -->
+      <Payload Name="License.txt" SourceFile="$(LicenseFile)" />
+    </BootstrapperApplication>
+
+    <!-- `flutter_windows.dll` is built against Windows 10, whose first release is
+         build 10240. -->
+    <bal:Condition Condition="WindowsBuildNumber &gt;= 10240"
+                   Message="!(loc.UnsupportedWindows)" />
+
+    <!-- The drivers of one architecture do not load on the other. `NativeMachine` is
+         the machine itself even under emulation, and is unset before Windows 10 1511,
+         which has no arm64. -->
+<?if $(Arch) = "arm64" ?>
+    <bal:Condition Condition="NativeMachine = 43620"
+                   Message="!(loc.NeedsArm64)" />
+<?else?>
+    <bal:Condition Condition="NOT NativeMachine OR NativeMachine = 34404"
+                   Message="!(loc.NeedsX64)" />
+<?endif?>
+
+    <!-- Burn matches a command line override by case, so `REMOVEUSERDATA=1` and the
+         variable are spelled the same. -->
+    <Variable Name="REMOVEUSERDATA" Type="numeric" Value="0" bal:Overridable="yes" />
+
+    <!-- Resolved here: the elevated engine resolves `AppDataFolder` for the account
+         that elevated it. -->
+    <SetVariable Variable="UserAppDataFolder" Value="[AppDataFolder]" />
+
+    <!-- The version the application shows. The bundle's own is folded into what
+         Windows Installer can compare. -->
+    <Variable Name="DisplayVersion" Value="$(DisplayVersion)" />
+
+    <!-- Offers «Open» on the last page. Built from the folder `Package.wxs` installs
+         into, since a search runs at detect, before the files are there. -->
+    <Variable Name="LaunchTarget"
+              Value="[ProgramFiles64Folder]$(ProductFolder)\verqis_client.exe" />
+
+    <!-- Formatted when «Open» is pressed, so it carries the box as it was left.
+         `SetVariable` is evaluated at detect, before the page is shown. -->
+    <Variable Name="LaunchArguments" Value="--installer-autostart=[AUTOSTART]" />
+
+    <!-- Lets the window say «update». Burn reports a related bundle to the BA alone
+         and sets no variable. -->
+    <util:ProductSearch Id="PreviousPackage"
+                        UpgradeCode="$(PackageUpgradeCode)"
+                        Result="exists"
+                        Variable="PreviousPackage" />
+
+    <!-- Unset unless the command line names them. It is applied before detect, so the
+         searches below fill only what is empty. Any value from it is a string and so
+         true, `0` included. -->
+    <Variable Name="DESKTOPSHORTCUT" bal:Overridable="yes" />
+    <Variable Name="AUTOSTART" bal:Overridable="yes" />
+
+    <!-- What the last installation left under a key the package never removes. A
+         search that finds nothing keeps these values. -->
+    <Variable Name="RememberedDesktopShortcut" Value="1" />
+    <Variable Name="RememberedAutostart" Value="0" />
+    <util:RegistrySearch Id="RememberedDesktopShortcut"
+                         Root="HKLM"
+                         Key="Software\Verqis\Client\Setup"
+                         Value="DesktopShortcut"
+                         Result="value"
+                         Variable="RememberedDesktopShortcut"
+                         Bitness="always64" />
+    <util:RegistrySearch Id="RememberedAutostart"
+                         Root="HKLM"
+                         Key="Software\Verqis\Client\Setup"
+                         Value="Autostart"
+                         Result="value"
+                         Variable="RememberedAutostart"
+                         Bitness="always64" />
+    <SetVariable Id="DesktopShortcutAsLeft"
+                 Variable="DESKTOPSHORTCUT"
+                 Value="[RememberedDesktopShortcut]"
+                 Condition="NOT DESKTOPSHORTCUT"
+                 After="RememberedDesktopShortcut" />
+    <SetVariable Id="AutostartAsLeft"
+                 Variable="AUTOSTART"
+                 Value="[RememberedAutostart]"
+                 Condition="NOT AUTOSTART"
+                 After="RememberedAutostart" />
+
+    <!-- Set only by an installation that showed the box: a quiet update asks for
+         nothing. Taken in the engine of the person who started the installer, as the
+         elevated one may be another account. -->
+    <Variable Name="AutostartRequester" Value="" />
+    <SetVariable Variable="AutostartRequester"
+                 Value="[LogonUser]"
+                 Condition="WixBundleUILevel = 4" />
+
+    <Chain>
+      <MsiPackage Id="VerqisPackage" SourceFile="$(MsiFile)">
+        <MsiProperty Name="REMOVEUSERDATA" Value="[REMOVEUSERDATA]" />
+        <MsiProperty Name="USERAPPDATAFOLDER" Value="[UserAppDataFolder]" />
+        <MsiProperty Name="DESKTOPSHORTCUT" Value="[DESKTOPSHORTCUT]" />
+        <MsiProperty Name="AUTOSTART" Value="[AUTOSTART]" />
+        <MsiProperty Name="AUTOSTARTREQUESTER" Value="[AutostartRequester]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>

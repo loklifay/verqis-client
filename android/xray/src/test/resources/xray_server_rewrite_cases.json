@@ -1,0 +1,302 @@
+{
+  "about": [
+    "How an XRay document gets its server's address in place of the name, read by",
+    "both halves that resolve the name past the tunnel:",
+    "android/xray/src/test/kotlin/XrayDocumentTest.kt and",
+    "verqis-service/internal/tunnel/xray/rewrite_cases_test.go.",
+    "",
+    "`rewrite` puts `address` in place of `host`, and `expected` is the whole",
+    "document after, compared as JSON values. `ports` is the port a TCP handshake",
+    "is tried on for each name, null where the outbound naming it first says",
+    "nothing of the server over TCP. `together` puts each of `addresses` in place of",
+    "its name at once: a name in another case keeps the spelling of `addresses` for",
+    "TLS, one not found and one already an address stay untouched. Which outbounds",
+    "reach over TCP at all is xray_tcp_cases.json, and which names are resolved",
+    "xray_server_addresses_cases.json."
+  ],
+  "address": "198.51.100.7",
+  "cases": [
+    {
+      "name": "the address goes where each protocol names its server",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "vpn.example.org"}}
+          },
+          {"protocol": "trojan", "settings": {"address": "vpn.example.org", "port": 443}},
+          {"protocol": "hysteria", "settings": {"version": 2, "address": "vpn.example.org", "port": 443}}
+        ]
+      },
+      "rewrite": {
+        "host": "vpn.example.org",
+        "expected": {
+          "outbounds": [
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "vpn.example.org"}}
+            },
+            {"protocol": "trojan", "settings": {"address": "198.51.100.7", "port": 443}},
+            {"protocol": "hysteria", "settings": {"version": 2, "address": "198.51.100.7", "port": 443}}
+          ]
+        }
+      }
+    },
+    {
+      "name": "a host name in another case is the same server",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "VPN.Example.org", "port": 8443},
+            "streamSettings": {"network": "tcp", "security": "tls", "tlsSettings": {}}
+          }
+        ]
+      },
+      "ports": {"VPN.Example.org": 8443, "vpn.example.org": null},
+      "rewrite": {
+        "host": "vpn.example.org",
+        "expected": {
+          "outbounds": [
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 8443},
+              "streamSettings": {"network": "tcp", "security": "tls", "tlsSettings": {"serverName": "vpn.example.org"}}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the name stays where the core would otherwise take the address for it",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"network": "ws", "security": "tls"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 80},
+            "streamSettings": {"network": "httpupgrade", "security": "none"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 80},
+            "streamSettings": {"network": "ws", "wsSettings": {"path": "/ws"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "front.example.net"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"security": "reality", "realitySettings": {"serverName": "www.example.com"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"security": "reality", "realitySettings": {"serverName": "vpn.example.org"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"security": "reality", "realitySettings": {"publicKey": "key"}}
+          }
+        ]
+      },
+      "rewrite": {
+        "host": "vpn.example.org",
+        "expected": {
+          "outbounds": [
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"network": "ws", "security": "tls", "tlsSettings": {"serverName": "vpn.example.org"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 80},
+              "streamSettings": {"network": "httpupgrade", "security": "none", "httpupgradeSettings": {"host": "vpn.example.org"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 80},
+              "streamSettings": {"network": "ws", "wsSettings": {"path": "/ws", "host": "vpn.example.org"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "front.example.net"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"security": "reality", "realitySettings": {"serverName": "www.example.com"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"security": "reality", "realitySettings": {"serverName": "vpn.example.org"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"security": "reality", "realitySettings": {"publicKey": "key", "serverName": "vpn.example.org"}}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a gRPC server without TLS keeps its name as the authority",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 80},
+            "streamSettings": {"network": "grpc", "security": "none", "grpcSettings": {"serviceName": "tunnel"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 80},
+            "streamSettings": {"network": "grpc", "grpcSettings": {"authority": "front.example.net"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {"network": "grpc", "security": "tls", "tlsSettings": {"serverName": "front.example.net"}}
+          }
+        ]
+      },
+      "rewrite": {
+        "host": "vpn.example.org",
+        "expected": {
+          "outbounds": [
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 80},
+              "streamSettings": {
+                "network": "grpc",
+                "security": "none",
+                "grpcSettings": {"serviceName": "tunnel", "authority": "vpn.example.org"}
+              }
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 80},
+              "streamSettings": {"network": "grpc", "grpcSettings": {"authority": "front.example.net"}}
+            },
+            {
+              "protocol": "vless",
+              "settings": {"address": "198.51.100.7", "port": 443},
+              "streamSettings": {"network": "grpc", "security": "tls", "tlsSettings": {"serverName": "front.example.net"}}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the first outbound naming the server decides whether TCP says anything",
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "a.example.org", "port": 443},
+            "streamSettings": {"network": "kcp"}
+          },
+          {"protocol": "vless", "settings": {"address": "a.example.org", "port": 8443}},
+          {"protocol": "hysteria", "settings": {"address": "b.example.org", "port": 443}},
+          {"protocol": "vless", "settings": {"address": "b.example.org", "port": 8443}}
+        ]
+      },
+      "ports": {"a.example.org": null, "b.example.org": 8443, "c.example.org": null}
+    },
+    {
+      "name": "a port written as text counts, and one past 65535 does not, the next outbound not taking its place",
+      "document": {
+        "outbounds": [
+          {"protocol": "trojan", "settings": {"address": "t.example.org", "port": "8443"}},
+          {"protocol": "trojan", "settings": {"address": "u.example.org", "port": 70000}},
+          {"protocol": "trojan", "settings": {"address": "u.example.org", "port": 443}}
+        ]
+      },
+      "ports": {"t.example.org": 8443, "u.example.org": null}
+    }
+  ],
+  "together": [
+    {
+      "name": "several servers get their addresses at once",
+      "addresses": {
+        "a.example.org": "198.51.100.7",
+        "203.0.113.5": "203.0.113.5",
+        "b.example.org": "198.51.100.8"
+      },
+      "document": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "b.example.org", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "A.Example.org", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {
+            "protocol": "trojan",
+            "settings": {"address": "a.example.org", "port": 8443},
+            "streamSettings": {"network": "ws"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "lost.example.org", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "203.0.113.5", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {"protocol": "freedom", "settings": {}}
+        ]
+      },
+      "expected": {
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "198.51.100.8", "port": 443},
+            "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "b.example.org"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "198.51.100.7", "port": 443},
+            "streamSettings": {"security": "tls", "tlsSettings": {"serverName": "a.example.org"}}
+          },
+          {
+            "protocol": "trojan",
+            "settings": {"address": "198.51.100.7", "port": 8443},
+            "streamSettings": {"network": "ws", "wsSettings": {"host": "a.example.org"}}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "lost.example.org", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {
+            "protocol": "vless",
+            "settings": {"address": "203.0.113.5", "port": 443},
+            "streamSettings": {"security": "tls"}
+          },
+          {"protocol": "freedom", "settings": {}}
+        ]
+      }
+    }
+  ]
+}

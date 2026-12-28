@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- updatePeriodMillis is zero: every repaint comes from the state file being written.
+     Before Android 12 the launcher opens the configure screen once, at placement. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="40dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="1"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_connection"
+    android:previewLayout="@layout/widget_preview"
+    android:description="@string/widgetDescription"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:configure="io.verqis.client.WidgetConfigureActivity"
+    tools:targetApi="s" />

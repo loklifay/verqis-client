@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="zh-cn" Language="2052"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] 安装程序" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="最小化" />
+  <String Id="WindowClose" Value="关闭" />
+  <String Id="WindowLanguage" Value="语言" />
+  <String Id="LanguageHeader" Value="安装程序语言" />
+  <String Id="LanguageBack" Value="返回" />
+
+  <String Id="StepOptions" Value="选项" />
+  <String Id="StepInstall" Value="安装" />
+  <String Id="StepUpgrade" Value="更新" />
+  <String Id="StepConfirm" Value="确认" />
+  <String Id="StepRemove" Value="卸载" />
+  <String Id="StepDone" Value="完成" />
+
+  <String Id="FooterCancel" Value="取消" />
+  <String Id="FooterClose" Value="关闭" />
+  <String Id="FooterLicense" Value="许可证" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="安装日志" />
+
+  <String Id="HelpHeader" Value="命令行" />
+  <String Id="HelpText" Value="/install | /uninstall — 安装或卸载。默认为安装。&#xA;/quiet — 不显示窗口，也不询问。&#xA;/passive — 仅显示进度。&#xA;&#xA;DESKTOPSHORTCUT=0 — 不在桌面创建快捷方式。&#xA;AUTOSTART=1 — 登录系统时启动。&#xA;REMOVEUSERDATA=1 — 卸载时一并删除服务器、规则、设置和日志。&#xA;&#xA;/norestart — 从不重启计算机。&#xA;/log setup.txt — 将日志写入该文件，而不是 %TEMP%。" />
+  <String Id="HelpCloseButton" Value="关闭" />
+
+  <String Id="InstallHeader" Value="安装 Verqis" />
+  <String Id="InstallUpgradeHeader" Value="更新 Verqis" />
+  <String Id="InstallMessage" Value="应用程序和建立隧道的服务将为这台计算机上的所有用户安装。" />
+  <String Id="InstallUpgradeMessage" Value="将安装版本 [DisplayVersion]。服务器、规则和设置保持不变。" />
+  <String Id="InstallDesktopShortcut" Value="桌面快捷方式" />
+  <String Id="InstallAutostart" Value="登录系统时启动" />
+  <String Id="InstallInstallButton" Value="安装" />
+  <String Id="InstallUpgradeButton" Value="更新" />
+
+  <String Id="ProgressHeader" Value="正在安装" />
+  <String Id="ProgressUpgradeHeader" Value="正在更新" />
+  <String Id="ProgressUninstallHeader" Value="正在卸载" />
+  <String Id="StatusPreparing" Value="正在准备..." />
+  <String Id="StatusPrevious" Value="正在卸载旧版本..." />
+  <String Id="StatusStopService" Value="正在停止服务..." />
+  <String Id="StatusRemoveService" Value="正在删除服务..." />
+  <String Id="StatusFiles" Value="正在复制文件..." />
+  <String Id="StatusRemoveFiles" Value="正在删除文件..." />
+  <String Id="StatusService" Value="正在注册隧道服务..." />
+  <String Id="StatusStartService" Value="正在启动隧道服务..." />
+  <String Id="StatusShortcuts" Value="正在创建快捷方式..." />
+  <String Id="StatusRemoveData" Value="正在删除配置..." />
+  <String Id="StatusFinishing" Value="正在完成..." />
+  <String Id="StatusRollingBack" Value="正在回滚更改..." />
+  <String Id="StatusCanceling" Value="正在取消..." />
+
+  <String Id="ModifyHeader" Value="卸载 Verqis" />
+  <String Id="ModifyMessage" Value="应用程序、服务和驱动程序将从这台计算机上删除。" />
+  <String Id="ModifyInstalledHeader" Value="Verqis 已安装" />
+  <String Id="ModifyInstalledMessage" Value="这台计算机上已安装版本 [DisplayVersion]。此安装程序只能将其卸载。如需更新，请运行新版本的安装程序。" />
+  <String Id="ModifyRemoveUserData" Value="同时删除配置和设置" />
+  <String Id="ModifyRemoveUserDataHint" Value="服务器及其密钥、流量规则、应用程序设置及其日志。否则它们会保留下来，以后重新安装时会再次找到。服务日志无论如何都会删除。" />
+  <String Id="ModifyUninstallButton" Value="卸载" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis 已安装" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis 已更新" />
+  <String Id="SuccessUninstallHeader" Value="Verqis 已卸载" />
+  <String Id="SuccessLaunchButton" Value="打开" />
+  <String Id="SuccessRestartText" Value="需要重启计算机才能完成。" />
+  <String Id="SuccessRestartButton" Value="重新启动" />
+  <String Id="SuccessCloseButton" Value="关闭" />
+
+  <String Id="FailureInstallHeader" Value="安装失败" />
+  <String Id="FailureUpgradeHeader" Value="更新失败" />
+  <String Id="FailureUninstallHeader" Value="卸载失败" />
+  <String Id="FailureCanceledHeader" Value="已取消" />
+  <String Id="FailureCanceledMessage" Value="已更改的内容均已恢复原状。" />
+  <String Id="FailureRestartText" Value="需要重启计算机才能完成回滚。" />
+  <String Id="FailureRestartButton" Value="重新启动" />
+  <String Id="FailureCloseButton" Value="关闭" />
+
+  <String Id="ConfirmCancelMessage" Value="中止安装？目前为止的所有更改都将被撤销。" />
+  <String Id="ConfirmCancelStay" Value="继续" />
+  <String Id="ConfirmCancelLeave" Value="中止" />
+
+  <String Id="ButtonOk" Value="确定" />
+  <String Id="ButtonCancel" Value="取消" />
+  <String Id="ButtonAbort" Value="中止" />
+  <String Id="ButtonRetry" Value="重试" />
+  <String Id="ButtonIgnore" Value="跳过" />
+  <String Id="ButtonYes" Value="是" />
+  <String Id="ButtonNo" Value="否" />
+  <String Id="ButtonTryAgain" Value="再试一次" />
+  <String Id="ButtonContinue" Value="继续" />
+</WixLocalization>

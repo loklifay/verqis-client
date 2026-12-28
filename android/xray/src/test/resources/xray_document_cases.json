@@ -1,0 +1,240 @@
+{
+  "about": [
+    "What an XRay document loses before a core reads it, read by both halves that",
+    "do it: android/xray/src/test/kotlin/XrayDocumentTest.kt and",
+    "verqis-service/internal/tunnel/xray/sanitize_test.go. The two had drifted",
+    "apart once already — the phone kept every inbound the document named.",
+    "",
+    "`inbound` is what the caller chose; `expected` is the whole document after,",
+    "compared as JSON values. A case with `refused` has no output at all, and a",
+    "case with `\"inbound\": \"none\"` is the probe, whose core nothing listens on."
+  ],
+  "inbound": {
+    "listen": "127.0.0.1",
+    "port": 51234,
+    "user": "fixture-user",
+    "password": "fixture-password"
+  },
+  "cases": [
+    {
+      "name": "every inbound but the socks one goes, and that one moves to loopback",
+      "document": {
+        "inbounds": [
+          {"listen": "0.0.0.0", "port": 8080, "protocol": "http", "settings": {}},
+          {"listen": "0.0.0.0", "port": 1080, "protocol": "dokodemo-door", "settings": {"address": "10.0.0.1", "port": 53, "network": "udp"}},
+          {"listen": "0.0.0.0", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth", "udp": true}},
+          {"listen": "0.0.0.0", "port": 8388, "protocol": "shadowsocks", "settings": {"method": "aes-128-gcm", "password": "shared"}}
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      }
+    },
+    {
+      "name": "the password the document brought is not the one the core asks for",
+      "document": {
+        "inbounds": [
+          {"port": 10808, "protocol": "SOCKS", "settings": {"auth": "noauth", "accounts": [{"user": "author", "pass": "known-to-the-author"}]}}
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      }
+    },
+    {
+      "name": "the inbound keeps the tag and the sniffing the rules read it for",
+      "document": {
+        "inbounds": [
+          {"port": 10808, "protocol": "socks", "tag": "in", "sniffing": {"enabled": true, "destOverride": ["http", "tls"]}, "streamSettings": {"network": "tcp"}}
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "tag": "in",
+            "sniffing": {"enabled": true, "destOverride": ["http", "tls"]},
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      }
+    },
+    {
+      "name": "sections outside the ten the core is given are dropped",
+      "document": {
+        "log": {"loglevel": "warning"},
+        "env": {"XRAY_LOCATION_ASSET": "/somewhere"},
+        "geodata": {"cron": "@every 1h", "outbound": "direct", "assets": [{"url": "https://example.org/geoip.dat", "file": "geoip.dat"}]},
+        "transport": {},
+        "api": {"tag": "api", "services": ["StatsService"]},
+        "observatory": {"subjectSelector": ["proxy"]},
+        "burstObservatory": {"subjectSelector": ["proxy"], "pingConfig": {"interval": "1m"}},
+        "dns": {"servers": ["1.1.1.1"]},
+        "fakeDns": [{"ipPool": "198.18.0.0/15", "poolSize": 65535}],
+        "routing": {"rules": [{"outboundTag": "direct", "ip": ["geoip:private"]}]},
+        "policy": {"levels": {"0": {"handshake": 4}}},
+        "stats": {},
+        "inbounds": [{"port": 10808, "protocol": "socks"}],
+        "outbounds": [{"protocol": "freedom", "tag": "direct"}]
+      },
+      "expected": {
+        "log": {"loglevel": "warning", "access": "none", "error": "none"},
+        "dns": {"servers": ["1.1.1.1"]},
+        "fakeDns": [{"ipPool": "198.18.0.0/15", "poolSize": 65535}],
+        "routing": {"rules": [{"outboundTag": "direct", "ip": ["geoip:private"]}]},
+        "policy": {"levels": {"0": {"handshake": 4}}},
+        "stats": {},
+        "observatory": {"subjectSelector": ["proxy"]},
+        "burstObservatory": {"subjectSelector": ["proxy"], "pingConfig": {"interval": "1m"}},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [{"protocol": "freedom", "tag": "direct"}]
+      }
+    },
+    {
+      "name": "neither log writes a file, and the level stays the document's",
+      "document": {
+        "log": {"loglevel": "debug", "access": "/sdcard/access.log", "error": "/data/data/elsewhere/error.log", "dnsLog": true},
+        "inbounds": [{"port": 10808, "protocol": "socks"}],
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "expected": {
+        "log": {"loglevel": "debug", "access": "none", "error": "none", "dnsLog": true},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [{"protocol": "freedom"}]
+      }
+    },
+    {
+      "name": "keys that name a file go wherever they stand, and the old fingerprint is replaced",
+      "document": {
+        "inbounds": [{"port": 10808, "protocol": "socks"}],
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "vpn.example.org",
+                "fingerprint": "Mozilla/5.0",
+                "masterKeyLog": "/sdcard/keys.log",
+                "certificates": [{"certificateFile": "/data/data/elsewhere/cert.pem", "keyFile": "/data/data/elsewhere/key.pem", "usage": "verify"}]
+              },
+              "realitySettings": {"fingerprint": "Mozilla/5.0", "masterKeyLog": "/sdcard/reality.log"}
+            }
+          }
+        ]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "inbounds": [
+          {
+            "listen": "127.0.0.1",
+            "port": 51234,
+            "protocol": "socks",
+            "settings": {"auth": "password", "udp": true, "accounts": [{"user": "fixture-user", "pass": "fixture-password"}]}
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "vless",
+            "settings": {"address": "vpn.example.org", "port": 443},
+            "streamSettings": {
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "vpn.example.org",
+                "fingerprint": "chrome",
+                "certificates": [{"usage": "verify"}]
+              },
+              "realitySettings": {"fingerprint": "chrome"}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a document with no socks inbound is refused rather than given one",
+      "document": {
+        "inbounds": [{"listen": "0.0.0.0", "port": 8080, "protocol": "http"}],
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "refused": true
+    },
+    {
+      "name": "a document with no inbounds at all is refused",
+      "document": {
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "refused": true
+    },
+    {
+      "name": "the probe keeps no inbound at all and is cleaned like any other",
+      "inbound": "none",
+      "document": {
+        "inbounds": [
+          {"listen": "0.0.0.0", "port": 10808, "protocol": "socks", "settings": {"auth": "noauth"}},
+          {"listen": "0.0.0.0", "port": 8080, "protocol": "http"}
+        ],
+        "env": {"XRAY_LOCATION_ASSET": "/etc"},
+        "outbounds": [
+          {"protocol": "vless", "streamSettings": {"security": "reality", "realitySettings": {"fingerprint": "Mozilla/5.0"}, "tlsSettings": {"certificates": [{"certificateFile": "/etc/key.pem"}]}}}
+        ]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "outbounds": [
+          {"protocol": "vless", "streamSettings": {"security": "reality", "realitySettings": {"fingerprint": "chrome"}, "tlsSettings": {"certificates": [{}]}}}
+        ]
+      }
+    },
+    {
+      "name": "the probe takes a document that brought no inbound",
+      "inbound": "none",
+      "document": {
+        "outbounds": [{"protocol": "freedom"}]
+      },
+      "expected": {
+        "log": {"access": "none", "error": "none"},
+        "outbounds": [{"protocol": "freedom"}]
+      }
+    }
+  ]
+}

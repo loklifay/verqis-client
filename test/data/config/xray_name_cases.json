@@ -1,0 +1,788 @@
+{
+  "cases": [
+    {
+      "about": "a name beats the zone with the same value, whichever was written first",
+      "asked": "example.com",
+      "direction": "block",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "full:example.com"
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:domain:block",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a zone covers the names under it",
+      "asked": "www.example.com",
+      "direction": "bypass",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a name covers itself alone",
+      "asked": "www.example.com",
+      "direction": null,
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "full:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:domain:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "the narrower zone wins",
+      "asked": "files.corp.example",
+      "direction": "block",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:corp.example"
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:zone:block",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "domain:example"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a zone is a whole label, not the end of a string",
+      "asked": "badexample.com",
+      "direction": null,
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "the first rule written keeps a value two rules name",
+      "asked": "a.example.com",
+      "direction": "bypass",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a pattern is asked only when no name or zone claims the name",
+      "asked": "www.example.com",
+      "direction": "block",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:zone:block",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i).*"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:regex:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "among patterns the first written wins",
+      "asked": "mail.example",
+      "direction": "bypass",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)^mail\\."
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:regex:bypass",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)example"
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:regex:block",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a pattern stands where a rule held to some flows first wrote it",
+      "asked": "mail.example",
+      "direction": "tunnel",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)^mail\\."
+              ],
+              "network": "udp",
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:regex:bypass",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)^mail\\."
+              ],
+              "outboundTag": "proxy",
+              "ruleTag": "amnezia:regex:tunnel",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)example"
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:regex:block",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "the case of the name asked does not matter",
+      "asked": "WWW.Example.Com",
+      "direction": "bypass",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "nor does it to a pattern",
+      "asked": "RR2.GoogleVideo.Com",
+      "direction": "bypass",
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)googlevideo\\.com$"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:regex:bypass",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "about": "a name no rule is about is decided by none",
+      "asked": "example.net",
+      "direction": null,
+      "document": {
+        "inbounds": [
+          {
+            "port": 10808,
+            "protocol": "socks",
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": true
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "protocol": "freedom",
+            "settings": {},
+            "tag": "proxy"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "direct"
+          },
+          {
+            "protocol": "freedom",
+            "tag": "block",
+            "settings": {
+              "firewall": [
+                {
+                  "action": "block",
+                  "delay": 0,
+                  "logLevel": "none"
+                }
+              ]
+            }
+          }
+        ],
+        "routing": {
+          "domainStrategy": "AsIs",
+          "rules": [
+            {
+              "type": "field",
+              "domain": [
+                "domain:example.com"
+              ],
+              "outboundTag": "direct",
+              "ruleTag": "amnezia:zone:bypass",
+              "amnezia-policy": true
+            },
+            {
+              "type": "field",
+              "domain": [
+                "regexp:(?i)^ads\\."
+              ],
+              "outboundTag": "block",
+              "ruleTag": "amnezia:regex:block",
+              "amnezia-policy": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

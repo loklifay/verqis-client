@@ -1,0 +1,8 @@
+[
+  {"name": "plain", "strategy": {}},
+  {"name": "split", "strategy": {"tls": {"split": ["midsld"]}}},
+  {"name": "exact split", "strategy": {"tls": {"split": ["7"]}}},
+  {"name": "records", "strategy": {"tls": {"records": ["midsld"]}}},
+  {"name": "fake", "strategy": {"tls": {"split": ["-1"], "fake": true, "fakeHops": 2}}},
+  {"name": "small segment", "strategy": {"maxSegment": 88}}
+]

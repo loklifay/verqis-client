@@ -1,0 +1,89 @@
+[
+  {
+    "name": "plain",
+    "prefixes": [
+      "5.8.0.0/16",
+      "2a00:1148::/32"
+    ],
+    "fails": false,
+    "records": {
+      "CN": 1,
+      "RU": 2
+    }
+  },
+  {
+    "name": "ranges-before-code",
+    "prefixes": [
+      "5.8.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 1
+    }
+  },
+  {
+    "name": "unknown-fields",
+    "prefixes": [
+      "5.8.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 1
+    }
+  },
+  {
+    "name": "reverse-before-code",
+    "prefixes": null,
+    "fails": true,
+    "records": {
+      "RU": 1
+    }
+  },
+  {
+    "name": "reverse-cleared-later",
+    "prefixes": [
+      "5.8.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 1
+    }
+  },
+  {
+    "name": "code-repeated",
+    "prefixes": [
+      "5.8.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 1
+    }
+  },
+  {
+    "name": "damaged-prefix",
+    "prefixes": [
+      "5.9.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 2
+    }
+  },
+  {
+    "name": "entries-sharing-a-code",
+    "prefixes": [
+      "5.8.0.0/16",
+      "5.9.0.0/16"
+    ],
+    "fails": false,
+    "records": {
+      "RU": 2
+    }
+  },
+  {
+    "name": "truncated",
+    "prefixes": null,
+    "fails": true,
+    "records": null
+  }
+]

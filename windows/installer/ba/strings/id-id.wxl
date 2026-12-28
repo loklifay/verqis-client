@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="id-id" Language="1057"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Pemasangan [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Perkecil" />
+  <String Id="WindowClose" Value="Tutup" />
+  <String Id="WindowLanguage" Value="Bahasa" />
+  <String Id="LanguageHeader" Value="Bahasa penginstal" />
+  <String Id="LanguageBack" Value="Kembali" />
+
+  <String Id="StepOptions" Value="Opsi" />
+  <String Id="StepInstall" Value="Pemasangan" />
+  <String Id="StepUpgrade" Value="Pembaruan" />
+  <String Id="StepConfirm" Value="Konfirmasi" />
+  <String Id="StepRemove" Value="Penghapusan" />
+  <String Id="StepDone" Value="Selesai" />
+
+  <String Id="FooterCancel" Value="Batal" />
+  <String Id="FooterClose" Value="Tutup" />
+  <String Id="FooterLicense" Value="Lisensi" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Log pemasangan" />
+
+  <String Id="HelpHeader" Value="Baris perintah" />
+  <String Id="HelpText" Value="/install | /uninstall — pasang atau hapus. Bawaannya adalah memasang.&#xA;/quiet — tanpa jendela dan tanpa pertanyaan.&#xA;/passive — hanya kemajuan.&#xA;&#xA;DESKTOPSHORTCUT=0 — tanpa pintasan di desktop.&#xA;AUTOSTART=1 — mulai saat masuk.&#xA;REMOVEUSERDATA=1 — saat menghapus, hapus juga server, aturan, pengaturan, dan log.&#xA;&#xA;/norestart — jangan pernah memulai ulang komputer.&#xA;/log setup.txt — tulis log di sana, bukan di %TEMP%." />
+  <String Id="HelpCloseButton" Value="Tutup" />
+
+  <String Id="InstallHeader" Value="Pasang Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Perbarui Verqis" />
+  <String Id="InstallMessage" Value="Aplikasi dan layanan yang menjalankan terowongan akan dipasang untuk semua pengguna komputer ini." />
+  <String Id="InstallUpgradeMessage" Value="Versi [DisplayVersion] akan dipasang. Server, aturan, dan pengaturan tetap di tempatnya." />
+  <String Id="InstallDesktopShortcut" Value="Pintasan di desktop" />
+  <String Id="InstallAutostart" Value="Mulai saat masuk" />
+  <String Id="InstallInstallButton" Value="Pasang" />
+  <String Id="InstallUpgradeButton" Value="Perbarui" />
+
+  <String Id="ProgressHeader" Value="Memasang" />
+  <String Id="ProgressUpgradeHeader" Value="Memperbarui" />
+  <String Id="ProgressUninstallHeader" Value="Menghapus" />
+  <String Id="StatusPreparing" Value="Menyiapkan..." />
+  <String Id="StatusPrevious" Value="Menghapus versi sebelumnya..." />
+  <String Id="StatusStopService" Value="Menghentikan layanan..." />
+  <String Id="StatusRemoveService" Value="Menghapus layanan..." />
+  <String Id="StatusFiles" Value="Menyalin file..." />
+  <String Id="StatusRemoveFiles" Value="Menghapus file..." />
+  <String Id="StatusService" Value="Mendaftarkan layanan terowongan..." />
+  <String Id="StatusStartService" Value="Memulai layanan terowongan..." />
+  <String Id="StatusShortcuts" Value="Membuat pintasan..." />
+  <String Id="StatusRemoveData" Value="Menghapus konfigurasi..." />
+  <String Id="StatusFinishing" Value="Menyelesaikan..." />
+  <String Id="StatusRollingBack" Value="Mengembalikan perubahan..." />
+  <String Id="StatusCanceling" Value="Membatalkan..." />
+
+  <String Id="ModifyHeader" Value="Hapus Verqis" />
+  <String Id="ModifyMessage" Value="Aplikasi, layanan, dan driver akan dihapus dari komputer ini." />
+  <String Id="ModifyInstalledHeader" Value="Verqis sudah terpasang" />
+  <String Id="ModifyInstalledMessage" Value="Versi [DisplayVersion] sudah terpasang di komputer ini. Pemasang ini hanya dapat menghapusnya. Untuk memperbarui, diperlukan pemasang versi yang lebih baru." />
+  <String Id="ModifyRemoveUserData" Value="Hapus juga konfigurasi dan pengaturan" />
+  <String Id="ModifyRemoveUserDataHint" Value="Server beserta kuncinya, aturan lalu lintas, pengaturan aplikasi, dan log-nya. Jika tidak, semuanya tetap ada dan pemasangan berikutnya akan menemukannya lagi. Log layanan tetap dihapus." />
+  <String Id="ModifyUninstallButton" Value="Hapus" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis terpasang" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis diperbarui" />
+  <String Id="SuccessUninstallHeader" Value="Verqis dihapus" />
+  <String Id="SuccessLaunchButton" Value="Buka" />
+  <String Id="SuccessRestartText" Value="Komputer perlu dimulai ulang untuk menyelesaikan." />
+  <String Id="SuccessRestartButton" Value="Mulai ulang" />
+  <String Id="SuccessCloseButton" Value="Tutup" />
+
+  <String Id="FailureInstallHeader" Value="Pemasangan gagal" />
+  <String Id="FailureUpgradeHeader" Value="Pembaruan gagal" />
+  <String Id="FailureUninstallHeader" Value="Penghapusan gagal" />
+  <String Id="FailureCanceledHeader" Value="Dibatalkan" />
+  <String Id="FailureCanceledMessage" Value="Semua yang sempat berubah sudah dikembalikan seperti semula." />
+  <String Id="FailureRestartText" Value="Komputer perlu dimulai ulang untuk menyelesaikan pengembalian." />
+  <String Id="FailureRestartButton" Value="Mulai ulang" />
+  <String Id="FailureCloseButton" Value="Tutup" />
+
+  <String Id="ConfirmCancelMessage" Value="Hentikan pemasangan? Semua yang sudah berubah akan dibatalkan." />
+  <String Id="ConfirmCancelStay" Value="Lanjutkan" />
+  <String Id="ConfirmCancelLeave" Value="Hentikan" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Batal" />
+  <String Id="ButtonAbort" Value="Hentikan" />
+  <String Id="ButtonRetry" Value="Coba lagi" />
+  <String Id="ButtonIgnore" Value="Lewati" />
+  <String Id="ButtonYes" Value="Ya" />
+  <String Id="ButtonNo" Value="Tidak" />
+  <String Id="ButtonTryAgain" Value="Ulangi" />
+  <String Id="ButtonContinue" Value="Lanjutkan" />
+</WixLocalization>

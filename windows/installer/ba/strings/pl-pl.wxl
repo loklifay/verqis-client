@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="pl-pl" Language="1045"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Instalator [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Minimalizuj" />
+  <String Id="WindowClose" Value="Zamknij" />
+  <String Id="WindowLanguage" Value="Język" />
+  <String Id="LanguageHeader" Value="Język instalatora" />
+  <String Id="LanguageBack" Value="Wstecz" />
+
+  <String Id="StepOptions" Value="Opcje" />
+  <String Id="StepInstall" Value="Instalacja" />
+  <String Id="StepUpgrade" Value="Aktualizacja" />
+  <String Id="StepConfirm" Value="Potwierdzenie" />
+  <String Id="StepRemove" Value="Usuwanie" />
+  <String Id="StepDone" Value="Gotowe" />
+
+  <String Id="FooterCancel" Value="Anuluj" />
+  <String Id="FooterClose" Value="Zamknij" />
+  <String Id="FooterLicense" Value="Licencje" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Dziennik instalacji" />
+
+  <String Id="HelpHeader" Value="Wiersz poleceń" />
+  <String Id="HelpText" Value="/install | /uninstall — zainstaluj lub usuń. Domyślnie instalacja.&#xA;/quiet — bez okna i bez pytań.&#xA;/passive — tylko postęp.&#xA;&#xA;DESKTOPSHORTCUT=0 — bez skrótu na pulpicie.&#xA;AUTOSTART=1 — uruchamiaj przy logowaniu.&#xA;REMOVEUSERDATA=1 — przy usuwaniu usuń też serwery, reguły, ustawienia i dziennik.&#xA;&#xA;/norestart — nigdy nie uruchamiaj ponownie komputera.&#xA;/log setup.txt — zapisuj dziennik tam zamiast w %TEMP%." />
+  <String Id="HelpCloseButton" Value="Zamknij" />
+
+  <String Id="InstallHeader" Value="Instalacja Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Aktualizacja Verqis" />
+  <String Id="InstallMessage" Value="Aplikacja i usługa, która uruchamia tunel, zostaną zainstalowane dla wszystkich użytkowników tego komputera." />
+  <String Id="InstallUpgradeMessage" Value="Zostanie zainstalowana wersja [DisplayVersion]. Serwery, reguły i ustawienia pozostaną na miejscu." />
+  <String Id="InstallDesktopShortcut" Value="Skrót na pulpicie" />
+  <String Id="InstallAutostart" Value="Uruchamiaj przy logowaniu" />
+  <String Id="InstallInstallButton" Value="Zainstaluj" />
+  <String Id="InstallUpgradeButton" Value="Zaktualizuj" />
+
+  <String Id="ProgressHeader" Value="Instalowanie" />
+  <String Id="ProgressUpgradeHeader" Value="Aktualizowanie" />
+  <String Id="ProgressUninstallHeader" Value="Usuwanie" />
+  <String Id="StatusPreparing" Value="Przygotowywanie..." />
+  <String Id="StatusPrevious" Value="Usuwanie poprzedniej wersji..." />
+  <String Id="StatusStopService" Value="Zatrzymywanie usługi..." />
+  <String Id="StatusRemoveService" Value="Usuwanie usługi..." />
+  <String Id="StatusFiles" Value="Kopiowanie plików..." />
+  <String Id="StatusRemoveFiles" Value="Usuwanie plików..." />
+  <String Id="StatusService" Value="Rejestrowanie usługi tunelu..." />
+  <String Id="StatusStartService" Value="Uruchamianie usługi tunelu..." />
+  <String Id="StatusShortcuts" Value="Tworzenie skrótów..." />
+  <String Id="StatusRemoveData" Value="Usuwanie konfiguracji..." />
+  <String Id="StatusFinishing" Value="Kończenie..." />
+  <String Id="StatusRollingBack" Value="Wycofywanie zmian..." />
+  <String Id="StatusCanceling" Value="Anulowanie..." />
+
+  <String Id="ModifyHeader" Value="Usuwanie Verqis" />
+  <String Id="ModifyMessage" Value="Aplikacja, usługa i sterowniki zostaną usunięte z tego komputera." />
+  <String Id="ModifyInstalledHeader" Value="Verqis jest już zainstalowany" />
+  <String Id="ModifyInstalledMessage" Value="Na tym komputerze jest już zainstalowana wersja [DisplayVersion]. Ten instalator może ją tylko usunąć. Do aktualizacji potrzebny jest instalator nowszej wersji." />
+  <String Id="ModifyRemoveUserData" Value="Usuń też konfiguracje i ustawienia" />
+  <String Id="ModifyRemoveUserDataHint" Value="Serwery wraz z kluczami, reguły ruchu, ustawienia aplikacji i jej dziennik. W przeciwnym razie pozostaną na miejscu, a kolejna instalacja znajdzie je ponownie. Dziennik usługi jest usuwany w każdym przypadku." />
+  <String Id="ModifyUninstallButton" Value="Usuń" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis został zainstalowany" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis został zaktualizowany" />
+  <String Id="SuccessUninstallHeader" Value="Verqis został usunięty" />
+  <String Id="SuccessLaunchButton" Value="Otwórz" />
+  <String Id="SuccessRestartText" Value="Do zakończenia potrzebne jest ponowne uruchomienie komputera." />
+  <String Id="SuccessRestartButton" Value="Uruchom ponownie" />
+  <String Id="SuccessCloseButton" Value="Zamknij" />
+
+  <String Id="FailureInstallHeader" Value="Instalacja nie powiodła się" />
+  <String Id="FailureUpgradeHeader" Value="Aktualizacja nie powiodła się" />
+  <String Id="FailureUninstallHeader" Value="Usuwanie nie powiodło się" />
+  <String Id="FailureCanceledHeader" Value="Anulowano" />
+  <String Id="FailureCanceledMessage" Value="Wszystko, co zdążyło się zmienić, wróciło do poprzedniego stanu." />
+  <String Id="FailureRestartText" Value="Do zakończenia wycofywania potrzebne jest ponowne uruchomienie komputera." />
+  <String Id="FailureRestartButton" Value="Uruchom ponownie" />
+  <String Id="FailureCloseButton" Value="Zamknij" />
+
+  <String Id="ConfirmCancelMessage" Value="Przerwać instalację? Wszystko, co zdążyło się zmienić, zostanie cofnięte." />
+  <String Id="ConfirmCancelStay" Value="Kontynuuj" />
+  <String Id="ConfirmCancelLeave" Value="Przerwij" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Anuluj" />
+  <String Id="ButtonAbort" Value="Przerwij" />
+  <String Id="ButtonRetry" Value="Ponów" />
+  <String Id="ButtonIgnore" Value="Pomiń" />
+  <String Id="ButtonYes" Value="Tak" />
+  <String Id="ButtonNo" Value="Nie" />
+  <String Id="ButtonTryAgain" Value="Spróbuj ponownie" />
+  <String Id="ButtonContinue" Value="Kontynuuj" />
+</WixLocalization>

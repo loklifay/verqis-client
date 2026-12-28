@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Named by the package it belongs to and by the bundle that looks for it. -->
+<Include>
+  <?define PackageUpgradeCode = "DF8DED91-D808-497C-9BDB-97FF7431E70E" ?>
+</Include>

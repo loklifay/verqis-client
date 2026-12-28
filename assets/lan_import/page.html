@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- Filled by lib/features/import/lan_page.dart. Icons from Lucide (ISC). -->
+<html lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="{{lightBackground}}">
+<meta name="referrer" content="no-referrer">
+<title>{{title}}</title>
+<style nonce="{{nonce}}">
+:root[data-theme="light"], :root[data-theme="system"] { {{light}} color-scheme: light; }
+:root[data-theme="dark"] { {{dark}} color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] { {{dark}} color-scheme: dark; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--bg); color: var(--text);
+  font: 400 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card {
+  width: 100%; max-width: 32rem; background: var(--surface);
+  border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 20px;
+}
+@media (min-width: 640px) { .card { padding: 32px; } }
+header { display: flex; align-items: center; gap: 14px; }
+.mark {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent);
+}
+.mark svg { width: 22px; height: 22px; }
+h1 { margin: 0; flex: 1; font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
+.themes { display: flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--sunken); }
+.themes button {
+  width: 34px; height: 34px; border: 0; border-radius: 999px; padding: 0;
+  display: grid; place-items: center; background: transparent; color: var(--muted); cursor: pointer;
+}
+.themes button svg { width: 17px; height: 17px; }
+.themes button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
+form { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.lead { margin: 0; color: var(--text2); font-size: .95rem; }
+label.title { display: block; margin: 0 0 8px; font-size: .875rem; color: var(--text2); }
+textarea {
+  display: block; width: 100%; min-height: 9rem; resize: vertical; margin: 0;
+  padding: 14px 16px; border: 1.5px solid transparent; border-radius: 16px; outline: none;
+  background: var(--raised); color: var(--text); caret-color: var(--accent-text);
+  font: 400 .9rem/1.45 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  word-break: break-all; -webkit-appearance: none; appearance: none;
+}
+textarea::placeholder { color: var(--muted); }
+textarea:focus { border-color: var(--accent-text); }
+textarea:disabled { opacity: .45; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .8rem; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--sunken); }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pick {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px;
+  padding: 12px 16px; border-radius: 16px; border: 1.5px dashed var(--muted);
+  color: var(--text2); cursor: pointer; text-align: center;
+}
+.pick:hover, .file input:focus-visible + .pick, .pick.over { border-color: var(--accent-text); color: var(--text); }
+.chosen {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 8px 8px 16px;
+  border-radius: 16px; background: var(--raised);
+}
+.chosen span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon-button {
+  width: 40px; height: 40px; border: 0; border-radius: 999px; display: grid; place-items: center;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.icon-button:hover { color: var(--text); background: var(--sunken); }
+.send {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  min-height: 52px; border: 0; border-radius: 16px; padding: 0 20px; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600;
+}
+.send:disabled { opacity: .55; cursor: default; }
+.send .spin { display: none; animation: turn .9s linear infinite; }
+.send.busy .spin { display: block; }
+.send.busy .go { display: none; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .send .spin { animation: none; } }
+.status {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px;
+  border-radius: 14px; background: var(--raised); font-size: .95rem;
+}
+.status.ok { color: var(--success); }
+.status.fail { color: var(--danger); }
+.status span { color: var(--text); }
+.done { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0; text-align: center; }
+.done svg { width: 48px; height: 48px; color: var(--success); }
+.note { display: flex; gap: 10px; margin: 0; color: var(--muted); font-size: .8rem; }
+.note svg { width: 16px; height: 16px; margin-top: 2px; }
+button:focus-visible, .pick:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></div>
+    <h1>{{title}}</h1>
+    <div class="themes" role="group" aria-label="{{theme_label}}">
+      <button type="button" data-theme="system" title="{{theme_system}}" aria-label="{{theme_system}}"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+      <button type="button" data-theme="light" title="{{theme_light}}" aria-label="{{theme_light}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" title="{{theme_dark}}" aria-label="{{theme_dark}}"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </div>
+  </header>
+
+  <form id="form" novalidate>
+    <p class="lead">{{lead}}</p>
+    <div>
+    <label class="title" for="key">{{key}}</label>
+    <textarea id="key" rows="5" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="vpn://"></textarea>
+    </div>
+    <div class="or">{{or}}</div>
+    <div class="file">
+      <input id="file" type="file">
+      <label class="pick" id="pick" for="file"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span>{{choose}}</span></label>
+      <div class="chosen" id="chosen" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span id="name"></span>
+        <button type="button" class="icon-button" id="clear" title="{{clear}}" aria-label="{{clear}}"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+    <button type="submit" class="send" id="send">
+      <svg class="go" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+      <svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      <span id="label">{{send}}</span>
+    </button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    <span id="doneText"></span>
+  </div>
+
+  <p class="status fail" id="status" role="status" aria-live="polite" hidden>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+    <span id="statusText"></span>
+  </p>
+
+  <p class="note"><svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><span>{{privacy}}</span></p>
+</main>
+<script nonce="{{nonce}}">
+"use strict";
+const text = {{strings}};
+const backgrounds = { light: "{{lightBackground}}", dark: "{{darkBackground}}" };
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+const form = $("form"), key = $("key"), file = $("file"), pick = $("pick");
+const send = $("send");
+const dark = matchMedia("(prefers-color-scheme: dark)");
+
+function theme(choice) {
+  root.dataset.theme = choice;
+  for (const button of document.querySelectorAll(".themes button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.theme === choice));
+  }
+  const shown = choice === "system" ? (dark.matches ? "dark" : "light") : choice;
+  document.querySelector('meta[name="theme-color"]').content = backgrounds[shown];
+}
+for (const button of document.querySelectorAll(".themes button")) {
+  button.addEventListener("click", () => theme(button.dataset.theme));
+}
+dark.addEventListener("change", () => theme(root.dataset.theme));
+theme(root.dataset.theme);
+
+function say(message) {
+  $("statusText").textContent = message;
+  $("status").hidden = !message;
+}
+function chosen() {
+  const picked = file.files[0];
+  $("chosen").hidden = !picked;
+  pick.hidden = !!picked;
+  key.disabled = !!picked;
+  $("name").textContent = picked ? picked.name : "";
+  say("");
+}
+file.addEventListener("change", chosen);
+$("clear").addEventListener("click", () => { file.value = ""; chosen(); pick.focus(); });
+key.addEventListener("input", () => say(""));
+for (const kind of ["dragenter", "dragover"]) {
+  pick.addEventListener(kind, (event) => { event.preventDefault(); pick.classList.add("over"); });
+}
+pick.addEventListener("dragleave", () => pick.classList.remove("over"));
+pick.addEventListener("drop", (event) => {
+  event.preventDefault();
+  pick.classList.remove("over");
+  if (event.dataTransfer.files.length) { file.files = event.dataTransfer.files; chosen(); }
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const picked = file.files[0];
+  const body = picked ? await picked.text() : key.value;
+  if (!body.trim()) { say(text.empty); key.focus(); return; }
+  say("");
+  send.disabled = true;
+  send.classList.add("busy");
+  $("label").textContent = text.sending;
+  try {
+    const answer = await fetch(location.pathname, { method: "POST", body });
+    const message = await answer.text();
+    if (answer.ok) {
+      form.hidden = true;
+      $("doneText").textContent = message;
+      $("done").hidden = false;
+      return;
+    }
+    say(message || text.unreachable);
+  } catch (_) {
+    say(text.unreachable);
+  }
+  send.disabled = false;
+  send.classList.remove("busy");
+  $("label").textContent = text.send;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {"outbound": {"protocol": "vless", "streamSettings": {"network": "raw"}}, "tcp": true},
+    {"outbound": {"protocol": "vless"}, "tcp": true},
+    {"outbound": {"protocol": "trojan", "streamSettings": {"network": "ws"}}, "tcp": true},
+    {"outbound": {"protocol": "vmess", "streamSettings": {"network": "grpc"}}, "tcp": true},
+    {"outbound": {"protocol": "vless", "streamSettings": {"network": "xhttp", "tlsSettings": {"alpn": ["h2"]}}}, "tcp": true},
+    {"outbound": {"protocol": "vless", "streamSettings": {"network": "xhttp", "tlsSettings": {"alpn": ["h3"]}}}, "tcp": false},
+    {"outbound": {"protocol": "vless", "streamSettings": {"network": "kcp"}}, "tcp": false},
+    {"outbound": {"protocol": "hysteria"}, "tcp": false},
+    {"outbound": {"protocol": "wireguard"}, "tcp": false},
+    {"outbound": {"protocol": "vless", "streamSettings": {"network": "raw", "sockopt": {"dialerProxy": "first"}}}, "tcp": false},
+    {"outbound": {"protocol": "vless", "proxySettings": {"tag": "first"}, "streamSettings": {"network": "raw"}}, "tcp": false}
+  ]
+}

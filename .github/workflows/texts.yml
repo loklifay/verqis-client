@@ -1,0 +1,35 @@
+# `check.yml` skips a push of texts, and these ship inside the application.
+name: texts
+
+on:
+  push:
+    branches: [main]
+    paths: [LICENSE, NOTICE]
+  pull_request:
+    paths: [LICENSE, NOTICE]
+
+concurrency:
+  group: texts-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+      - uses: ./verqis-client/.github/actions/toolchain
+        with:
+          android: 'false'
+          go-cache: 'false'
+      - name: Licences
+        run: dart run tool/check.dart --only licences

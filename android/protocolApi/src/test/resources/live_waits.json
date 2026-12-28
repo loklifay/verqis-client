@@ -1,0 +1,30 @@
+{
+  "order": [
+    "rules_switch",
+    "app_mode",
+    "name_refusal",
+    "resolver",
+    "local_network",
+    "dns",
+    "ipv6",
+    "engine",
+    "server",
+    "other"
+  ],
+  "keys": {
+    "appSplitTunnelType": "app_mode",
+    "bypassLocalNetwork": "local_network",
+    "localNetworks": "local_network",
+    "connectedLocalNetworks": "local_network",
+    "localNetworkRoutes": "local_network",
+    "dnsTransport": "dns",
+    "systemDns": "dns",
+    "resolveBypassLocally": "dns",
+    "tunnelOnlyDns": "dns",
+    "resolverRules": "dns",
+    "dnsRecords": "dns",
+    "ipv6Mode": "ipv6",
+    "protocol": "engine",
+    "proxy": "engine"
+  }
+}

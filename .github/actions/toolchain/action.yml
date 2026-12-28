@@ -1,0 +1,146 @@
+name: toolchain
+description: Flutter, Go, and — as asked — the Android toolchain and WiX
+
+inputs:
+  android:
+    description: The JDK and the Android NDK, for the engines and the APKs
+    default: 'true'
+  wix:
+    description: WiX 7 and its two extensions, for the installers
+    default: 'false'
+  go-cache:
+    description: Go's module and build caches, for a job that compiles Go
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Cache keys
+      id: keys
+      shell: bash
+      run: |
+        echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+        echo "flutter=3.50.4" >> "$GITHUB_OUTPUT"
+        if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+          echo "save=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "save=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      if: inputs.android == 'true'
+      with:
+        distribution: temurin
+        java-version: '25'
+
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.android == 'true' && steps.keys.outputs.save == 'true'
+      with:
+        path: |
+          ~/.gradle/wrapper/dists
+          ~/.gradle/caches/modules-2
+        key: gradle-dependencies-${{ runner.os }}-${{ runner.arch }}-${{ steps.keys.outputs.flutter }}-${{ hashFiles('verqis-client/android/**/*.gradle*', 'verqis-client/android/gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: gradle-dependencies-${{ runner.os }}-${{ runner.arch }}-
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.android == 'true' && steps.keys.outputs.save != 'true'
+      with:
+        path: |
+          ~/.gradle/wrapper/dists
+          ~/.gradle/caches/modules-2
+        key: gradle-dependencies-${{ runner.os }}-${{ runner.arch }}-${{ steps.keys.outputs.flutter }}-${{ hashFiles('verqis-client/android/**/*.gradle*', 'verqis-client/android/gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: gradle-dependencies-${{ runner.os }}-${{ runner.arch }}-
+
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.android == 'true' && steps.keys.outputs.save == 'true'
+      with:
+        path: ~/.gradle/caches/build-cache-1
+        key: gradle-tasks-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ steps.keys.outputs.day }}
+        restore-keys: |
+          gradle-tasks-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+          gradle-tasks-${{ runner.os }}-${{ runner.arch }}-
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.android == 'true' && steps.keys.outputs.save != 'true'
+      with:
+        path: ~/.gradle/caches/build-cache-1
+        key: gradle-tasks-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ steps.keys.outputs.day }}
+        restore-keys: |
+          gradle-tasks-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+          gradle-tasks-${{ runner.os }}-${{ runner.arch }}-
+
+    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+      if: runner.os != 'Windows'
+      with:
+        flutter-version: ${{ steps.keys.outputs.flutter }}
+        channel: stable
+        cache: true
+
+    # `flutter-action` has no arm64 SDK for Windows, which the release builds on.
+    - name: Flutter on Windows
+      if: runner.os == 'Windows'
+      shell: bash
+      env:
+        FLUTTER_VERSION: ${{ steps.keys.outputs.flutter }}
+      run: |
+        git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TOOL_CACHE/flutter"
+        echo "$RUNNER_TOOL_CACHE/flutter/bin" >> "$GITHUB_PATH"
+
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: '1.27.5'
+        cache: false
+
+    - name: Android NDK
+      if: inputs.android == 'true'
+      shell: bash
+      run: |
+        # `yes` dies of SIGPIPE, which pipefail would report as a failure of sdkmanager.
+        sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        if [ "$RUNNER_OS" = Windows ]; then sdkmanager="$sdkmanager.bat"; fi
+        { yes || true; } | "$sdkmanager" --install \
+          "ndk;29.0.14206865" "platforms;android-36" > /dev/null
+        echo "ANDROID_NDK_VERSION=29.0.14206865" >> "$GITHUB_ENV"
+
+    - name: Go caches
+      if: inputs.go-cache == 'true'
+      id: go-paths
+      shell: bash
+      run: |
+        echo "modules=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+        echo "builds=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.go-cache == 'true' && steps.keys.outputs.save == 'true'
+      with:
+        path: |
+          ${{ steps.go-paths.outputs.modules }}
+          ${{ steps.go-paths.outputs.builds }}
+        key: go-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ steps.keys.outputs.day }}
+        restore-keys: |
+          go-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+          go-${{ runner.os }}-${{ runner.arch }}-
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.go-cache == 'true' && steps.keys.outputs.save != 'true'
+      with:
+        path: |
+          ${{ steps.go-paths.outputs.modules }}
+          ${{ steps.go-paths.outputs.builds }}
+        key: go-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ steps.keys.outputs.day }}
+        restore-keys: |
+          go-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+          go-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Packages
+      shell: bash
+      working-directory: verqis-client
+      run: |
+        flutter --version
+        flutter pub get
+
+    - name: WiX
+      if: inputs.wix == 'true'
+      shell: bash
+      run: |
+        dotnet tool install --global wix --version 7.0.0
+        wix extension add -g WixToolset.BootstrapperApplications.wixext/7.0.0
+        wix extension add -g WixToolset.Util.wixext/7.0.0
+        wix eula accept wix7

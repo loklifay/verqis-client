@@ -1,0 +1,19 @@
+name: secure_storage_windows_none
+description: "Takes Windows from flutter_secure_storage so its native plugin is not built: the key is read through DPAPI by `DpapiSecretKeyStore`."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    implements: flutter_secure_storage
+    platforms:
+      windows:
+        dartPluginClass: SecureStorageWindowsNone

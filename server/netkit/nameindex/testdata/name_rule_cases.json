@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "about": "a name beats the zone with the same value, whichever was written first",
+      "rules": [{"kind": "zone", "value": "example.com"}, {"kind": "domain", "value": "example.com"}],
+      "asked": "example.com",
+      "decides": 1
+    },
+    {
+      "about": "a zone covers the names under it",
+      "rules": [{"kind": "zone", "value": "example.com"}],
+      "asked": "www.example.com",
+      "decides": 0
+    },
+    {
+      "about": "a name covers itself alone",
+      "rules": [{"kind": "domain", "value": "example.com"}],
+      "asked": "www.example.com",
+      "decides": -1
+    },
+    {
+      "about": "the narrower zone wins",
+      "rules": [{"kind": "zone", "value": "example"}, {"kind": "zone", "value": "corp.example"}],
+      "asked": "files.corp.example",
+      "decides": 1
+    },
+    {
+      "about": "a zone is a whole label, not the end of a string",
+      "rules": [{"kind": "zone", "value": "example.com"}],
+      "asked": "badexample.com",
+      "decides": -1
+    },
+    {
+      "about": "the first rule written keeps a value two rules name",
+      "rules": [{"kind": "zone", "value": "example.com"}, {"kind": "zone", "value": "example.com"}],
+      "asked": "a.example.com",
+      "decides": 0
+    },
+    {
+      "about": "a pattern is asked only when no name or zone claims the name",
+      "rules": [{"kind": "regex", "value": ".*"}, {"kind": "zone", "value": "example.com"}],
+      "asked": "www.example.com",
+      "decides": 1
+    },
+    {
+      "about": "among patterns the first written wins",
+      "rules": [{"kind": "regex", "value": "^mail\\."}, {"kind": "regex", "value": "example"}],
+      "asked": "mail.example",
+      "decides": 0
+    },
+    {
+      "about": "a pattern stands where a rule held to some flows first wrote it",
+      "rules": [
+        {"kind": "regex", "value": "^mail\\.", "network": "udp"},
+        {"kind": "regex", "value": "example"},
+        {"kind": "regex", "value": "^mail\\."}
+      ],
+      "asked": "mail.example",
+      "decides": 2
+    },
+    {
+      "about": "the case of the name asked does not matter",
+      "rules": [{"kind": "zone", "value": "example.com"}],
+      "asked": "WWW.Example.Com",
+      "decides": 0
+    },
+    {
+      "about": "nor does it to a pattern",
+      "rules": [{"kind": "regex", "value": "googlevideo\\.com$"}],
+      "asked": "RR2.GoogleVideo.Com",
+      "decides": 0
+    },
+    {
+      "about": "a name no rule is about is decided by none",
+      "rules": [{"kind": "zone", "value": "example.com"}, {"kind": "regex", "value": "^ads\\."}],
+      "asked": "example.net",
+      "decides": -1
+    }
+  ]
+}

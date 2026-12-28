@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="vi-vn" Language="1066"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Cài đặt [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Thu nhỏ" />
+  <String Id="WindowClose" Value="Đóng" />
+  <String Id="WindowLanguage" Value="Ngôn ngữ" />
+  <String Id="LanguageHeader" Value="Ngôn ngữ trình cài đặt" />
+  <String Id="LanguageBack" Value="Quay lại" />
+
+  <String Id="StepOptions" Value="Tuỳ chọn" />
+  <String Id="StepInstall" Value="Cài đặt" />
+  <String Id="StepUpgrade" Value="Cập nhật" />
+  <String Id="StepConfirm" Value="Xác nhận" />
+  <String Id="StepRemove" Value="Gỡ bỏ" />
+  <String Id="StepDone" Value="Xong" />
+
+  <String Id="FooterCancel" Value="Huỷ" />
+  <String Id="FooterClose" Value="Đóng" />
+  <String Id="FooterLicense" Value="Giấy phép" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Nhật ký cài đặt" />
+
+  <String Id="HelpHeader" Value="Dòng lệnh" />
+  <String Id="HelpText" Value="/install | /uninstall — cài đặt hoặc gỡ bỏ. Mặc định là cài đặt.&#xA;/quiet — không cửa sổ, không câu hỏi.&#xA;/passive — chỉ hiện tiến trình.&#xA;&#xA;DESKTOPSHORTCUT=0 — không tạo lối tắt trên màn hình nền.&#xA;AUTOSTART=1 — khởi động khi đăng nhập.&#xA;REMOVEUSERDATA=1 — khi gỡ bỏ, xoá cả máy chủ, quy tắc, cài đặt và nhật ký.&#xA;&#xA;/norestart — không bao giờ khởi động lại máy tính.&#xA;/log setup.txt — ghi nhật ký vào đó thay vì %TEMP%." />
+  <String Id="HelpCloseButton" Value="Đóng" />
+
+  <String Id="InstallHeader" Value="Cài đặt Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Cập nhật Verqis" />
+  <String Id="InstallMessage" Value="Ứng dụng và dịch vụ dựng đường hầm sẽ được cài đặt cho mọi người dùng trên máy tính này." />
+  <String Id="InstallUpgradeMessage" Value="Phiên bản [DisplayVersion] sẽ được cài đặt. Máy chủ, quy tắc và cài đặt vẫn giữ nguyên." />
+  <String Id="InstallDesktopShortcut" Value="Lối tắt trên màn hình nền" />
+  <String Id="InstallAutostart" Value="Khởi động khi đăng nhập" />
+  <String Id="InstallInstallButton" Value="Cài đặt" />
+  <String Id="InstallUpgradeButton" Value="Cập nhật" />
+
+  <String Id="ProgressHeader" Value="Đang cài đặt" />
+  <String Id="ProgressUpgradeHeader" Value="Đang cập nhật" />
+  <String Id="ProgressUninstallHeader" Value="Đang gỡ bỏ" />
+  <String Id="StatusPreparing" Value="Đang chuẩn bị..." />
+  <String Id="StatusPrevious" Value="Đang gỡ phiên bản trước..." />
+  <String Id="StatusStopService" Value="Đang dừng dịch vụ..." />
+  <String Id="StatusRemoveService" Value="Đang gỡ dịch vụ..." />
+  <String Id="StatusFiles" Value="Đang sao chép tệp..." />
+  <String Id="StatusRemoveFiles" Value="Đang xoá tệp..." />
+  <String Id="StatusService" Value="Đang đăng ký dịch vụ đường hầm..." />
+  <String Id="StatusStartService" Value="Đang khởi động dịch vụ đường hầm..." />
+  <String Id="StatusShortcuts" Value="Đang tạo lối tắt..." />
+  <String Id="StatusRemoveData" Value="Đang xoá cấu hình..." />
+  <String Id="StatusFinishing" Value="Đang hoàn tất..." />
+  <String Id="StatusRollingBack" Value="Đang hoàn tác thay đổi..." />
+  <String Id="StatusCanceling" Value="Đang huỷ..." />
+
+  <String Id="ModifyHeader" Value="Gỡ bỏ Verqis" />
+  <String Id="ModifyMessage" Value="Ứng dụng, dịch vụ và trình điều khiển sẽ được gỡ khỏi máy tính này." />
+  <String Id="ModifyInstalledHeader" Value="Verqis đã được cài đặt" />
+  <String Id="ModifyInstalledMessage" Value="Phiên bản [DisplayVersion] đã được cài đặt trên máy tính này. Trình cài đặt này chỉ có thể gỡ bỏ nó. Để cập nhật, cần trình cài đặt của phiên bản mới hơn." />
+  <String Id="ModifyRemoveUserData" Value="Xoá cả cấu hình và cài đặt" />
+  <String Id="ModifyRemoveUserDataHint" Value="Máy chủ cùng khóa, quy tắc lưu lượng, cài đặt ứng dụng và nhật ký của nó. Nếu không, chúng vẫn ở lại và lần cài đặt sau sẽ tìm thấy lại. Nhật ký dịch vụ luôn bị xoá." />
+  <String Id="ModifyUninstallButton" Value="Gỡ bỏ" />
+
+  <String Id="SuccessInstallHeader" Value="Đã cài đặt Verqis" />
+  <String Id="SuccessUpgradeHeader" Value="Đã cập nhật Verqis" />
+  <String Id="SuccessUninstallHeader" Value="Đã gỡ bỏ Verqis" />
+  <String Id="SuccessLaunchButton" Value="Mở" />
+  <String Id="SuccessRestartText" Value="Cần khởi động lại máy tính để hoàn tất." />
+  <String Id="SuccessRestartButton" Value="Khởi động lại" />
+  <String Id="SuccessCloseButton" Value="Đóng" />
+
+  <String Id="FailureInstallHeader" Value="Cài đặt không thành công" />
+  <String Id="FailureUpgradeHeader" Value="Cập nhật không thành công" />
+  <String Id="FailureUninstallHeader" Value="Gỡ bỏ không thành công" />
+  <String Id="FailureCanceledHeader" Value="Đã huỷ" />
+  <String Id="FailureCanceledMessage" Value="Mọi thứ đã thay đổi đều được trả về như cũ." />
+  <String Id="FailureRestartText" Value="Cần khởi động lại máy tính để hoàn tất việc hoàn tác." />
+  <String Id="FailureRestartButton" Value="Khởi động lại" />
+  <String Id="FailureCloseButton" Value="Đóng" />
+
+  <String Id="ConfirmCancelMessage" Value="Dừng cài đặt? Mọi thay đổi cho đến lúc này sẽ được hoàn tác." />
+  <String Id="ConfirmCancelStay" Value="Tiếp tục" />
+  <String Id="ConfirmCancelLeave" Value="Dừng" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Huỷ" />
+  <String Id="ButtonAbort" Value="Dừng" />
+  <String Id="ButtonRetry" Value="Thử lại" />
+  <String Id="ButtonIgnore" Value="Bỏ qua" />
+  <String Id="ButtonYes" Value="Có" />
+  <String Id="ButtonNo" Value="Không" />
+  <String Id="ButtonTryAgain" Value="Thử lần nữa" />
+  <String Id="ButtonContinue" Value="Tiếp tục" />
+</WixLocalization>

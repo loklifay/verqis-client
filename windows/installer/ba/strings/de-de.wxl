@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="de-de" Language="1031"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Installation von [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Minimieren" />
+  <String Id="WindowClose" Value="Schließen" />
+  <String Id="WindowLanguage" Value="Sprache" />
+  <String Id="LanguageHeader" Value="Sprache des Installers" />
+  <String Id="LanguageBack" Value="Zurück" />
+
+  <String Id="StepOptions" Value="Optionen" />
+  <String Id="StepInstall" Value="Installation" />
+  <String Id="StepUpgrade" Value="Aktualisierung" />
+  <String Id="StepConfirm" Value="Bestätigung" />
+  <String Id="StepRemove" Value="Entfernung" />
+  <String Id="StepDone" Value="Fertig" />
+
+  <String Id="FooterCancel" Value="Abbrechen" />
+  <String Id="FooterClose" Value="Schließen" />
+  <String Id="FooterLicense" Value="Lizenzen" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Setup-Protokoll" />
+
+  <String Id="HelpHeader" Value="Befehlszeile" />
+  <String Id="HelpText" Value="/install | /uninstall — installieren oder entfernen. Standard ist die Installation.&#xA;/quiet — kein Fenster und keine Fragen.&#xA;/passive — nur der Fortschritt.&#xA;&#xA;DESKTOPSHORTCUT=0 — keine Verknüpfung auf dem Desktop.&#xA;AUTOSTART=1 — bei der Anmeldung starten.&#xA;REMOVEUSERDATA=1 — beim Entfernen auch Server, Regeln, Einstellungen und Protokoll löschen.&#xA;&#xA;/norestart — den Computer nie neu starten.&#xA;/log setup.txt — das Protokoll dorthin schreiben statt nach %TEMP%." />
+  <String Id="HelpCloseButton" Value="Schließen" />
+
+  <String Id="InstallHeader" Value="Verqis installieren" />
+  <String Id="InstallUpgradeHeader" Value="Verqis aktualisieren" />
+  <String Id="InstallMessage" Value="Die Anwendung und der Dienst, der den Tunnel aufbaut, werden für alle Benutzer dieses Computers installiert." />
+  <String Id="InstallUpgradeMessage" Value="Version [DisplayVersion] wird installiert. Server, Regeln und Einstellungen bleiben erhalten." />
+  <String Id="InstallDesktopShortcut" Value="Verknüpfung auf dem Desktop" />
+  <String Id="InstallAutostart" Value="Bei der Anmeldung starten" />
+  <String Id="InstallInstallButton" Value="Installieren" />
+  <String Id="InstallUpgradeButton" Value="Aktualisieren" />
+
+  <String Id="ProgressHeader" Value="Wird installiert" />
+  <String Id="ProgressUpgradeHeader" Value="Wird aktualisiert" />
+  <String Id="ProgressUninstallHeader" Value="Wird entfernt" />
+  <String Id="StatusPreparing" Value="Vorbereitung..." />
+  <String Id="StatusPrevious" Value="Vorherige Version wird entfernt..." />
+  <String Id="StatusStopService" Value="Dienst wird angehalten..." />
+  <String Id="StatusRemoveService" Value="Dienst wird entfernt..." />
+  <String Id="StatusFiles" Value="Dateien werden kopiert..." />
+  <String Id="StatusRemoveFiles" Value="Dateien werden entfernt..." />
+  <String Id="StatusService" Value="Tunneldienst wird registriert..." />
+  <String Id="StatusStartService" Value="Tunneldienst wird gestartet..." />
+  <String Id="StatusShortcuts" Value="Verknüpfungen werden erstellt..." />
+  <String Id="StatusRemoveData" Value="Konfigurationen werden entfernt..." />
+  <String Id="StatusFinishing" Value="Abschluss..." />
+  <String Id="StatusRollingBack" Value="Änderungen werden zurückgesetzt..." />
+  <String Id="StatusCanceling" Value="Wird abgebrochen..." />
+
+  <String Id="ModifyHeader" Value="Verqis entfernen" />
+  <String Id="ModifyMessage" Value="Die Anwendung, der Dienst und die Treiber werden von diesem Computer entfernt." />
+  <String Id="ModifyInstalledHeader" Value="Verqis ist bereits installiert" />
+  <String Id="ModifyInstalledMessage" Value="Version [DisplayVersion] ist auf diesem Computer bereits installiert. Dieses Installationsprogramm kann sie nur entfernen. Zum Aktualisieren wird das Installationsprogramm der neueren Version benötigt." />
+  <String Id="ModifyRemoveUserData" Value="Auch Konfigurationen und Einstellungen entfernen" />
+  <String Id="ModifyRemoveUserDataHint" Value="Die Server samt Schlüsseln, die Verkehrsregeln, die Einstellungen der Anwendung und ihr Protokoll. Sonst bleiben sie erhalten, und eine spätere Installation findet sie wieder. Das Protokoll des Dienstes wird in jedem Fall entfernt." />
+  <String Id="ModifyUninstallButton" Value="Entfernen" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis ist installiert" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis ist aktualisiert" />
+  <String Id="SuccessUninstallHeader" Value="Verqis ist entfernt" />
+  <String Id="SuccessLaunchButton" Value="Öffnen" />
+  <String Id="SuccessRestartText" Value="Ein Neustart des Computers schließt den Vorgang ab." />
+  <String Id="SuccessRestartButton" Value="Neu starten" />
+  <String Id="SuccessCloseButton" Value="Schließen" />
+
+  <String Id="FailureInstallHeader" Value="Installation fehlgeschlagen" />
+  <String Id="FailureUpgradeHeader" Value="Aktualisierung fehlgeschlagen" />
+  <String Id="FailureUninstallHeader" Value="Entfernen fehlgeschlagen" />
+  <String Id="FailureCanceledHeader" Value="Abgebrochen" />
+  <String Id="FailureCanceledMessage" Value="Alle Änderungen wurden rückgängig gemacht." />
+  <String Id="FailureRestartText" Value="Ein Neustart des Computers schließt das Zurücksetzen ab." />
+  <String Id="FailureRestartButton" Value="Neu starten" />
+  <String Id="FailureCloseButton" Value="Schließen" />
+
+  <String Id="ConfirmCancelMessage" Value="Installation abbrechen? Alle bisherigen Änderungen werden rückgängig gemacht." />
+  <String Id="ConfirmCancelStay" Value="Weiter" />
+  <String Id="ConfirmCancelLeave" Value="Abbrechen" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Abbrechen" />
+  <String Id="ButtonAbort" Value="Abbrechen" />
+  <String Id="ButtonRetry" Value="Wiederholen" />
+  <String Id="ButtonIgnore" Value="Überspringen" />
+  <String Id="ButtonYes" Value="Ja" />
+  <String Id="ButtonNo" Value="Nein" />
+  <String Id="ButtonTryAgain" Value="Erneut versuchen" />
+  <String Id="ButtonContinue" Value="Weiter" />
+</WixLocalization>

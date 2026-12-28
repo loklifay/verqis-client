@@ -1,0 +1,25 @@
+# Copy to android/key.properties and fill in, or let
+# `dart run tool/make_release_key.dart` create the keystore and write this file.
+# Neither this file's copy nor the keystore it names belongs in the repository:
+# both are in .gitignore.
+#
+# The passwords are deliberately not here. Gradle reads them from the
+# environment, and from `.env` beside the three repositories when the
+# environment carries none:
+#
+#   $env:VERQIS_STORE_PASSWORD = "..."     # PowerShell, this shell only
+#   export VERQIS_STORE_PASSWORD=...       # bash, this shell only
+#   VERQIS_STORE_PASSWORD=...              # ../.env, every shell
+#
+# VERQIS_KEY_PASSWORD is read the same way and falls back to the store's: a
+# PKCS12 keystore has one password for both.
+#
+# Signing later with a different key makes an update impossible for everyone
+# who already has the application, so keep the keystore and its password
+# somewhere the machine that builds is not.
+
+# Absolute is what the script writes, because a relative path is resolved
+# against android/ here and against the project root by everything else. This
+# one is beside the repositories.
+storeFile=../../verqis-release.p12
+keyAlias=verqis

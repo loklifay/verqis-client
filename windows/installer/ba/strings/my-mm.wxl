@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="my-mm" Language="1109"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] တပ်ဆင်ခြင်း" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="ချုံ့ရန်" />
+  <String Id="WindowClose" Value="ပိတ်ရန်" />
+  <String Id="WindowLanguage" Value="ဘာသာစကား" />
+  <String Id="LanguageHeader" Value="တပ်ဆင်ကိရိယာ ဘာသာစကား" />
+  <String Id="LanguageBack" Value="နောက်သို့" />
+
+  <String Id="StepOptions" Value="ရွေးချယ်စရာ" />
+  <String Id="StepInstall" Value="တပ်ဆင်ခြင်း" />
+  <String Id="StepUpgrade" Value="အပ်ဒိတ်" />
+  <String Id="StepConfirm" Value="အတည်ပြုခြင်း" />
+  <String Id="StepRemove" Value="ဖယ်ရှားခြင်း" />
+  <String Id="StepDone" Value="ပြီးပြီ" />
+
+  <String Id="FooterCancel" Value="ပယ်ဖျက်ရန်" />
+  <String Id="FooterClose" Value="ပိတ်ရန်" />
+  <String Id="FooterLicense" Value="လိုင်စင်များ" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="တပ်ဆင်မှု မှတ်တမ်း" />
+
+  <String Id="HelpHeader" Value="ကွန်မန်းလိုင်း" />
+  <String Id="HelpText" Value="/install | /uninstall — တပ်ဆင်ရန် သို့မဟုတ် ဖယ်ရှားရန်။ မူလအားဖြင့် တပ်ဆင်သည်။&#xA;/quiet — ဝင်းဒိုးမပါ၊ မေးခွန်းမမေး။&#xA;/passive — တိုးတက်မှုကိုသာ ပြသည်။&#xA;&#xA;DESKTOPSHORTCUT=0 — ဒက်စ်တော့ပေါ်တွင် ဖြတ်လမ်း မထည့်။&#xA;AUTOSTART=1 — စနစ်ထဲ ဝင်သည်နှင့် စတင်သည်။&#xA;REMOVEUSERDATA=1 — ဖယ်ရှားစဉ် ဆာဗာများ၊ စည်းမျဉ်းများ၊ ဆက်တင်များနှင့် မှတ်တမ်းကိုပါ ဖယ်ရှားသည်။&#xA;&#xA;/norestart — ကွန်ပျူတာကို ဘယ်တော့မှ ပြန်မစ။&#xA;/log setup.txt — မှတ်တမ်းကို %TEMP% အစား ထိုနေရာတွင် ရေးသည်။" />
+  <String Id="HelpCloseButton" Value="ပိတ်ရန်" />
+
+  <String Id="InstallHeader" Value="Verqis တပ်ဆင်ရန်" />
+  <String Id="InstallUpgradeHeader" Value="Verqis အပ်ဒိတ်လုပ်ရန်" />
+  <String Id="InstallMessage" Value="အက်ပ်နှင့် ဥမင်ကို ဖွင့်ပေးသော ဝန်ဆောင်မှုကို ဤကွန်ပျူတာ၏ အသုံးပြုသူအားလုံးအတွက် တပ်ဆင်မည်။" />
+  <String Id="InstallUpgradeMessage" Value="ဗားရှင်း [DisplayVersion] ကို တပ်ဆင်မည်။ ဆာဗာများ၊ စည်းမျဉ်းများနှင့် ဆက်တင်များ နေရာတွင် ကျန်မည်။" />
+  <String Id="InstallDesktopShortcut" Value="ဒက်စ်တော့ပေါ်တွင် ဖြတ်လမ်း" />
+  <String Id="InstallAutostart" Value="စနစ်ထဲ ဝင်သည်နှင့် စတင်ရန်" />
+  <String Id="InstallInstallButton" Value="တပ်ဆင်ရန်" />
+  <String Id="InstallUpgradeButton" Value="အပ်ဒိတ်လုပ်ရန်" />
+
+  <String Id="ProgressHeader" Value="တပ်ဆင်နေသည်" />
+  <String Id="ProgressUpgradeHeader" Value="အပ်ဒိတ်လုပ်နေသည်" />
+  <String Id="ProgressUninstallHeader" Value="ဖယ်ရှားနေသည်" />
+  <String Id="StatusPreparing" Value="ပြင်ဆင်နေသည်..." />
+  <String Id="StatusPrevious" Value="ယခင်ဗားရှင်းကို ဖယ်ရှားနေသည်..." />
+  <String Id="StatusStopService" Value="ဝန်ဆောင်မှုကို ရပ်နေသည်..." />
+  <String Id="StatusRemoveService" Value="ဝန်ဆောင်မှုကို ဖယ်ရှားနေသည်..." />
+  <String Id="StatusFiles" Value="ဖိုင်များ ကူးယူနေသည်..." />
+  <String Id="StatusRemoveFiles" Value="ဖိုင်များ ဖယ်ရှားနေသည်..." />
+  <String Id="StatusService" Value="ဥမင် ဝန်ဆောင်မှုကို မှတ်ပုံတင်နေသည်..." />
+  <String Id="StatusStartService" Value="ဥမင် ဝန်ဆောင်မှုကို စတင်နေသည်..." />
+  <String Id="StatusShortcuts" Value="ဖြတ်လမ်းများ ဖန်တီးနေသည်..." />
+  <String Id="StatusRemoveData" Value="ဖွဲ့စည်းမှုများကို ဖယ်ရှားနေသည်..." />
+  <String Id="StatusFinishing" Value="အပြီးသတ်နေသည်..." />
+  <String Id="StatusRollingBack" Value="ပြောင်းလဲမှုများကို ပြန်ရုပ်သိမ်းနေသည်..." />
+  <String Id="StatusCanceling" Value="ပယ်ဖျက်နေသည်..." />
+
+  <String Id="ModifyHeader" Value="Verqis ဖယ်ရှားရန်" />
+  <String Id="ModifyMessage" Value="အက်ပ်၊ ဝန်ဆောင်မှုနှင့် ဒရိုက်ဘာများကို ဤကွန်ပျူတာမှ ဖယ်ရှားမည်။" />
+  <String Id="ModifyInstalledHeader" Value="Verqis ကို တပ်ဆင်ပြီးသား ဖြစ်သည်" />
+  <String Id="ModifyInstalledMessage" Value="ဤကွန်ပျူတာတွင် ဗားရှင်း [DisplayVersion] တပ်ဆင်ပြီးသား ဖြစ်သည်။ ဤတပ်ဆင်ကိရိယာသည် ၎င်းကို ဖယ်ရှားနိုင်ရုံသာ ဖြစ်သည်။ အပ်ဒိတ်လုပ်ရန် ဗားရှင်းအသစ်၏ တပ်ဆင်ကိရိယာ လိုအပ်သည်။" />
+  <String Id="ModifyRemoveUserData" Value="ဖွဲ့စည်းမှုများနှင့် ဆက်တင်များကိုပါ ဖယ်ရှားရန်" />
+  <String Id="ModifyRemoveUserDataHint" Value="ဆာဗာများနှင့် ၎င်းတို့၏ ကီးများ၊ အသွားအလာ စည်းမျဉ်းများ၊ အက်ပ်ဆက်တင်များနှင့် ၎င်း၏ မှတ်တမ်း။ မဖယ်ရှားလျှင် နေရာတွင် ကျန်ပြီး နောက်တပ်ဆင်မှုက ပြန်တွေ့မည်။ ဝန်ဆောင်မှု မှတ်တမ်းကိုမူ မည်သို့ပင်ဖြစ်စေ ဖယ်ရှားသည်။" />
+  <String Id="ModifyUninstallButton" Value="ဖယ်ရှားရန်" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis ကို တပ်ဆင်ပြီးပါပြီ" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ" />
+  <String Id="SuccessUninstallHeader" Value="Verqis ကို ဖယ်ရှားပြီးပါပြီ" />
+  <String Id="SuccessLaunchButton" Value="ဖွင့်ရန်" />
+  <String Id="SuccessRestartText" Value="အပြီးသတ်ရန် ကွန်ပျူတာကို ပြန်စရန် လိုသည်။" />
+  <String Id="SuccessRestartButton" Value="ပြန်စရန်" />
+  <String Id="SuccessCloseButton" Value="ပိတ်ရန်" />
+
+  <String Id="FailureInstallHeader" Value="တပ်ဆင်မှု မအောင်မြင်ပါ" />
+  <String Id="FailureUpgradeHeader" Value="အပ်ဒိတ် မအောင်မြင်ပါ" />
+  <String Id="FailureUninstallHeader" Value="ဖယ်ရှားမှု မအောင်မြင်ပါ" />
+  <String Id="FailureCanceledHeader" Value="ပယ်ဖျက်လိုက်ပြီ" />
+  <String Id="FailureCanceledMessage" Value="ပြောင်းလဲခဲ့သမျှ မူလအတိုင်း ပြန်ဖြစ်သွားပြီ။" />
+  <String Id="FailureRestartText" Value="ပြန်ရုပ်သိမ်းမှုကို အပြီးသတ်ရန် ကွန်ပျူတာကို ပြန်စရန် လိုသည်။" />
+  <String Id="FailureRestartButton" Value="ပြန်စရန်" />
+  <String Id="FailureCloseButton" Value="ပိတ်ရန်" />
+
+  <String Id="ConfirmCancelMessage" Value="တပ်ဆင်မှုကို ရပ်မလား။ ယခုထိ ပြောင်းလဲခဲ့သမျှကို ပြန်ရုပ်သိမ်းမည်။" />
+  <String Id="ConfirmCancelStay" Value="ဆက်လက်" />
+  <String Id="ConfirmCancelLeave" Value="ရပ်ရန်" />
+
+  <String Id="ButtonOk" Value="အိုကေ" />
+  <String Id="ButtonCancel" Value="ပယ်ဖျက်ရန်" />
+  <String Id="ButtonAbort" Value="ရပ်ရန်" />
+  <String Id="ButtonRetry" Value="ထပ်စမ်းရန်" />
+  <String Id="ButtonIgnore" Value="ကျော်ရန်" />
+  <String Id="ButtonYes" Value="ဟုတ်" />
+  <String Id="ButtonNo" Value="မဟုတ်" />
+  <String Id="ButtonTryAgain" Value="ထပ်စမ်းပါ" />
+  <String Id="ButtonContinue" Value="ဆက်လက်" />
+</WixLocalization>

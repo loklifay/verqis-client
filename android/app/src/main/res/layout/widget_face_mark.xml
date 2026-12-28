@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One cell: the launcher's icon while the tunnel is up, the silhouette on a disc while it is not. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/widgetDisc"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/widget_glyph_halo"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        android:layout_gravity="center"
+        android:tint="@color/widgetSurface" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/widgetGlyph"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_notification"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            android:padding="8dp" />
+
+        <ImageView
+            android:id="@+id/widgetIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_notification"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

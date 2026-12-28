@@ -1,0 +1,31 @@
+name: service
+description: Checks the pinned service out beside the client
+
+inputs:
+  token:
+    description: A token that can read the service's repository
+    required: true
+  repository:
+    description: owner/name of the service, by default beside this repository
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Pinned service
+      id: pin
+      shell: bash
+      run: |
+        ref=$(tr -d '\r\n' < verqis-client/service.ref)
+        if ! [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::service.ref names no commit: $ref"
+          exit 1
+        fi
+        echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ inputs.repository || format('{0}/verqis-service', github.repository_owner) }}
+        ref: ${{ steps.pin.outputs.ref }}
+        path: verqis-service
+        token: ${{ inputs.token }}

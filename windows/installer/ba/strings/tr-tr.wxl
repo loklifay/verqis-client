@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="tr-tr" Language="1055"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] Kurulumu" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Küçült" />
+  <String Id="WindowClose" Value="Kapat" />
+  <String Id="WindowLanguage" Value="Dil" />
+  <String Id="LanguageHeader" Value="Yükleyici dili" />
+  <String Id="LanguageBack" Value="Geri" />
+
+  <String Id="StepOptions" Value="Seçenekler" />
+  <String Id="StepInstall" Value="Kurulum" />
+  <String Id="StepUpgrade" Value="Güncelleme" />
+  <String Id="StepConfirm" Value="Onay" />
+  <String Id="StepRemove" Value="Kaldırma" />
+  <String Id="StepDone" Value="Bitti" />
+
+  <String Id="FooterCancel" Value="İptal" />
+  <String Id="FooterClose" Value="Kapat" />
+  <String Id="FooterLicense" Value="Lisanslar" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Kurulum günlüğü" />
+
+  <String Id="HelpHeader" Value="Komut satırı" />
+  <String Id="HelpText" Value="/install | /uninstall — kur veya kaldır. Varsayılan kurulumdur.&#xA;/quiet — pencere ve soru olmadan.&#xA;/passive — yalnızca ilerleme.&#xA;&#xA;DESKTOPSHORTCUT=0 — masaüstünde kısayol olmadan.&#xA;AUTOSTART=1 — oturum açınca başlat.&#xA;REMOVEUSERDATA=1 — kaldırırken sunucuları, kuralları, ayarları ve günlüğü de sil.&#xA;&#xA;/norestart — bilgisayarı asla yeniden başlatma.&#xA;/log setup.txt — günlüğü %TEMP% yerine oraya yaz." />
+  <String Id="HelpCloseButton" Value="Kapat" />
+
+  <String Id="InstallHeader" Value="Verqis'i kur" />
+  <String Id="InstallUpgradeHeader" Value="Verqis'i güncelle" />
+  <String Id="InstallMessage" Value="Uygulama ve tüneli açan hizmet, bu bilgisayardaki herkes için kurulacak." />
+  <String Id="InstallUpgradeMessage" Value="[DisplayVersion] sürümü kurulacak. Sunucular, kurallar ve ayarlar yerinde kalır." />
+  <String Id="InstallDesktopShortcut" Value="Masaüstünde kısayol" />
+  <String Id="InstallAutostart" Value="Oturum açınca başlat" />
+  <String Id="InstallInstallButton" Value="Kur" />
+  <String Id="InstallUpgradeButton" Value="Güncelle" />
+
+  <String Id="ProgressHeader" Value="Kuruluyor" />
+  <String Id="ProgressUpgradeHeader" Value="Güncelleniyor" />
+  <String Id="ProgressUninstallHeader" Value="Kaldırılıyor" />
+  <String Id="StatusPreparing" Value="Hazırlanıyor..." />
+  <String Id="StatusPrevious" Value="Önceki sürüm kaldırılıyor..." />
+  <String Id="StatusStopService" Value="Hizmet durduruluyor..." />
+  <String Id="StatusRemoveService" Value="Hizmet kaldırılıyor..." />
+  <String Id="StatusFiles" Value="Dosyalar kopyalanıyor..." />
+  <String Id="StatusRemoveFiles" Value="Dosyalar kaldırılıyor..." />
+  <String Id="StatusService" Value="Tünel hizmeti kaydediliyor..." />
+  <String Id="StatusStartService" Value="Tünel hizmeti başlatılıyor..." />
+  <String Id="StatusShortcuts" Value="Kısayollar oluşturuluyor..." />
+  <String Id="StatusRemoveData" Value="Yapılandırmalar kaldırılıyor..." />
+  <String Id="StatusFinishing" Value="Tamamlanıyor..." />
+  <String Id="StatusRollingBack" Value="Değişiklikler geri alınıyor..." />
+  <String Id="StatusCanceling" Value="İptal ediliyor..." />
+
+  <String Id="ModifyHeader" Value="Verqis'i kaldır" />
+  <String Id="ModifyMessage" Value="Uygulama, hizmet ve sürücüler bu bilgisayardan kaldırılacak." />
+  <String Id="ModifyInstalledHeader" Value="Verqis zaten kurulu" />
+  <String Id="ModifyInstalledMessage" Value="Bu bilgisayarda [DisplayVersion] sürümü zaten kurulu. Bu yükleyici yalnızca onu kaldırabilir. Güncelleme için daha yeni sürümün yükleyicisi gerekir." />
+  <String Id="ModifyRemoveUserData" Value="Yapılandırmaları ve ayarları da kaldır" />
+  <String Id="ModifyRemoveUserDataHint" Value="Anahtarlarıyla birlikte sunucular, trafik kuralları, uygulama ayarları ve uygulamanın günlüğü. Aksi halde yerinde kalırlar ve sonraki kurulum onları yeniden bulur. Hizmet günlüğü her durumda silinir." />
+  <String Id="ModifyUninstallButton" Value="Kaldır" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis kuruldu" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis güncellendi" />
+  <String Id="SuccessUninstallHeader" Value="Verqis kaldırıldı" />
+  <String Id="SuccessLaunchButton" Value="Aç" />
+  <String Id="SuccessRestartText" Value="Tamamlamak için bilgisayarın yeniden başlatılması gerekir." />
+  <String Id="SuccessRestartButton" Value="Yeniden başlat" />
+  <String Id="SuccessCloseButton" Value="Kapat" />
+
+  <String Id="FailureInstallHeader" Value="Kurulum başarısız oldu" />
+  <String Id="FailureUpgradeHeader" Value="Güncelleme başarısız oldu" />
+  <String Id="FailureUninstallHeader" Value="Kaldırma başarısız oldu" />
+  <String Id="FailureCanceledHeader" Value="İptal edildi" />
+  <String Id="FailureCanceledMessage" Value="Değişen her şey eski haline döndürüldü." />
+  <String Id="FailureRestartText" Value="Geri almayı tamamlamak için bilgisayarın yeniden başlatılması gerekir." />
+  <String Id="FailureRestartButton" Value="Yeniden başlat" />
+  <String Id="FailureCloseButton" Value="Kapat" />
+
+  <String Id="ConfirmCancelMessage" Value="Kurulum durdurulsun mu? Şimdiye kadar değişen her şey geri alınacak." />
+  <String Id="ConfirmCancelStay" Value="Devam" />
+  <String Id="ConfirmCancelLeave" Value="Durdur" />
+
+  <String Id="ButtonOk" Value="Tamam" />
+  <String Id="ButtonCancel" Value="İptal" />
+  <String Id="ButtonAbort" Value="Durdur" />
+  <String Id="ButtonRetry" Value="Yeniden dene" />
+  <String Id="ButtonIgnore" Value="Atla" />
+  <String Id="ButtonYes" Value="Evet" />
+  <String Id="ButtonNo" Value="Hayır" />
+  <String Id="ButtonTryAgain" Value="Tekrar dene" />
+  <String Id="ButtonContinue" Value="Devam" />
+</WixLocalization>

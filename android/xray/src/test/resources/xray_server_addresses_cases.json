@@ -1,0 +1,40 @@
+{
+  "about": [
+    "Which addresses of an XRay document are servers to resolve before the core",
+    "starts, read by both halves: android/xray/src/test/kotlin/XrayDocumentTest.kt",
+    "and verqis-service/internal/tunnel/xray/config_test.go. `expected` is in the",
+    "order the document names them, each once."
+  ],
+  "cases": [
+    {
+      "name": "every form a server's address takes, each once",
+      "document": {
+        "outbounds": [
+          {"protocol": "vless", "settings": {"address": "a.example.org", "port": 443}},
+          {"protocol": "trojan", "settings": {"address": "b.example.org", "port": 443}},
+          {"protocol": "trojan", "settings": {"address": "a.example.org", "port": 8443}},
+          {"protocol": "hysteria", "settings": {"address": "198.51.100.7", "port": 443}}
+        ]
+      },
+      "expected": ["a.example.org", "b.example.org", "198.51.100.7"]
+    },
+    {
+      "name": "outbounds that end on this device name no server, in whatever case",
+      "document": {
+        "outbounds": [
+          {"protocol": "freedom", "settings": {"address": "freedom.example.org"}},
+          {"protocol": "Blackhole", "settings": {"address": "blackhole.example.org"}},
+          {"protocol": "DNS", "settings": {"address": "dns.example.org"}},
+          {"protocol": "loopback", "settings": {"address": "loopback.example.org"}},
+          {"protocol": "vmess", "settings": {"address": "c.example.org", "port": 443}}
+        ]
+      },
+      "expected": ["c.example.org"]
+    },
+    {
+      "name": "a document with no outbounds names no server",
+      "document": {"inbounds": []},
+      "expected": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "about": "the first written condition keeps a flow two of one zone hold, whatever another zone says first",
+      "default": "tunnel",
+      "rules": [
+        {"kind": "zone", "value": "a.test", "direction": "tunnel", "network": "udp", "ports": "443"},
+        {"kind": "zone", "value": "b.test", "direction": "bypass", "network": "udp"},
+        {"kind": "zone", "value": "b.test", "direction": "block", "network": "udp", "ports": "443"}
+      ],
+      "asked": [
+        {"name": "b.test", "network": "udp", "port": 443, "decides": 1},
+        {"name": "b.test", "network": "udp", "port": 80, "decides": 1},
+        {"name": "a.test", "network": "udp", "port": 443, "decides": 0},
+        {"name": "b.test", "network": "tcp", "port": 443, "decides": -1}
+      ]
+    },
+    {
+      "about": "nor whatever another name says after",
+      "default": "tunnel",
+      "rules": [
+        {"kind": "domain", "value": "b.test", "direction": "bypass", "ports": "400-500"},
+        {"kind": "domain", "value": "b.test", "direction": "block", "ports": "443"},
+        {"kind": "domain", "value": "c.test", "direction": "block", "ports": "443"},
+        {"kind": "domain", "value": "c.test", "direction": "bypass", "ports": "400-500"}
+      ],
+      "asked": [
+        {"name": "b.test", "network": "tcp", "port": 443, "decides": 0},
+        {"name": "c.test", "network": "tcp", "port": 443, "decides": 2},
+        {"name": "c.test", "network": "tcp", "port": 450, "decides": 3}
+      ]
+    },
+    {
+      "about": "a pattern stands where it was first written, with a condition or without",
+      "default": "tunnel",
+      "rules": [
+        {"kind": "regex", "value": "^cdn\\.", "direction": "block", "network": "udp"},
+        {"kind": "regex", "value": "\\.test$", "direction": "bypass"},
+        {"kind": "regex", "value": "^cdn\\.", "direction": "tunnel"}
+      ],
+      "asked": [
+        {"name": "cdn.site.test", "network": "tcp", "port": 443, "decides": 2},
+        {"name": "cdn.site.test", "network": "udp", "port": 443, "decides": 0},
+        {"name": "www.site.test", "network": "tcp", "port": 443, "decides": 1},
+        {"name": "www.site.test", "network": "udp", "port": 443, "decides": 1}
+      ]
+    },
+    {
+      "about": "a condition written after the pattern over it does not go ahead of that pattern",
+      "default": "tunnel",
+      "rules": [
+        {"kind": "regex", "value": "\\.test$", "direction": "bypass"},
+        {"kind": "regex", "value": "^cdn\\.", "direction": "block", "network": "udp"},
+        {"kind": "regex", "value": "^cdn\\.", "direction": "tunnel"}
+      ],
+      "asked": [
+        {"name": "cdn.site.test", "network": "udp", "port": 443, "decides": 0},
+        {"name": "cdn.example", "network": "udp", "port": 443, "decides": 1},
+        {"name": "cdn.example", "network": "tcp", "port": 443, "decides": 2}
+      ]
+    }
+  ]
+}

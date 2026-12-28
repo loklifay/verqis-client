@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="en-us" Language="1033"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="ProductName" Value="Verqis" />
+  <String Id="Manufacturer" Value="Verqis" />
+  <String Id="ShortcutDescription" Value="Self-hosted VPN client" />
+  <String Id="UrlSchemeDescription" Value="URL:Verqis VPN configuration" />
+  <String Id="ServiceDisplayName" Value="Verqis" />
+  <String Id="ServiceDescription"
+          Value="Raises the Verqis tunnel and owns its routes and firewall rules." />
+  <String Id="DowngradeError"
+          Value="A newer version of Verqis is already installed. Remove it first if you want this one." />
+</WixLocalization>

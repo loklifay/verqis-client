@@ -1,0 +1,101 @@
+{
+  "log": {
+    "loglevel": "error"
+  },
+  "inbounds": [
+    {
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31",
+            "flow": "xtls-rprx-vision",
+            "fwmark": 1000000000,
+            "email": "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.samsung.com",
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
+          "certificates": [
+            {
+              "certificateFile": "/opt/amnezia/xray/tls_cert.pem",
+              "keyFile": "/opt/amnezia/xray/tls_key.pem"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "settings": {
+        "finalRules": [
+          {
+            "action": "allow",
+            "network": "tcp,udp",
+            "port": "53,8453",
+            "ip": [
+              "172.29.172.254"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "verqis-tor",
+      "protocol": "socks",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 9050
+      }
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "finalRules": [
+          {
+            "action": "allow",
+            "network": "tcp,udp",
+            "port": "53,8453",
+            "ip": [
+              "172.29.172.254"
+            ]
+          }
+        ]
+      },
+      "tag": "mark-1000000000",
+      "streamSettings": {
+        "sockopt": {
+          "mark": 1000000000
+        }
+      }
+    }
+  ],
+  "routing": {
+    "rules": [
+      {
+        "domain": [
+          "domain:onion"
+        ],
+        "outboundTag": "verqis-tor"
+      },
+      {
+        "user": [
+          "4c1bd0f4-8a5f-4d0f-9c1e-0f5f8b6a2c31"
+        ],
+        "outboundTag": "mark-1000000000"
+      }
+    ]
+  }
+}

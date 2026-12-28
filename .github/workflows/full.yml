@@ -1,0 +1,173 @@
+name: full check
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+      keep-engines:
+        description: Leave the engines as an artifact for the jobs after it
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      # The core patch matches Go sources byte for byte.
+      - name: Line endings as committed
+        shell: bash
+        working-directory: .
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+          ref: ${{ inputs.ref || github.sha }}
+
+      - uses: ./verqis-client/.github/actions/service
+        with:
+          token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
+          repository: ${{ vars.SERVICE_REPOSITORY }}
+
+      - uses: ./verqis-client/.github/actions/toolchain
+
+      - name: Engines
+        run: dart run tool/build_engines.dart
+
+      - uses: ./verqis-client/.github/actions/gradle
+
+      - name: Gate without the tests
+        run: >-
+          dart run tool/check.dart
+          --skip 'tests,coverage'
+          --require 'aot app,aot windows,xray server contract,xray client contract,awg engine patch,xray core patch,android,native library'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: android-test-reports
+          path: verqis-client/build/app/reports/tests
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Wintun for the adapter test
+        run: |
+          dart run tool/fetch_wintun.dart --arch x64
+          cp ../verqis-service/bin/amd64/wintun.dll /c/Windows/System32/
+
+      - name: Service
+        run: |
+          dart run tool/build_service.dart --build-only
+          dart tool/check_service.dart
+
+      - name: Licences of every Go graph
+        run: |
+          if ! git diff --exit-code -- assets/licenses/third_party.txt; then
+            echo '::error::The committed licences are not those of this build'
+            exit 1
+          fi
+          dart run tool/build_licenses.dart --check --complete
+
+      - name: Go modules
+        run: dart tool/go_modules.dart
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.keep-engines
+        with:
+          name: engines
+          path: |
+            verqis-client/android/libEngines/libengines.aar
+            verqis-client/build/engines/fingerprint.json
+          if-no-files-found: error
+          retention-days: 1
+
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      # The shard plan is made of file sizes.
+      - name: Line endings as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: ./verqis-client/.github/actions/service
+        with:
+          token: ${{ secrets.SIBLINGS_TOKEN || github.token }}
+          repository: ${{ vars.SERVICE_REPOSITORY }}
+      - uses: ./verqis-client/.github/actions/toolchain
+        with:
+          android: 'false'
+          go-cache: 'false'
+      - name: Shard ${{ matrix.shard }}
+        run: dart run tool/test_shards.dart --runner ${{ matrix.shard }} --of ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-coverage-${{ matrix.shard }}
+          path: verqis-client/coverage/shard-*.info
+          if-no-files-found: error
+          retention-days: 1
+
+  coverage:
+    needs: tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: verqis-client
+    steps:
+      - name: Line endings as committed
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: verqis-client
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: 3.14.4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: windows-coverage-*
+          path: verqis-client/coverage
+          merge-multiple: true
+      - name: Floors over every shard
+        run: |
+          dart tool/test_shards.dart --merge
+          dart tool/check_coverage.dart
+
+  # A job whose needs failed is skipped, which alone would not turn the run red.
+  gate:
+    if: always()
+    needs: [checks, tests, coverage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          [ "$RESULTS" = 'success success success' ]

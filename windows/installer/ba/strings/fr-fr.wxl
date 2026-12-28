@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="fr-fr" Language="1036"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="Installation de [WixBundleName]" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="Réduire" />
+  <String Id="WindowClose" Value="Fermer" />
+  <String Id="WindowLanguage" Value="Langue" />
+  <String Id="LanguageHeader" Value="Langue de l’installation" />
+  <String Id="LanguageBack" Value="Retour" />
+
+  <String Id="StepOptions" Value="Options" />
+  <String Id="StepInstall" Value="Installation" />
+  <String Id="StepUpgrade" Value="Mise à jour" />
+  <String Id="StepConfirm" Value="Confirmation" />
+  <String Id="StepRemove" Value="Suppression" />
+  <String Id="StepDone" Value="Terminé" />
+
+  <String Id="FooterCancel" Value="Annuler" />
+  <String Id="FooterClose" Value="Fermer" />
+  <String Id="FooterLicense" Value="Licences" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="Journal d’installation" />
+
+  <String Id="HelpHeader" Value="Ligne de commande" />
+  <String Id="HelpText" Value="/install | /uninstall — installer ou supprimer. Par défaut, installer.&#xA;/quiet — sans fenêtre ni questions.&#xA;/passive — progression seule.&#xA;&#xA;DESKTOPSHORTCUT=0 — pas de raccourci sur le bureau.&#xA;AUTOSTART=1 — démarrer avec la session.&#xA;REMOVEUSERDATA=1 — à la suppression, retirer aussi les serveurs, les règles, les réglages et le journal.&#xA;&#xA;/norestart — ne jamais redémarrer l’ordinateur.&#xA;/log setup.txt — écrire le journal là plutôt que dans %TEMP%." />
+  <String Id="HelpCloseButton" Value="Fermer" />
+
+  <String Id="InstallHeader" Value="Installer Verqis" />
+  <String Id="InstallUpgradeHeader" Value="Mettre à jour Verqis" />
+  <String Id="InstallMessage" Value="L’application et le service qui établit le tunnel seront installés pour tous les utilisateurs de cet ordinateur." />
+  <String Id="InstallUpgradeMessage" Value="La version [DisplayVersion] sera installée. Les serveurs, les règles et les réglages restent en place." />
+  <String Id="InstallDesktopShortcut" Value="Raccourci sur le bureau" />
+  <String Id="InstallAutostart" Value="Démarrer avec la session" />
+  <String Id="InstallInstallButton" Value="Installer" />
+  <String Id="InstallUpgradeButton" Value="Mettre à jour" />
+
+  <String Id="ProgressHeader" Value="Installation" />
+  <String Id="ProgressUpgradeHeader" Value="Mise à jour" />
+  <String Id="ProgressUninstallHeader" Value="Suppression" />
+  <String Id="StatusPreparing" Value="Préparation..." />
+  <String Id="StatusPrevious" Value="Suppression de la version précédente..." />
+  <String Id="StatusStopService" Value="Arrêt du service..." />
+  <String Id="StatusRemoveService" Value="Suppression du service..." />
+  <String Id="StatusFiles" Value="Copie des fichiers..." />
+  <String Id="StatusRemoveFiles" Value="Suppression des fichiers..." />
+  <String Id="StatusService" Value="Enregistrement du service du tunnel..." />
+  <String Id="StatusStartService" Value="Démarrage du service du tunnel..." />
+  <String Id="StatusShortcuts" Value="Création des raccourcis..." />
+  <String Id="StatusRemoveData" Value="Suppression des configurations..." />
+  <String Id="StatusFinishing" Value="Finalisation..." />
+  <String Id="StatusRollingBack" Value="Annulation des modifications..." />
+  <String Id="StatusCanceling" Value="Annulation..." />
+
+  <String Id="ModifyHeader" Value="Supprimer Verqis" />
+  <String Id="ModifyMessage" Value="L’application, le service et les pilotes seront supprimés de cet ordinateur." />
+  <String Id="ModifyInstalledHeader" Value="Verqis est déjà installé" />
+  <String Id="ModifyInstalledMessage" Value="La version [DisplayVersion] est déjà installée sur cet ordinateur. Ce programme d’installation peut seulement la supprimer. Pour mettre à jour, il faut le programme d’installation de la nouvelle version." />
+  <String Id="ModifyRemoveUserData" Value="Supprimer aussi les configurations et les réglages" />
+  <String Id="ModifyRemoveUserDataHint" Value="Les serveurs avec leurs clés, les règles de trafic, les réglages de l’application et son journal. Sinon, ils restent en place et une installation ultérieure les retrouve. Le journal du service est supprimé dans tous les cas." />
+  <String Id="ModifyUninstallButton" Value="Supprimer" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis est installé" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis est mis à jour" />
+  <String Id="SuccessUninstallHeader" Value="Verqis est supprimé" />
+  <String Id="SuccessLaunchButton" Value="Ouvrir" />
+  <String Id="SuccessRestartText" Value="Un redémarrage de l’ordinateur termine l’opération." />
+  <String Id="SuccessRestartButton" Value="Redémarrer" />
+  <String Id="SuccessCloseButton" Value="Fermer" />
+
+  <String Id="FailureInstallHeader" Value="Échec de l’installation" />
+  <String Id="FailureUpgradeHeader" Value="Échec de la mise à jour" />
+  <String Id="FailureUninstallHeader" Value="Échec de la suppression" />
+  <String Id="FailureCanceledHeader" Value="Annulé" />
+  <String Id="FailureCanceledMessage" Value="Tout ce qui avait changé a été rétabli." />
+  <String Id="FailureRestartText" Value="Un redémarrage de l’ordinateur termine le retour en arrière." />
+  <String Id="FailureRestartButton" Value="Redémarrer" />
+  <String Id="FailureCloseButton" Value="Fermer" />
+
+  <String Id="ConfirmCancelMessage" Value="Interrompre l’installation ? Tout ce qui a changé jusqu’ici sera annulé." />
+  <String Id="ConfirmCancelStay" Value="Continuer" />
+  <String Id="ConfirmCancelLeave" Value="Interrompre" />
+
+  <String Id="ButtonOk" Value="OK" />
+  <String Id="ButtonCancel" Value="Annuler" />
+  <String Id="ButtonAbort" Value="Abandonner" />
+  <String Id="ButtonRetry" Value="Réessayer" />
+  <String Id="ButtonIgnore" Value="Ignorer" />
+  <String Id="ButtonYes" Value="Oui" />
+  <String Id="ButtonNo" Value="Non" />
+  <String Id="ButtonTryAgain" Value="Recommencer" />
+  <String Id="ButtonContinue" Value="Continuer" />
+</WixLocalization>

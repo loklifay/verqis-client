@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ko-kr" Language="1042"
+                 xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] 설치" />
+  <String Id="Title" Value="[WixBundleName]" />
+  <String Id="WindowMinimize" Value="최소화" />
+  <String Id="WindowClose" Value="닫기" />
+  <String Id="WindowLanguage" Value="언어" />
+  <String Id="LanguageHeader" Value="설치 프로그램 언어" />
+  <String Id="LanguageBack" Value="뒤로" />
+
+  <String Id="StepOptions" Value="옵션" />
+  <String Id="StepInstall" Value="설치" />
+  <String Id="StepUpgrade" Value="업데이트" />
+  <String Id="StepConfirm" Value="확인" />
+  <String Id="StepRemove" Value="제거" />
+  <String Id="StepDone" Value="완료" />
+
+  <String Id="FooterCancel" Value="취소" />
+  <String Id="FooterClose" Value="닫기" />
+  <String Id="FooterLicense" Value="라이선스" />
+  <String Id="LicenseName" Value="GPL-3.0-or-later" />
+  <String Id="FooterLog" Value="설치 로그" />
+
+  <String Id="HelpHeader" Value="명령줄" />
+  <String Id="HelpText" Value="/install | /uninstall — 설치 또는 제거. 기본값은 설치.&#xA;/quiet — 창과 질문 없이.&#xA;/passive — 진행률만 표시.&#xA;&#xA;DESKTOPSHORTCUT=0 — 바탕 화면에 바로 가기를 만들지 않음.&#xA;AUTOSTART=1 — 로그인할 때 실행.&#xA;REMOVEUSERDATA=1 — 제거할 때 서버, 규칙, 설정, 로그도 함께 삭제.&#xA;&#xA;/norestart — 컴퓨터를 다시 시작하지 않음.&#xA;/log setup.txt — 로그를 %TEMP% 대신 이 파일에 기록." />
+  <String Id="HelpCloseButton" Value="닫기" />
+
+  <String Id="InstallHeader" Value="Verqis 설치" />
+  <String Id="InstallUpgradeHeader" Value="Verqis 업데이트" />
+  <String Id="InstallMessage" Value="앱과 터널을 여는 서비스가 이 컴퓨터의 모든 사용자를 위해 설치됩니다." />
+  <String Id="InstallUpgradeMessage" Value="버전 [DisplayVersion]이(가) 설치됩니다. 서버, 규칙, 설정은 그대로 유지됩니다." />
+  <String Id="InstallDesktopShortcut" Value="바탕 화면 바로 가기" />
+  <String Id="InstallAutostart" Value="로그인할 때 실행" />
+  <String Id="InstallInstallButton" Value="설치" />
+  <String Id="InstallUpgradeButton" Value="업데이트" />
+
+  <String Id="ProgressHeader" Value="설치 중" />
+  <String Id="ProgressUpgradeHeader" Value="업데이트 중" />
+  <String Id="ProgressUninstallHeader" Value="제거 중" />
+  <String Id="StatusPreparing" Value="준비 중..." />
+  <String Id="StatusPrevious" Value="이전 버전 제거 중..." />
+  <String Id="StatusStopService" Value="서비스 중지 중..." />
+  <String Id="StatusRemoveService" Value="서비스 제거 중..." />
+  <String Id="StatusFiles" Value="파일 복사 중..." />
+  <String Id="StatusRemoveFiles" Value="파일 삭제 중..." />
+  <String Id="StatusService" Value="터널 서비스 등록 중..." />
+  <String Id="StatusStartService" Value="터널 서비스 시작 중..." />
+  <String Id="StatusShortcuts" Value="바로 가기 만드는 중..." />
+  <String Id="StatusRemoveData" Value="구성 삭제 중..." />
+  <String Id="StatusFinishing" Value="마무리 중..." />
+  <String Id="StatusRollingBack" Value="변경 사항 되돌리는 중..." />
+  <String Id="StatusCanceling" Value="취소 중..." />
+
+  <String Id="ModifyHeader" Value="Verqis 제거" />
+  <String Id="ModifyMessage" Value="앱, 서비스, 드라이버가 이 컴퓨터에서 제거됩니다." />
+  <String Id="ModifyInstalledHeader" Value="Verqis가 이미 설치됨" />
+  <String Id="ModifyInstalledMessage" Value="이 컴퓨터에 버전 [DisplayVersion]이(가) 이미 설치되어 있습니다. 이 설치 프로그램으로는 제거만 할 수 있습니다. 업데이트하려면 새 버전의 설치 프로그램을 실행합니다." />
+  <String Id="ModifyRemoveUserData" Value="구성과 설정도 삭제" />
+  <String Id="ModifyRemoveUserDataHint" Value="키를 포함한 서버, 트래픽 규칙, 앱 설정과 로그. 삭제하지 않으면 그대로 남아 다음 설치 때 다시 사용됩니다. 서비스 로그는 어느 경우든 삭제됩니다." />
+  <String Id="ModifyUninstallButton" Value="제거" />
+
+  <String Id="SuccessInstallHeader" Value="Verqis 설치됨" />
+  <String Id="SuccessUpgradeHeader" Value="Verqis 업데이트됨" />
+  <String Id="SuccessUninstallHeader" Value="Verqis 제거됨" />
+  <String Id="SuccessLaunchButton" Value="열기" />
+  <String Id="SuccessRestartText" Value="완료하려면 컴퓨터를 다시 시작해야 합니다." />
+  <String Id="SuccessRestartButton" Value="다시 시작" />
+  <String Id="SuccessCloseButton" Value="닫기" />
+
+  <String Id="FailureInstallHeader" Value="설치 실패" />
+  <String Id="FailureUpgradeHeader" Value="업데이트 실패" />
+  <String Id="FailureUninstallHeader" Value="제거 실패" />
+  <String Id="FailureCanceledHeader" Value="취소됨" />
+  <String Id="FailureCanceledMessage" Value="변경된 내용은 모두 원래대로 돌아갔습니다." />
+  <String Id="FailureRestartText" Value="롤백을 완료하려면 컴퓨터를 다시 시작해야 합니다." />
+  <String Id="FailureRestartButton" Value="다시 시작" />
+  <String Id="FailureCloseButton" Value="닫기" />
+
+  <String Id="ConfirmCancelMessage" Value="설치를 중단할까요? 지금까지의 변경 사항은 모두 취소됩니다." />
+  <String Id="ConfirmCancelStay" Value="계속" />
+  <String Id="ConfirmCancelLeave" Value="중단" />
+
+  <String Id="ButtonOk" Value="확인" />
+  <String Id="ButtonCancel" Value="취소" />
+  <String Id="ButtonAbort" Value="중단" />
+  <String Id="ButtonRetry" Value="재시도" />
+  <String Id="ButtonIgnore" Value="건너뛰기" />
+  <String Id="ButtonYes" Value="예" />
+  <String Id="ButtonNo" Value="아니요" />
+  <String Id="ButtonTryAgain" Value="다시 시도" />
+  <String Id="ButtonContinue" Value="계속" />
+</WixLocalization>

@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.dat binary
+*.p12 binary
+
+*.g.dart linguist-generated
+*.g.kt linguist-generated
+lib/l10n/app_localizations*.dart linguist-generated
+lib/app/version.dart linguist-generated
+lib/data/config/xray_registry.dart linguist-generated
+lib/shared/icons/lucide_glyphs.dart linguist-generated
+android/app/src/main/res/mipmap-anydpi/*.xml linguist-generated
+android/app/src/main/res/values/ic_launcher_background.xml linguist-generated
+packages/dartssh2/** linguist-vendored
+server/awg_engine/** linguist-vendored

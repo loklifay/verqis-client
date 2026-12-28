@@ -1,0 +1,25 @@
+name: gradle
+description: The Gradle wrapper and its distribution, ready to run
+
+runs:
+  using: composite
+  steps:
+    - name: Wrapper
+      shell: bash
+      working-directory: verqis-client
+      run: flutter build apk --config-only
+
+    - name: Distribution
+      shell: bash
+      working-directory: verqis-client/android
+      run: |
+        log="$RUNNER_TEMP/gradle-distribution.log"
+        for attempt in 1 2 3 4 5; do
+          if ./gradlew --version > "$log" 2>&1; then exit 0; fi
+          echo "::group::Attempt $attempt of 5 failed"
+          cat "$log"
+          echo '::endgroup::'
+          if [ "$attempt" -lt 5 ]; then sleep $((attempt * 15)); fi
+        done
+        echo '::error::The Gradle distribution did not come in five attempts'
+        exit 1

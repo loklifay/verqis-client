@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "about": "a written subnet beats a narrower country range of the other direction",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a written subnet beats a narrower country range whichever way the default goes",
+      "default": "bypass",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a written subnet inside a country takes its addresses back",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "a written subnet inside a country takes its addresses back under either default",
+      "default": "bypass",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "the country keeps the rest of its range",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.200.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a country that agrees with the default still names its range",
+      "default": "bypass",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.200.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a written subnet beats a country range of the same length",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 1
+    },
+    {
+      "about": "a written subnet beats a wider country range into the tunnel",
+      "default": "bypass",
+      "countries": {"ru": ["5.0.0.0/8"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 1
+    },
+    {
+      "about": "a written subnet beats a wider country range past the tunnel",
+      "default": "tunnel",
+      "countries": {"ru": ["5.0.0.0/8"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "a wider country range keeps what lies around the subnet",
+      "default": "tunnel",
+      "countries": {"ru": ["5.0.0.0/8"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"}
+      ],
+      "asked": "5.9.0.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a refused country gives up the addresses of a written subnet",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "block"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "a refused country refuses the rest of its range",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "block"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.2.1",
+      "goes": "block",
+      "decides": 0
+    },
+    {
+      "about": "a refused subnet beats the country around it",
+      "default": "bypass",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "block"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "block",
+      "decides": 1
+    },
+    {
+      "about": "IPv6 follows the same order",
+      "default": "tunnel",
+      "countries": {"ru": ["2a00:1148::/32"]},
+      "rules": [
+        {"kind": "ip", "value": "2a00::/16", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"}
+      ],
+      "asked": "2a00:1148::1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "an IPv4 address written as IPv6 is asked as IPv4",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"}
+      ],
+      "asked": "::ffff:5.8.1.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a country decides where no written subnet holds the address",
+      "default": "bypass",
+      "countries": {"ru": ["5.8.0.0/16", "77.88.0.0/16"]},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"}
+      ],
+      "asked": "77.88.1.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "an address no rule holds goes by the default",
+      "default": "tunnel",
+      "countries": {"ru": ["5.8.0.0/16"]},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "geoip", "value": "ru", "direction": "bypass"}
+      ],
+      "asked": "198.51.100.1",
+      "goes": "tunnel",
+      "decides": -1
+    },
+    {
+      "about": "a subnet with the default takes its addresses back from a wider one against it",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "the wider subnet against the default keeps the rest of its range",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"}
+      ],
+      "asked": "5.9.0.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "a subnet past the tunnel by default takes its addresses back from a wider one into it",
+      "default": "bypass",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"},
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 0
+    },
+    {
+      "about": "the wider subnet into the tunnel keeps the rest of its range",
+      "default": "bypass",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"},
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "tunnel"}
+      ],
+      "asked": "5.200.0.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "the longest of three nested subnets decides",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "bypass"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "bypass",
+      "decides": 2
+    },
+    {
+      "about": "the middle of three nested subnets keeps what the innermost leaves",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "bypass"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "bypass"}
+      ],
+      "asked": "5.8.2.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "IPv6 subnets nest the same way",
+      "default": "bypass",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "2a00::/16", "direction": "tunnel"},
+        {"kind": "ip", "value": "2a00:1148::/32", "direction": "bypass"}
+      ],
+      "asked": "2a00:1148::1",
+      "goes": "bypass",
+      "decides": 1
+    },
+    {
+      "about": "a subnet into the tunnel takes its addresses back from a wider refused one",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "block"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "tunnel",
+      "decides": 1
+    },
+    {
+      "about": "a subnet past the tunnel takes its addresses back from a wider refused one",
+      "default": "tunnel",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "block"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "bypass",
+      "decides": 1
+    },
+    {
+      "about": "a wider refused subnet refuses the rest of its range",
+      "default": "bypass",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "block"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "bypass"}
+      ],
+      "asked": "5.9.0.1",
+      "goes": "block",
+      "decides": 0
+    },
+    {
+      "about": "a refused subnet inside a wider one refuses its addresses",
+      "default": "bypass",
+      "countries": {},
+      "rules": [
+        {"kind": "ip", "value": "5.0.0.0/8", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "block"}
+      ],
+      "asked": "5.8.1.1",
+      "goes": "block",
+      "decides": 1
+    },
+    {
+      "about": "a subnet inside a refused one inside a country decides before both",
+      "default": "bypass",
+      "countries": {"ru": ["5.0.0.0/8"]},
+      "rules": [
+        {"kind": "geoip", "value": "ru", "direction": "tunnel"},
+        {"kind": "ip", "value": "5.8.0.0/16", "direction": "block"},
+        {"kind": "ip", "value": "5.8.1.0/24", "direction": "tunnel"}
+      ],
+      "asked": "5.8.1.9",
+      "goes": "tunnel",
+      "decides": 2
+    }
+  ]
+}

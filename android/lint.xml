@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shared by every module of this repository through the root build script. -->
+<lint>
+    <!-- Both ask a repository over the network, so the answer changes by the day
+         rather than with the change being checked. A bump is its own step. -->
+    <issue id="NewerVersionAvailable" severity="ignore"/>
+    <issue id="GradleDependency" severity="ignore"/>
+    <!-- The copy writes an ellipsis as three dots on purpose, in Dart and here alike. -->
+    <issue id="TypographyEllipsis" severity="ignore"/>
+    <!-- Generated from the ARB files, which carry the forms each language uses.
+         A quantity left out resolves to `other`. -->
+    <issue id="MissingQuantity" severity="ignore"/>
+    <!-- `values-in` is how resources name Indonesian, and `id` is how the locale
+         config does. Lint does not take the two for one language. -->
+    <issue id="UnusedTranslation" severity="ignore"/>
+    <!-- Android TV takes its banner from xhdpi alone and scales it itself. -->
+    <issue id="IconDensities">
+        <ignore regexp="tv_banner\.png"/>
+    </issue>
+    <!-- Flutter writes this file unescaped on every machine, and it is never committed. -->
+    <issue id="PropertyEscape">
+        <ignore path="local.properties"/>
+    </issue>
+</lint>
